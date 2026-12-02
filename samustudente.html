@@ -11,7 +11,7 @@
   .parody{background:#fff3cd;border-bottom:1px solid #e6cf85;color:#6b5200;font-size:12.5px;text-align:center;padding:6px 10px}
   header{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold)}
   .top{max-width:760px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:12px}
-  .crest{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none;background:var(--navy2)}
+  .crest{width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-size:28px;flex:none;object-fit:contain}
   .uni b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:19px;letter-spacing:.02em;line-height:1.15}
   .uni span{font-size:12px;color:#c9d6e4;letter-spacing:.08em;text-transform:uppercase}
   nav{background:var(--navy2)}
@@ -42,29 +42,27 @@
 </style>
 </head>
 <body>
-<div class="parody">Sito goliardico a scopo di scherzo: l'università non esiste e nulla qui ha valore legale.</div>
 <header>
   <div class="top">
-    <div class="crest">🎓</div>
-    <div class="uni"><b>Università Polare di Tromsø</b><span>Universitas Polaris Tromsoensis · Dal 2026 (circa)</span></div>
+    <img class="crest" src="logouni.png" alt="" onerror="this.outerHTML='<div class=&quot;crest&quot;>🎓</div>'">
+    <div class="uni"><b>Università degli Studi di Milano</b><span>La Statale</span></div>
   </div>
   <nav><div><a class="on" href="#">Home</a><a href="#libretto">Libretto</a><a href="#tasse">Tasse</a><a href="#comunicazioni">Comunicazioni</a><a href="index.html">Esci</a></div></nav>
 </header>
 
 <main>
-  <div class="crumbs"><a href="index.html">NNN</a> › Portale studenti › Anagrafica carriera</div>
+  <div class="crumbs"><a href="index.html">UNIMI</a> › Portale studenti › Anagrafica carriera</div>
 
   <section class="panel">
     <h2>Anagrafica studente</h2>
     <div class="stud">
-      <div class="photo" id="ph">👤</div>
+      <div class="photo" id="ph"><img src="pfp.png" alt="Samu" onerror="this.remove()"></div>
       <dl>
-        <dt>Studente</dt><dd>Samu</dd>
-        <dt>Matricola</dt><dd>NNN-000-2026</dd>
-        <dt>Facoltà</dt><dd>Aurore Boreali Applicate e Balenologia</dd>
-        <dt>Corso</dt><dd>Laurea in No Nut Studies</dd>
-        <dt>Stato</dt><dd class="ok">Laureando · seduta del 4 dicembre 2026</dd>
-        <dt>Validità tessera</dt><dd class="warn">Scaduta (ma con affetto)</dd>
+        <dt>Studente</dt><dd>Samuele Bettoli</dd>
+        <dt>Matricola</dt><dd>361817</dd>
+        <dt>Facoltà</dt><dd>Informatica</dd>
+        <dt>Corso</dt><dd>Informatica</dd>
+        <dt>Stato</dt><dd class="ok">Laureando</dd>
       </dl>
     </div>
   </section>
