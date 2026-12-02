@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portale Studenti · Università Polare di Tromsø</title>
+<style>
+  :root{--navy:#12304f;--navy2:#0c2238;--gold:#b8923a;--bg:#eef1f5;--line:#d5dbe3}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:#1c2530;font:15px/1.5 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+  .parody{background:#fff3cd;border-bottom:1px solid #e6cf85;color:#6b5200;font-size:12.5px;text-align:center;padding:6px 10px}
+  header{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold)}
+  .top{max-width:760px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:12px}
+  .crest{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none;background:var(--navy2)}
+  .uni b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:19px;letter-spacing:.02em;line-height:1.15}
+  .uni span{font-size:12px;color:#c9d6e4;letter-spacing:.08em;text-transform:uppercase}
+  nav{background:var(--navy2)}
+  nav div{max-width:760px;margin:0 auto;padding:0 8px;display:flex;overflow-x:auto;white-space:nowrap}
+  nav a{color:#c9d6e4;text-decoration:none;font-size:13.5px;padding:10px 12px}
+  nav a.on{color:#fff;border-bottom:2px solid var(--gold)}
+  main{max-width:760px;margin:0 auto;padding:16px}
+  .crumbs{font-size:12.5px;color:#667;margin-bottom:10px}
+  .crumbs a{color:#2a5d9a;text-decoration:none}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:4px;margin-bottom:16px}
+  .panel h2{margin:0;padding:10px 14px;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);background:#f6f8fb;border-bottom:1px solid var(--line)}
+  .stud{display:flex;gap:16px;padding:14px;align-items:flex-start}
+  .photo{width:96px;height:120px;flex:none;background:#dfe5ec;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:36px;color:#7a8794}
+  .photo img{width:100%;height:100%;object-fit:cover}
+  dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font-size:14px}
+  dt{color:#667}dd{margin:0;font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font-size:12px;color:#667;text-transform:uppercase;letter-spacing:.04em;padding:8px 14px;border-bottom:1px solid var(--line);background:#fafbfc}
+  td{padding:9px 14px;border-bottom:1px solid #edf0f4;vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  .num{text-align:right;white-space:nowrap}
+  .ok{color:#1d7a3e;font-weight:600}
+  .warn{color:#a15c00;font-weight:600}
+  .tot{display:flex;justify-content:space-between;padding:10px 14px;background:#f6f8fb;border-top:1px solid var(--line);font-weight:600;font-size:14px}
+  .msg{padding:12px 14px;font-size:14px}
+  footer{max-width:760px;margin:0 auto;padding:6px 16px 30px;font-size:12px;color:#778}
+  @media(max-width:480px){th:nth-child(2),td:nth-child(2){display:none}.stud{flex-direction:column;align-items:center}dl{width:100%}}
+</style>
+</head>
+<body>
+<div class="parody">Sito goliardico a scopo di scherzo: l'università non esiste e nulla qui ha valore legale.</div>
+<header>
+  <div class="top">
+    <div class="crest">🎓</div>
+    <div class="uni"><b>Università Polare di Tromsø</b><span>Universitas Polaris Tromsoensis · Dal 2026 (circa)</span></div>
+  </div>
+  <nav><div><a class="on" href="#">Home</a><a href="#libretto">Libretto</a><a href="#tasse">Tasse</a><a href="#comunicazioni">Comunicazioni</a><a href="index.html">Esci</a></div></nav>
+</header>
+
+<main>
+  <div class="crumbs"><a href="index.html">NNN</a> › Portale studenti › Anagrafica carriera</div>
+
+  <section class="panel">
+    <h2>Anagrafica studente</h2>
+    <div class="stud">
+      <div class="photo" id="ph">👤</div>
+      <dl>
+        <dt>Studente</dt><dd>Samu</dd>
+        <dt>Matricola</dt><dd>NNN-000-2026</dd>
+        <dt>Facoltà</dt><dd>Aurore Boreali Applicate e Balenologia</dd>
+        <dt>Corso</dt><dd>Laurea in No Nut Studies</dd>
+        <dt>Stato</dt><dd class="ok">Laureando · seduta del 4 dicembre 2026</dd>
+        <dt>Validità tessera</dt><dd class="warn">Scaduta (ma con affetto)</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="panel" id="libretto">
+    <h2>Libretto degli esami</h2>
+    <table>
+      <tr><th>Insegnamento</th><th>CFU</th><th class="num">Voto</th></tr>
+      <tr><td>Resistenza al freddo I</td><td>6</td><td class="num ok">30 e lode</td></tr>
+      <tr><td>Caccia all'aurora (pratica)</td><td>9</td><td class="num ok">28</td></tr>
+      <tr><td>Fotografia con le dita congelate</td><td>6</td><td class="num ok">25</td></tr>
+      <tr><td>Pesce secco e dintorni</td><td>6</td><td class="num ok">27</td></tr>
+      <tr><td>Arctic Monkeys: analisi dei testi</td><td>6</td><td class="num ok">30</td></tr>
+      <tr><td>Prova finale: «Perché le balene non fanno sconti»</td><td>12</td><td class="num warn">In attesa</td></tr>
+    </table>
+    <div class="tot"><span>Crediti acquisiti</span><span>45 / 180 (si fa un'eccezione)</span></div>
+  </section>
+
+  <section class="panel" id="tasse">
+    <h2>Situazione tasse</h2>
+    <table>
+      <tr><th>Voce</th><th>Scadenza</th><th class="num">Stato</th></tr>
+      <tr><td>Sconto studenti</td><td>—</td><td class="num warn">Scaduto</td></tr>
+      <tr><td>Biglietto intero tour balene</td><td>Dic 2026</td><td class="num warn">Da pagare</td></tr>
+      <tr><td>Brindisi di laurea</td><td>4 dic 2026</td><td class="num ok">Offre Samu</td></tr>
+    </table>
+  </section>
+
+  <section class="panel" id="comunicazioni">
+    <h2>Comunicazioni della segreteria</h2>
+    <div class="msg"><b>Oggetto: Congratulazioni.</b><br>Il Rettore, riunito in sede ghiacciata, ha deciso all'unanimità che dopo la laurea si paga il biglietto intero. Cordiali saluti, la Segreteria Goliardica.</div>
+  </section>
+</main>
+<footer>© Università Polare di Tromsø · Pagina fittizia per festeggiare la laurea di Samu · Non utilizzabile come documento.</footer>
+
+<script>
+fetch('https://pitch-black-2-online-default-rtdb.europe-west1.firebasedatabase.app/nnn/profiles/Samu/photo.json')
+  .then(r => r.json()).then(p => {
+    if (typeof p === 'string' && p.startsWith('data:image/')) {
+      const i = new Image(); i.alt = 'Samu'; i.src = p;
+      const ph = document.getElementById('ph'); ph.textContent = ''; ph.appendChild(i);
+    }
+  }).catch(() => {});
+</script>
+</body>
+</html>
