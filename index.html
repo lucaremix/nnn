@@ -53,8 +53,6 @@
     nav ul a::after{content:'';position:absolute;left:50%;bottom:3px;width:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--aur),var(--aur2));transition:.3s var(--ease);transform:translateX(-50%)}
     nav ul a:hover,nav ul a.act{color:var(--ink)}
     nav ul a.act::after,nav ul a:hover::after{width:60%}
-    .samu-btn{position:relative;overflow:hidden;white-space:nowrap;text-decoration:none;font-weight:700;font-size:12.5px;padding:10px 15px;border-radius:999px;color:#04101f;background:linear-gradient(90deg,var(--aur),var(--aur2));box-shadow:0 0 18px rgba(93,255,180,.3);transition:.25s}
-    .samu-btn:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 0 30px rgba(93,255,180,.55)}
     #meBtn{display:flex;align-items:center;gap:8px;white-space:nowrap;font:inherit;font-size:13px;font-weight:500;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:4px 14px 4px 4px;cursor:pointer;transition:.25s}
     #meBtn:hover{border-color:var(--c,var(--aur))}
     #meBtn .pav{width:30px;height:30px;font-size:13px}
@@ -85,12 +83,11 @@
     @keyframes chIn{from{opacity:0;transform:translateY(20px) scale(.8)}}
     .countdown{position:relative;z-index:3;display:flex;gap:12px;margin-top:6px}
     .cd{position:relative;min-width:84px;padding:16px 8px 11px;border-radius:18px;border:1px solid transparent;
-      background:linear-gradient(#071a30cc,#071a30cc) padding-box,conic-gradient(from var(--a),rgba(93,255,180,0) 55%,var(--aur) 80%,var(--aur2) 95%,rgba(93,255,180,0)) border-box;animation:spin 6s linear infinite;backdrop-filter:blur(8px)}
-    .cd:nth-child(2){animation-delay:-1.5s}.cd:nth-child(3){animation-delay:-3s}.cd:nth-child(4){animation-delay:-4.5s}
+      background:linear-gradient(#071a30cc,#071a30cc) padding-box,linear-gradient(145deg,rgba(93,255,180,.75),rgba(56,214,232,.12) 50%,rgba(154,123,255,.55)) border-box;backdrop-filter:blur(8px)}
     @keyframes spin{to{--a:360deg}}
     .cd b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(30px,8vw,48px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
     .cd b.flip{animation:flip .45s var(--ease)}
-    @keyframes flip{0%{transform:translateY(-60%) rotateX(80deg);opacity:0}100%{transform:none;opacity:1}}
+    @keyframes flip{0%{transform:translateY(-30%);opacity:0}100%{transform:none;opacity:1}}
     .cd span{font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}
     #cdLabel{position:relative;z-index:3;font-size:14px;color:var(--muted)}
     .scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:4;width:24px;height:40px;border:1.5px solid rgba(255,255,255,.4);border-radius:14px;text-decoration:none}
@@ -148,7 +145,7 @@
     .ticket h3{font-size:19px;line-height:1.2}
     .route{display:flex;align-items:center;gap:12px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:32px;letter-spacing:.02em}
     .route .pl{flex:1;height:2px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--aur2) 0 6px,transparent 6px 12px);position:relative;min-width:30px;opacity:.8}
-    .route .pl svg{position:absolute;top:-9px;width:20px;height:20px;fill:var(--aur);filter:drop-shadow(0 0 6px var(--aur));animation:fly 3.2s ease-in-out infinite}
+    .route .pl .plane{position:absolute;top:-14px;font-size:20px;line-height:1;transform:rotate(45deg);filter:drop-shadow(0 0 6px rgba(93,255,180,.7));animation:fly 3.2s ease-in-out infinite}
     @keyframes fly{0%{left:-6%;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:96%;opacity:0}}
     .when{color:var(--aur2);font-weight:500;font-size:14px}
     .details{color:var(--muted);font-size:13.5px;white-space:pre-line}
@@ -224,6 +221,13 @@
     .row{border-bottom:1px solid var(--line)}
     .list .row:first-child{border-top:1px solid var(--line)}
     .rin{display:flex;align-items:center;gap:12px;padding:12px 6px;border-radius:10px;transition:background .2s}
+    .stay .photos{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:2px -4px 12px;padding:0 4px 6px;-webkit-overflow-scrolling:touch}
+    .stay .photos img{flex:0 0 82%;max-width:320px;height:170px;object-fit:cover;border-radius:12px;scroll-snap-align:start;background:#0b2238}
+    .rin.unassigned{background:rgba(255,184,77,.09);box-shadow:inset 3px 0 0 #ffb84d;animation:warnp 2.4s ease-in-out infinite}
+    .rin.unassigned select{border-color:#ffb84d;color:#ffd9a0}
+    .rin .warn{display:inline-block}
+    .tally .warnchip{padding:4px 12px;border-color:#ffb84d;color:#ffd9a0;background:rgba(255,184,77,.1)}
+    @keyframes warnp{50%{background:rgba(255,184,77,.17)}}
     .rin:hover{background:rgba(255,255,255,.03)}
     .rin label.main{display:flex;align-items:center;gap:12px;flex:1;cursor:pointer;min-width:0;min-height:36px}
     .rin .name{flex:1;min-width:0;overflow-wrap:anywhere;transition:.3s}
@@ -292,7 +296,8 @@
     .bigav .cam{position:absolute;right:-2px;bottom:2px;width:38px;height:38px;border-radius:50%;display:grid;place-content:center;background:#0a1b30;border:1.5px solid var(--c);font-size:18px}
 
     /* login */
-    #login{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;overflow:auto;
+    button:focus:not(:focus-visible){outline:none}
+    #login{position:fixed;inset:0;z-index:300;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;overflow:auto;
       background:radial-gradient(120% 100% at 50% 0%,rgba(7,26,48,.78),rgba(3,7,18,.92));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
     #login.show{opacity:1;visibility:visible}
     #login .lg{width:min(380px,70vw);height:auto;display:none}
@@ -310,7 +315,8 @@
     #conn.show{display:block}
     #conn code{background:rgba(0,0,0,.35);padding:1px 6px;border-radius:5px;font-size:12px}
     #toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,16px) scale(.95);z-index:999;background:linear-gradient(90deg,var(--aur),var(--aur2));color:#04101f;padding:12px 22px;border-radius:14px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:.4s var(--ease);max-width:90vw;text-align:center;box-shadow:0 10px 40px rgba(93,255,180,.3)}
-    #toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+    #toast:not(.show){visibility:hidden;transition:.4s var(--ease),visibility 0s .4s}
+    #toast.show{opacity:1;transform:translate(-50%,0) scale(1);visibility:visible}
     #toast.err{background:var(--warn);color:#210c06;box-shadow:0 10px 40px rgba(255,138,107,.3)}
 
     /* ───────── MOBILE ───────── */
@@ -320,7 +326,6 @@
       nav{flex-wrap:wrap;height:auto;padding:max(8px,env(safe-area-inset-top)) 12px 4px;gap:6px 8px;row-gap:2px}
       .brand{order:1;font-size:19px}.brand img{height:30px}
       #meBtn{order:2;margin-left:auto}
-      .samu-btn{order:3;padding:9px 13px}
       nav ul{order:4;flex:1 1 100%;justify-content:flex-start;margin:0 -12px;padding:0 12px}
       nav ul a{padding:11px 11px;font-size:12px}
       .me-n{display:none}
@@ -346,8 +351,12 @@
       .samu a{padding:26px 22px}
       dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));max-height:90vh}
       @keyframes dlgIn{from{opacity:0;transform:translateY(100%)}}
-      #viewDlg{margin:0;height:100%;max-height:100%;border-radius:0}
-      #viewDlg iframe,#viewDlg .vb{max-height:none;height:68vh}
+      #viewDlg{position:fixed;inset:0;margin:0;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;border:none;border-radius:0;padding:12px 12px calc(12px + env(safe-area-inset-bottom));flex-direction:column}
+      #viewDlg[open]{display:flex}
+      #viewDlg .vb{flex:1;min-height:0;height:auto;max-height:none;margin:10px 0;border-radius:10px}
+      #viewDlg iframe{height:100%;max-height:none}
+      #viewDlg img{max-height:100%}
+      #viewDlg .dlg-actions{margin-top:0}
       #viewDlg .dlg-actions .btn{flex:1}
       .dlg-actions .btn{flex:1}
     }
@@ -374,7 +383,6 @@
     <li><a href="#link">Link</a></li>
   </ul>
   <button id="meBtn" type="button" data-act="profile"></button>
-  <a class="samu-btn" href="samustudente.html">Samu Studente →</a>
 </nav>
 
 <header class="hero" id="top">
@@ -629,7 +637,7 @@ function SEED(){
       t('volo_andata', {kind:'volo', title:'Andata · Wizz Air W4 6579', route:'MXP → TOS', when:'Mar 15 dic 2026 · 16:35 → 20:55', details:'Milano Malpensa → Tromsø', url:'', locked:true}, 1),
       t('volo_ritorno', {kind:'volo', title:'Ritorno · Wizz Air W4 6580', route:'TOS → MXP', when:'Sab 19 dic 2026 · 21:30 → 01:55 (20 dic)', details:'Tromsø → Milano Malpensa', url:'', locked:true}, 2),
       t('tour_balene', {kind:'tour', title:'Tour delle balene', route:'', when:'Data e orario da inserire', details:'Premi ✎ per aggiungere operatore, punto di ritrovo e orario. Carica il biglietto con «Carica file».', url:'', locked:false}, 3),
-      t('airbnb', {kind:'alloggio', title:'Airbnb · Tromsø', route:'', when:'15 dic → 19 dic 2026', details:'Dettagli della prenotazione su Airbnb.', url:'https://www.airbnb.com/l/PLdsegG9', locked:true}, 4)
+
     ]),
     packing:{ items: Object.fromEntries(items.map((n,i) => [`p${String(i+1).padStart(2,'0')}`, {name:n, link:'', ts:i+1}])) },
     bring: Object.fromEntries(['Cassa bluetooth','Carte / giochi da tavolo','Treppiede per foto aurora','Thermos','Multipresa'].map((n,i) => [`b${i+1}`, {name:n, who:'', done:false, ts:i+1}])),
@@ -668,8 +676,12 @@ function openForm({title, intro='', fields, values={}, submit='Salva'}){
 }
 
 /* ═══════════ LOGIN / PROFILO ═══════════ */
-function showLogin(){ renderLogin(); $('#login').classList.add('show'); document.body.classList.add('locked'); }
-function hideLogin(){ $('#login').classList.remove('show'); document.body.classList.remove('locked'); }
+function showLogin(){ const l = $('#login'); renderLogin(); l.style.display = 'flex'; void l.offsetWidth; l.classList.add('show'); document.body.classList.add('locked'); }
+function hideLogin(){
+  const l = $('#login'); l.classList.remove('show'); document.body.classList.remove('locked');
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  setTimeout(() => { if (!l.classList.contains('show')) l.style.display = 'none'; }, 650);   // niente residui di backdrop-filter su iOS
+}
 function renderLogin(){ setHTML($('#loginGrid'), PEOPLE.map(p => `<button class="pick" type="button" data-act="pick" data-name="${p}" style="--c:${colorOf(p)}"><span class="pav">${av(p)}</span><b>${p}</b></button>`).join('')); }
 function renderMeBtn(){
   const b = $('#meBtn');
@@ -719,7 +731,8 @@ function tickCountdown(){
 
 /* ═══════════ TICKETS ═══════════ */
 const KINDS = {volo:'✈ Volo', tour:'🐋 Esperienza', alloggio:'🏠 Alloggio', altro:'📌 Altro'};
-const PLANE = '<svg viewBox="0 0 24 24"><path d="M2 12 22 3l-6 9 6 9z"/></svg>';
+const MAP_URL = 'https://www.google.com/maps/d/viewer?mid=198LG-uiR9r8d2ZBQrA3tVeynsl_VoGc';
+const PLANE = '<span class="plane">✈️</span>';
 function routeHtml(r){
   const p = r.split(/→|->|>/).map(s => s.trim()).filter(Boolean);
   return p.length === 2 ? `<span>${esc(p[0])}</span><span class="pl">${PLANE}</span><span>${esc(p[1])}</span>` : `<span>${esc(r)}</span>`;
@@ -739,7 +752,26 @@ function ticketHtml(t){
       <label class="btn ghost upload">+ Carica file<input type="file" multiple hidden data-act="upload" data-id="${esc(t.id)}"></label>
     </div></article>`;
 }
-function renderTickets(){ patchList($('#ticketsGrid'), list(db.tickets), t => t.id, ticketHtml, 'cell'); }
+const STAY = {
+  addr:'Elvegårdsvegen 120, Brensholmen', area:'Brensholmen · circa 1 ora d’auto da Tromsø', when:'15 dic → 19 dic 2026',
+  url:'https://www.airbnb.it/rooms/1386923506756762506?source_impression_id=p3_1796172547_P3CsbeIDzA0L8knT',
+  photos:['4a378259-58cc-49bd-a739-f47efc715259','47ee446e-a037-4a50-bf7d-2f24f13800e6','2bd7bf13-9b66-46bb-aa54-524dc59eff74','f4479c3c-eb36-4608-bfa5-b986bee7cef2','42fe1006-5b49-4ab7-ad41-5e92d112a5b5','b6e43d2f-aa67-4dd5-99b9-4e99b4f26268','bb6bc2e1-2dfe-42ae-bdfb-44b2a37b1f2f']
+    .map(i => `https://a0.muscache.com/im/pictures/hosting/Hosting-1386923506756762506/original/${i}.jpeg?im_w=720`)
+};
+function stayHtml(){
+  const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(STAY.addr + ', Norway');
+  return `<article class="card ticket stay">
+    <div class="ticket-top"><span class="badge">🏠 Alloggio</span><span class="lockmark">🔒 confermato</span></div>
+    <div class="photos">${STAY.photos.map(u => `<img src="${esc(u)}" loading="lazy" alt="Foto dell'alloggio" onerror="this.remove()">`).join('')}</div>
+    <h3>${esc(STAY.addr)}</h3>
+    <div class="when">${esc(STAY.when)}</div>
+    <p class="details">${esc(STAY.area)}</p>
+    <div class="ticket-actions"><a class="btn ghost" href="${esc(maps)}" target="_blank" rel="noopener">📍 Apri in Maps</a><a class="btn ghost" href="${esc(STAY.url)}" target="_blank" rel="noopener">Foto e annuncio ↗</a></div></article>`;
+}
+function renderTickets(){
+  const items = [{id:'__stay'}, ...list(db.tickets).filter(t => t.id !== 'airbnb')];
+  patchList($('#ticketsGrid'), items, t => t.id, t => t.id === '__stay' ? stayHtml() : ticketHtml(t), 'cell');
+}
 const ticketFields = [
   {name:'kind', label:'Tipo', type:'select', options:Object.entries(KINDS).map(([v,l])=>({v,l}))},
   {name:'title', label:'Titolo', required:true, placeholder:'Es. Tour delle balene'},
@@ -801,18 +833,12 @@ function mapEmbed(u){
   return null;
 }
 function renderMap(){
-  const m = mapEmbed((db.config || {}).mapUrl), box = $('#mapBox');
-  setHTML($('#mapTools'), `${m ? `<a class="btn ghost" href="${esc(m.view)}" target="_blank" rel="noopener">Apri in Maps ↗</a> ` : ''}<button class="btn ghost" data-act="edit-map" type="button">✎ ${m ? 'Cambia' : 'Imposta'} mappa</button>`);
+  const m = mapEmbed(MAP_URL), box = $('#mapBox');
+  setHTML($('#mapTools'), m ? `<a class="btn ghost" href="${esc(m.view)}" target="_blank" rel="noopener">Apri in Maps ↗</a>` : '');
   const key = m ? m.embed : '';
   if (key === lastMap) return; lastMap = key;
   box.innerHTML = m ? `<div class="frame"><iframe src="${esc(m.embed)}" allowfullscreen loading="lazy"></iframe></div>`
-    : '<div class="empty">Nessuna mappa collegata.<br>Incolla il link condiviso di Google My Maps.<br><button class="btn" data-act="edit-map" type="button">Imposta mappa</button></div>';
-}
-async function editMap(){
-  const v = await openForm({title:'Mappa My Maps', intro:'In My Maps: Condividi → «Chiunque abbia il link» → copia il link e incollalo qui.', fields:[{name:'url', label:'Link My Maps', type:'url', placeholder:'https://www.google.com/maps/d/…?mid=…', required:true}], values:{url:(db.config||{}).mapUrl}});
-  if (!v) return;
-  if (!mapEmbed(v.url)){ toast('Link non riconosciuto: deve contenere /maps/d/ e mid=', true); return; }
-  dbSet('config/mapUrl', v.url);
+    : '<div class="empty">Mappa non disponibile.</div>';
 }
 
 /* ═══════════ WEATHER ═══════════ */
@@ -920,7 +946,6 @@ function renderSun(){
     <div class="sun-stats">
       <div class="stat"><small>Luce massima</small><b>~${fmtLux(maxLog)} lux alle ${hm(imax)}</b><span>${up.length ? `Sole sopra l'orizzonte ${fmt(up)}` : `Il sole non sorge: resta a ${max.toFixed(1)}° sotto l'orizzonte`}</span></div>
       <div class="stat"><small>Luce da crepuscolo (&gt; 3 lux)</small><b>${fmt(civil)}</b><span>${dur(civil)} per muoversi senza torcia</span></div>
-      <div class="stat"><small>Cielo scuro (&lt; 0,02 lux)</small><b>${fmt(dark)}</b><span>${dur(dark)} · ideale per le aurore</span></div>
     </div><p class="wx-meta" style="margin-top:12px">Stima della luminosità del cielo (scala logaritmica) a cielo sereno e senza luna, per l'orario di Tromsø (stesso fuso dell'Italia). Le nuvole la riducono.</p>`;
 }
 function scrub(e){
@@ -974,9 +999,9 @@ function renderBring(){
   const B = list(db.bring), opts = sel => `<option value="">— da assegnare —</option>${PEOPLE.map(p => `<option value="${esc(p)}" ${p===sel?'selected':''}>${esc(p)}</option>`).join('')}`;
   const sel = $('#brWho');
   if (!whoKey){ whoKey = '1'; sel.innerHTML = opts(me); }
-  setHTML($('#bringTally'), PEOPLE.map(p => { const n = B.filter(b => b.who === p).length; return n ? `<span style="--c:${colorOf(p)}"><i class="pav">${av(p)}</i>${esc(p)} · ${n}</span>` : ''; }).join('') + (B.some(b => !b.who) ? `<span><i class="pav" style="--c:#8ea7b8">?</i>da assegnare · ${B.filter(b => !b.who).length}</span>` : ''));
+  setHTML($('#bringTally'), PEOPLE.map(p => { const n = B.filter(b => b.who === p).length; return n ? `<span style="--c:${colorOf(p)}"><i class="pav">${av(p)}</i>${esc(p)} · ${n}</span>` : ''; }).join('') + (B.some(b => !b.who && !b.done) ? `<span class="warnchip">⚠️ da assegnare · ${B.filter(b => !b.who && !b.done).length}</span>` : ''));
   $('#bringEmpty').hidden = B.length > 0;
-  patchList($('#bringList'), B, b => b.id, b => `<div class="rin ${b.done?'done':''} ${justId === b.id && Date.now()-justT < 900 ? 'fresh' : ''}"><label class="main"><input type="checkbox" data-act="bring-done" data-id="${esc(b.id)}" ${b.done?'checked':''}><span class="name">${esc(b.name)}</span></label>
+  patchList($('#bringList'), B, b => b.id, b => `<div class="rin ${b.done?'done':''} ${!b.who&&!b.done?'unassigned':''} ${justId === b.id && Date.now()-justT < 900 ? 'fresh' : ''}"><label class="main"><input type="checkbox" data-act="bring-done" data-id="${esc(b.id)}" ${b.done?'checked':''}><span class="name">${!b.who&&!b.done?'<span class="warn">⚠️</span> ':''}${esc(b.name)}</span></label>
       <select data-act="bring-who" data-id="${esc(b.id)}">${opts(b.who)}</select><button class="icon del" data-act="bring-del" data-id="${esc(b.id)}" title="Rimuovi">×</button></div>`, 'row');
 }
 function bringAdd(){
@@ -1034,7 +1059,6 @@ const A = {
   'del-ticket': el => { const id = el.dataset.id, t = (db.tickets || {})[id]; if (t && !t.locked && confirm(`Eliminare «${t.title}»?`)){ Object.keys(t.files || {}).forEach(fid => dbWrite('DELETE', `nnn_files/${fid}`)); dbDel(`tickets/${id}`); } },
   'open-file': el => openFile(el.dataset.id, el.dataset.fid),
   'del-file': el => { const id = el.dataset.id, fid = el.dataset.fid, f = ((db.tickets || {})[id] || {}).files?.[fid]; if (f && confirm(`Rimuovere ${f.name}?`)){ dbDel(`tickets/${id}/files/${fid}`); dbWrite('DELETE', `nnn_files/${fid}`); } },
-  'edit-map': editMap,
   'edit-play': editPlay,
   'sun-day': el => { sunDay = el.dataset.day; renderSun(); if (el.classList.contains('wx-day')) $('#sunBox').scrollIntoView({behavior:'smooth', block:'center'}); },
   'pack-add': packAdd,
