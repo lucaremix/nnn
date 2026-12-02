@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050d1c" />
+  <title>NNN · No Nut Norway</title>
+  <link rel="icon" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --ink:#e9f4f8; --muted:#8ea7b8; --line:rgba(150,230,255,.15);
+      --aur:#5dffb4; --aur2:#38d6e8; --vio:#9a7bff; --warn:#ff8a6b;
+      --card:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.025));
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:76px}
+    body{font-family:'DM Sans',sans-serif;font-weight:400;color:var(--ink);background:#030712;min-height:100vh;overflow-x:hidden;line-height:1.5}
+    h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.02em}
+    a{color:inherit}
+
+    /* ── SKY ── */
+    .sky{position:fixed;inset:0;z-index:-3;background:radial-gradient(120% 90% at 50% 125%,#0d3047 0%,#071a30 45%,#030712 100%)}
+    .stars{position:fixed;inset:0;z-index:-2;opacity:.75;background-size:520px 520px;
+      background-image:
+        radial-gradient(1.2px 1.2px at 8% 14%,#fff 50%,transparent 52%),
+        radial-gradient(1px 1px at 22% 62%,#cfe 50%,transparent 52%),
+        radial-gradient(1.4px 1.4px at 37% 28%,#fff 50%,transparent 52%),
+        radial-gradient(1px 1px at 51% 80%,#fff 50%,transparent 52%),
+        radial-gradient(1.2px 1.2px at 64% 9%,#dff 50%,transparent 52%),
+        radial-gradient(1px 1px at 76% 46%,#fff 50%,transparent 52%),
+        radial-gradient(1.5px 1.5px at 88% 72%,#fff 50%,transparent 52%),
+        radial-gradient(1px 1px at 93% 22%,#cfe 50%,transparent 52%),
+        radial-gradient(1px 1px at 14% 90%,#fff 50%,transparent 52%),
+        radial-gradient(1.2px 1.2px at 46% 52%,#fff 50%,transparent 52%)}
+    .aurora{position:fixed;left:-25%;right:-25%;top:-12%;height:75vh;z-index:-1;pointer-events:none;filter:blur(70px);opacity:.5}
+    .aurora i{position:absolute;display:block;border-radius:50%}
+    .aurora i:nth-child(1){left:8%;top:18%;width:55%;height:38%;background:linear-gradient(90deg,transparent,#2dffb0,#1fd5c9,transparent);animation:d1 19s ease-in-out infinite alternate}
+    .aurora i:nth-child(2){left:38%;top:34%;width:50%;height:30%;background:linear-gradient(90deg,transparent,#8b6cff,#38d6e8,transparent);animation:d2 25s ease-in-out infinite alternate}
+    .aurora i:nth-child(3){left:-4%;top:46%;width:46%;height:26%;background:linear-gradient(90deg,transparent,#5dffb4,transparent);animation:d3 22s ease-in-out infinite alternate}
+    @keyframes d1{to{transform:translate(14%,10%) rotate(7deg) scaleX(1.15)}}
+    @keyframes d2{to{transform:translate(-18%,-6%) rotate(-8deg) scaleX(.9)}}
+    @keyframes d3{to{transform:translate(20%,-10%) rotate(5deg) scaleX(1.2)}}
+    @media (prefers-reduced-motion:reduce){.aurora i{animation:none}html{scroll-behavior:auto}}
+
+    /* ── NAV ── */
+    nav{position:fixed;inset:0 0 auto 0;z-index:50;height:60px;display:flex;align-items:center;gap:14px;padding:0 16px;
+      background:rgba(4,10,22,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;letter-spacing:.04em;
+      background:linear-gradient(90deg,var(--aur),var(--aur2));-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+    nav ul{list-style:none;display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+    nav ul::-webkit-scrollbar{display:none}
+    nav ul a{display:block;white-space:nowrap;text-decoration:none;color:var(--muted);font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;padding:8px 10px;border-radius:8px;transition:.2s}
+    nav ul a:hover{color:var(--aur);background:rgba(93,255,180,.07)}
+    .samu-btn{white-space:nowrap;text-decoration:none;font-weight:700;font-size:12.5px;padding:8px 14px;border-radius:999px;color:#04101f;background:linear-gradient(90deg,var(--aur),var(--aur2));box-shadow:0 0 18px rgba(93,255,180,.25);transition:.2s}
+    .samu-btn:hover{transform:translateY(-1px);box-shadow:0 0 26px rgba(93,255,180,.45)}
+    #authBtn{white-space:nowrap;font:inherit;font-size:12px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;transition:.2s}
+    #authBtn:hover{color:var(--ink);border-color:var(--aur)}
+    #authBtn.on{color:var(--aur);border-color:rgba(93,255,180,.4)}
+    @media(max-width:720px){.hide-sm{display:none}}
+
+    /* ── HERO ── */
+    .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 20px 60px;gap:22px}
+    .hero-logo{width:min(560px,82vw);height:auto;filter:drop-shadow(0 10px 50px rgba(93,255,180,.18))}
+    .hero-title{display:none;font-size:clamp(56px,14vw,128px);line-height:.9;
+      background:linear-gradient(100deg,var(--aur),var(--aur2) 55%,var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-title small{display:block;font-size:.28em;letter-spacing:.18em;text-transform:uppercase;margin-top:12px;color:var(--ink);-webkit-text-fill-color:var(--ink);font-weight:600}
+    body.nologo .hero-title{display:block}
+    .hero-sub{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--aur)}
+    .hero-edit{font:inherit;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:none;border:none;cursor:pointer;margin-left:8px}
+    .hero-edit:hover{color:var(--aur)}
+    .countdown{display:flex;gap:10px;margin-top:6px}
+    .cd{min-width:74px;padding:14px 8px 10px;border-radius:16px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(8px)}
+    .cd b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,7vw,42px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+    .cd span{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+    #cdLabel{font-size:14px;color:var(--muted)}
+    .scroll-hint{margin-top:16px;color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;animation:bob 2s infinite}
+    @keyframes bob{50%{transform:translateY(6px)}}
+    @media(max-width:460px){.cd{min-width:62px}.countdown{gap:7px}}
+
+    /* ── SECTIONS ── */
+    section.s{max-width:1080px;margin:0 auto;padding:84px 18px 20px}
+    .eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--aur);margin-bottom:8px}
+    .s h2{font-size:clamp(30px,6vw,46px);line-height:1.05;margin-bottom:10px}
+    .s .lede{color:var(--muted);max-width:620px;margin-bottom:28px}
+    .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(10px)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+
+    /* buttons / inputs */
+    .btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:700;font-size:13px;color:#04101f;background:linear-gradient(90deg,var(--aur),var(--aur2));border:none;border-radius:11px;padding:10px 16px;cursor:pointer;text-decoration:none;transition:.2s}
+    .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+    .btn.ghost{color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);font-weight:500}
+    .btn.ghost:hover{border-color:var(--aur);color:var(--aur)}
+    .icon{background:none;border:none;color:var(--muted);font-size:16px;cursor:pointer;padding:2px 6px;border-radius:6px;line-height:1;transition:.15s}
+    .icon:hover{color:var(--aur);background:rgba(255,255,255,.06)}
+    .icon.del:hover,.icon.sm:hover{color:var(--warn)}
+    .chip{font:inherit;font-size:13px;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;transition:.15s}
+    .chip:hover{border-color:var(--aur)}
+    .chip.on{background:linear-gradient(90deg,rgba(93,255,180,.22),rgba(56,214,232,.22));border-color:var(--aur);color:var(--aur)}
+    input[type=text],input[type=url],input[type=password],input[type=datetime-local],select,textarea{width:100%;font:inherit;font-size:14px;color:var(--ink);background:rgba(4,12,26,.6);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;transition:.15s}
+    input:focus,select:focus,textarea:focus{border-color:var(--aur)}
+    select option{background:#0b1d33}
+    input::placeholder,textarea::placeholder{color:#5f7686}
+    .addrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+    .addrow input[type=text]{flex:2;min-width:160px}
+    .addrow select{flex:1;min-width:130px}
+
+    /* tickets */
+    .ticket{display:flex;flex-direction:column;gap:10px}
+    .ticket-top{display:flex;justify-content:space-between;align-items:center}
+    .badge{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--aur);border:1px solid rgba(93,255,180,.35);border-radius:999px;padding:3px 10px}
+    .ticket h3{font-size:19px;line-height:1.2}
+    .route{display:flex;align-items:center;gap:12px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:30px;letter-spacing:.02em}
+    .route .pl{flex:1;height:1px;background:linear-gradient(90deg,var(--aur),var(--aur2));position:relative;min-width:30px}
+    .route .pl::after{content:'✈';position:absolute;right:50%;top:-11px;font-size:16px;color:var(--aur2);transform:translateX(50%)}
+    .when{color:var(--aur2);font-weight:500;font-size:14px}
+    .details{color:var(--muted);font-size:13.5px;white-space:pre-line}
+    .files{display:flex;flex-direction:column;gap:6px}
+    .file{display:flex;align-items:center;justify-content:space-between;gap:6px;background:rgba(93,255,180,.06);border:1px solid rgba(93,255,180,.2);border-radius:10px;padding:2px 4px 2px 4px}
+    .file .chip{border:none;background:none;text-align:left;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .ticket-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+    .upload{cursor:pointer}
+
+    /* map / playlist */
+    .frame{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#06101f}
+    .frame iframe{display:block;width:100%;border:0}
+    #mapBox iframe{height:520px}
+    .empty{text-align:center;padding:40px 20px;color:var(--muted);border:1px dashed var(--line);border-radius:18px}
+    .empty .btn{margin-top:14px}
+
+    /* weather */
+    .wx-wrap{display:grid;gap:14px}
+    .wx-now{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
+    .wx-big{display:flex;align-items:center;gap:14px}
+    .wx-big .em{font-size:52px;line-height:1}
+    .wx-big b{font-family:'Bricolage Grotesque',sans-serif;font-size:50px;font-weight:800;line-height:1}
+    .wx-meta{color:var(--muted);font-size:13.5px}
+    .kp{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 14px;font-size:13px;border:1px solid rgba(154,123,255,.45);background:rgba(154,123,255,.1)}
+    .kp b{color:#c9b8ff}
+    .wx-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+    .wx-day{display:flex;flex-direction:column;gap:6px;text-align:center}
+    .wx-day .d{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--aur)}
+    .wx-day .em{font-size:34px}
+    .wx-day .t{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px}
+    .wx-day .t small{color:var(--muted);font-weight:600;font-size:15px}
+    .wx-day .m{font-size:12px;color:var(--muted)}
+    .wx-day.na{opacity:.55;justify-content:center}
+
+    /* sun */
+    .sun-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+    .sun-head h3{font-size:22px}
+    .tabs{display:flex;gap:6px;flex-wrap:wrap}
+    .sunsvg{width:100%;height:auto;display:block}
+    .legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 16px;font-size:12px;color:var(--muted)}
+    .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+    .sun-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+    .stat{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(255,255,255,.03)}
+    .stat small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+    .stat b{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800}
+    .stat span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+
+    /* packing / bring */
+    .people{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+    .people .lab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+    .prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+    .prog div{font-size:12.5px;color:var(--muted)}
+    .prog b{color:var(--ink)}
+    .meter{height:6px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:5px;overflow:hidden}
+    .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--aur),var(--aur2));border-radius:99px;transition:width .3s}
+    .list{display:flex;flex-direction:column}
+    .row{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}
+    .row:first-child{border-top:1px solid var(--line)}
+    .row label.main{display:flex;align-items:center;gap:12px;flex:1;cursor:pointer;min-width:0}
+    .row .name{flex:1;min-width:0;overflow-wrap:anywhere}
+    .row.done .name{text-decoration:line-through;color:var(--muted)}
+    input[type=checkbox]{appearance:none;width:20px;height:20px;border:1.5px solid var(--aur);border-radius:6px;background:transparent;cursor:pointer;flex-shrink:0;display:grid;place-content:center;transition:.15s}
+    input[type=checkbox]:checked{background:var(--aur)}
+    input[type=checkbox]:checked::after{content:'✓';font-size:13px;font-weight:800;color:#04101f;line-height:1}
+    .dots{display:flex;gap:4px}
+    .dot{width:22px;height:22px;border-radius:50%;display:grid;place-content:center;font-style:normal;font-size:10.5px;font-weight:700;border:1px solid var(--line);color:#5f7686}
+    .dot.on{background:var(--aur);border-color:var(--aur);color:#04101f}
+    .lnk{font-size:12px;color:var(--aur);text-decoration:none;border:1px solid rgba(93,255,180,.35);border-radius:6px;padding:2px 9px;white-space:nowrap}
+    .lnk:hover{background:var(--aur);color:#04101f}
+    .row select{width:auto;min-width:130px;max-width:170px;padding:7px 10px;font-size:13px}
+
+    /* links */
+    .linkcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;position:relative;transition:.2s}
+    a.linkcard:hover{border-color:var(--aur);transform:translateY(-2px)}
+    .linkcard h3{font-size:17px;padding-right:56px}
+    .linkcard p{font-size:13.5px;color:var(--muted)}
+    .linkcard .tools{position:absolute;top:12px;right:10px;display:flex}
+
+    /* samu cta */
+    .samu{margin:90px auto 0;max-width:1080px;padding:0 18px}
+    .samu a{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;text-decoration:none;padding:34px;border-radius:24px;border:1px solid rgba(93,255,180,.35);
+      background:linear-gradient(110deg,rgba(93,255,180,.16),rgba(56,214,232,.1) 50%,rgba(154,123,255,.16));transition:.25s}
+    .samu a:hover{transform:translateY(-3px);box-shadow:0 14px 50px rgba(93,255,180,.15)}
+    .samu h2{font-size:clamp(26px,5vw,38px)}
+    .samu p{color:var(--muted)}
+    .samu .arrow{font-size:34px;color:var(--aur)}
+
+    footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:.1em;padding:50px 20px 40px}
+
+    /* dialog */
+    dialog{margin:auto;background:#0a1b30;color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:26px;width:min(520px,92vw);box-shadow:0 30px 100px rgba(0,0,0,.6)}
+    dialog::backdrop{background:rgba(2,6,14,.72);backdrop-filter:blur(5px)}
+    dialog h3{font-size:22px;margin-bottom:6px}
+    dialog .intro{color:var(--muted);font-size:13px;margin-bottom:14px}
+    .fld{display:block;margin-top:12px}
+    .fld span{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+    .dlg-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+    #viewDlg{width:min(900px,96vw)}
+    #viewDlg .vb{margin:14px 0;border-radius:12px;overflow:hidden;background:#000;max-height:70vh;display:flex;justify-content:center}
+    #viewDlg iframe{width:100%;height:70vh;border:0;background:#fff}
+    #viewDlg img{max-width:100%;max-height:70vh;object-fit:contain}
+    #viewDlg .vt{display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+    #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,10px);z-index:999;background:linear-gradient(90deg,var(--aur),var(--aur2));color:#04101f;padding:11px 20px;border-radius:12px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}
+    #toast.show{opacity:1;transform:translate(-50%,0)}
+    #toast.err{background:var(--warn);color:#210c06}
+  </style>
+</head>
+<body>
+<div class="sky"></div><div class="stars"></div>
+<div class="aurora"><i></i><i></i><i></i></div>
+
+<nav>
+  <a class="brand" href="#top">NNN</a>
+  <ul>
+    <li><a href="#prenotazioni">Prenotazioni</a></li>
+    <li><a href="#mappa">Mappa</a></li>
+    <li><a href="#meteo">Meteo &amp; luce</a></li>
+    <li><a href="#valigia">Valigia</a></li>
+    <li><a href="#portiamo">Chi porta cosa</a></li>
+    <li><a href="#musica">Musica</a></li>
+    <li><a href="#link">Link</a></li>
+  </ul>
+  <button id="authBtn" type="button" data-act="auth">🔒 Sblocca</button>
+  <a class="samu-btn" href="samustudente.html">Samu Studente →</a>
+</nav>
+
+<header class="hero" id="top">
+  <img class="hero-logo" src="logo.png" alt="NNN – No Nut Norway" onerror="document.body.classList.add('nologo');this.remove()" />
+  <h1 class="hero-title">NNN<small>No Nut Norway</small></h1>
+  <p class="hero-sub"><span id="heroSub">Tromsø</span><button class="hero-edit" data-act="edit-trip" type="button">✎ date</button></p>
+  <div class="countdown" id="countdown">
+    <div class="cd"><b id="cdD">--</b><span>giorni</span></div>
+    <div class="cd"><b id="cdH">--</b><span>ore</span></div>
+    <div class="cd"><b id="cdM">--</b><span>min</span></div>
+    <div class="cd"><b id="cdS">--</b><span>sec</span></div>
+  </div>
+  <p id="cdLabel"></p>
+  <a class="scroll-hint" href="#prenotazioni">↓ Esplora</a>
+</header>
+
+<section class="s" id="prenotazioni">
+  <div class="eyebrow">Biglietti &amp; alloggio</div>
+  <h2>Prenotazioni</h2>
+  <p class="lede">I file caricati sono cifrati nel browser con la password del gruppo: nella repo restano illeggibili senza.</p>
+  <div class="bar"><span></span><button class="btn" data-act="add-ticket" type="button">+ Aggiungi</button></div>
+  <div id="ticketsBox"></div>
+</section>
+
+<section class="s" id="mappa">
+  <div class="eyebrow">Percorso</div>
+  <h2>Mappa</h2>
+  <div class="bar"><span></span><span id="mapTools"></span></div>
+  <div id="mapBox"></div>
+</section>
+
+<section class="s" id="meteo">
+  <div class="eyebrow">Tromsø · 69.65°N</div>
+  <h2>Meteo &amp; luce</h2>
+  <p class="lede">Previsioni da Open-Meteo, attività aurorale da NOAA. Il sole non sorge in questo periodo: qui sotto vedi quanta luce c'è davvero.</p>
+  <div class="wx-wrap" id="weatherBox"><div class="empty">Carico il meteo…</div></div>
+  <div class="card" id="sunBox" style="margin-top:14px"></div>
+</section>
+
+<section class="s" id="valigia">
+  <div class="eyebrow">Equipaggiamento</div>
+  <h2>Valigia</h2>
+  <p class="lede">Scegli chi sei e spunta: ognuno ha la sua lista, gli altri vedono chi ha già preso cosa.</p>
+  <div id="packBox"></div>
+</section>
+
+<section class="s" id="portiamo">
+  <div class="eyebrow">Di gruppo</div>
+  <h2>Chi porta cosa</h2>
+  <p class="lede">Cose in comune: assegna ogni oggetto a qualcuno e spuntalo quando è in valigia.</p>
+  <div id="bringBox"></div>
+</section>
+
+<section class="s" id="musica">
+  <div class="eyebrow">Colonna sonora</div>
+  <h2>Playlist</h2>
+  <div class="bar"><span></span><span id="playTools"></span></div>
+  <div id="playBox"></div>
+</section>
+
+<section class="s" id="link">
+  <div class="eyebrow">Risorse</div>
+  <h2>Link utili</h2>
+  <div class="bar"><span></span><button class="btn" data-act="add-link" type="button">+ Aggiungi</button></div>
+  <div id="linksBox"></div>
+</section>
+
+<div class="samu">
+  <a href="samustudente.html">
+    <div><div class="eyebrow">Pagina speciale</div><h2>Samu Studente</h2><p>Vai alla pagina dedicata.</p></div>
+    <span class="arrow">→</span>
+  </a>
+</div>
+
+<footer>NNN · No Nut Norway · Tromsø 2026</footer>
+
+<dialog id="formDlg"></dialog>
+<dialog id="viewDlg"></dialog>
+<div id="toast"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ═══════════ CONFIG ═══════════ */
+const CFG = { owner:'lucaremix', repo:'nnn', branch:'main', lat:69.6492, lon:18.9553, tz:1 }; // tz: Tromsø e Italia = UTC+1 a dicembre
+const repoPath = `/repos/${CFG.owner}/${CFG.repo}`;
+
+/* ═══════════ UTILS ═══════════ */
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => { try { const x = new URL(u); return ['http:','https:'].includes(x.protocol) ? x.href : ''; } catch { return ''; } };
+const uid = () => Math.random().toString(36).slice(2,8) + Date.now().toString(36).slice(-4);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const enc = new TextEncoder(), dec = new TextDecoder();
+const bytesToB64 = b => { let s=''; const C=0x8000; for (let i=0;i<b.length;i+=C) s += String.fromCharCode.apply(null, b.subarray(i,i+C)); return btoa(s); };
+const b64ToBytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+let toastT;
+function toast(msg, err=false){ const t=$('#toast'); t.textContent=msg; t.className='show'+(err?' err':''); clearTimeout(toastT); toastT=setTimeout(()=>t.className='',err?4500:2400); }
+
+/* ═══════════ CRYPTO (AES-GCM + PBKDF2) ═══════════ */
+async function deriveKey(password, salt){
+  const km = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:150000, hash:'SHA-256'}, km, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+}
+async function encryptBytes(password, bytes){
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv}, await deriveKey(password, salt), bytes));
+  const out = new Uint8Array(28 + ct.length); out.set(salt,0); out.set(iv,16); out.set(ct,28); return out;
+}
+async function decryptBytes(password, buf){
+  const salt = buf.slice(0,16), iv = buf.slice(16,28), ct = buf.slice(28);
+  return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM', iv}, await deriveKey(password, salt), ct));
+}
+
+/* ═══════════ STATE ═══════════ */
+function normalize(d){
+  d = d && typeof d === 'object' ? d : {};
+  d.meta = d.meta || {};
+  d.people = Array.isArray(d.people) && d.people.length ? d.people : ['Luca','Lev'];
+  d.trip = Object.assign({depart:'2026-12-15T16:35', ret:'2026-12-19T21:30'}, d.trip);
+  d.tickets = d.tickets || [];
+  d.packing = d.packing || {}; d.packing.items = d.packing.items || []; d.packing.checks = d.packing.checks || {};
+  d.bring = d.bring || []; d.links = d.links || [];
+  d.mapUrl = d.mapUrl || ''; d.playlist = d.playlist || '';
+  return d;
+}
+let state = normalize({}), remoteSha = null, token = null, pw = null, branch = CFG.branch;
+let me = localStorage.getItem('nnn_me') || '';
+
+/* ═══════════ GITHUB API ═══════════ */
+async function gh(path, {method='GET', body, raw=false} = {}){
+  const r = await fetch('https://api.github.com' + path, {
+    method, cache:'no-store',
+    headers: {'Accept': raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', 'Authorization':`Bearer ${token}`, 'X-GitHub-Api-Version':'2022-11-28', ...(body ? {'Content-Type':'application/json'} : {})},
+    body: body ? JSON.stringify(body) : undefined
+  });
+  if (!r.ok){ let m = r.statusText; try { m = (await r.json()).message || m; } catch {} const e = new Error(m); e.status = r.status; throw e; }
+  return raw ? r.arrayBuffer() : r.json();
+}
+const encPath = p => p.split('/').map(encodeURIComponent).join('/');
+async function ghGetData(){
+  try {
+    const j = await gh(`${repoPath}/contents/data.json?ref=${encodeURIComponent(branch)}`);
+    return { data: normalize(JSON.parse(dec.decode(b64ToBytes(j.content.replace(/\n/g,''))))), sha: j.sha };
+  } catch(e){ if (e.status === 404) return { data: normalize({}), sha: null }; throw e; }
+}
+async function ghPut(path, bytes, sha, message){
+  const body = { message, content: bytesToB64(bytes), branch }; if (sha) body.sha = sha;
+  const j = await gh(`${repoPath}/contents/${encPath(path)}`, {method:'PUT', body});
+  return j.content.sha;
+}
+async function ghDelete(path, message){
+  try { const j = await gh(`${repoPath}/contents/${encPath(path)}?ref=${encodeURIComponent(branch)}`); await gh(`${repoPath}/contents/${encPath(path)}`, {method:'DELETE', body:{message, sha:j.sha, branch}}); } catch {}
+}
+let lockChain = Promise.resolve();
+const withLock = fn => (lockChain = lockChain.then(fn, fn));
+
+/* ═══════════ UNLOCK ═══════════ */
+async function activateToken(t){
+  token = t;
+  try {
+    const info = await gh(repoPath);
+    branch = info.default_branch || branch;
+    if (info.permissions && !info.permissions.push) toast('Il token non ha permessi di scrittura sulla repo', true);
+  } catch(e){ /* offline o rate limit: si prosegue */ }
+}
+async function tryPw(p){
+  let t;
+  try { t = dec.decode(await decryptBytes(p, b64ToBytes(state.meta.tokenEnc))); } catch { return false; }
+  pw = p; localStorage.setItem('nnn_pw', p);
+  await activateToken(t); renderAuth(); return true;
+}
+async function autoUnlock(){
+  const saved = localStorage.getItem('nnn_pw');
+  if (!saved || !state.meta.tokenEnc) return false;
+  return tryPw(saved);
+}
+let unlocking = null;
+function requireUnlock(){
+  if (token && pw) return Promise.resolve(true);
+  if (!unlocking) unlocking = doUnlock().finally(() => unlocking = null);
+  return unlocking;
+}
+async function doUnlock(){
+  if (await autoUnlock()) return true;
+  for(;;){
+    const setup = !state.meta.tokenEnc;
+    const fields = [{name:'pw', label:'Password del gruppo', type:'password', required:true}];
+    if (setup) fields.push({name:'tok', label:'Token GitHub (solo prima configurazione)', type:'password', required:true});
+    const v = await openForm({
+      title: setup ? 'Configurazione iniziale' : 'Sblocca le modifiche',
+      intro: setup
+        ? 'Crea un <b>fine-grained token</b> su GitHub limitato alla repo <code>lucaremix/nnn</code> con permesso <b>Contents: Read and write</b>. Verrà cifrato con la password e salvato nel sito: gli amici dovranno solo inserire la password.'
+        : 'Inserisci la password per modificare il sito e aprire i file dei biglietti.',
+      fields, submit: setup ? 'Configura' : 'Sblocca'
+    });
+    if (!v) return false;
+    if (!setup){ if (await tryPw(v.pw)) return true; toast('Password errata', true); continue; }
+    try {
+      await activateToken(v.tok);
+      await gh(repoPath); // verifica accesso
+      const { data, sha } = await ghGetData();
+      data.meta.tokenEnc = bytesToB64(await encryptBytes(v.pw, enc.encode(v.tok)));
+      data.meta.updated = new Date().toISOString();
+      remoteSha = await ghPut('data.json', enc.encode(JSON.stringify(data, null, 2)), sha, 'NNN: configurazione accesso');
+      state = data; pw = v.pw; localStorage.setItem('nnn_pw', v.pw);
+      toast('Configurato! Ora tutti possono sbloccare con la password.'); renderAll(); return true;
+    } catch(e){ token = null; toast('Token non valido o senza accesso: ' + e.message, true); }
+  }
+}
+function lockAgain(){ token = null; pw = null; localStorage.removeItem('nnn_pw'); renderAuth(); toast('Modifiche bloccate su questo dispositivo'); }
+
+/* ═══════════ SAVE QUEUE ═══════════ */
+let pending = [], flushTimer = null, flushing = false;
+async function mutate(fn){
+  if (!(await requireUnlock())){ renderAll(); return false; }
+  fn(state); renderAll();
+  pending.push(fn);
+  clearTimeout(flushTimer); flushTimer = setTimeout(flush, 700);
+  return true;
+}
+function flush(){
+  if (flushing) return; flushing = true;
+  return withLock(async () => {
+    while (pending.length){
+      const batch = pending; pending = [];
+      let ok = false;
+      for (let a=0; a<5 && !ok; a++){
+        try {
+          const { data, sha } = await ghGetData();
+          batch.forEach(f => f(data));
+          data.meta.updated = new Date().toISOString();
+          remoteSha = await ghPut('data.json', enc.encode(JSON.stringify(data, null, 2)), sha, `NNN: aggiornamento${me ? ' ('+me+')' : ''}`);
+          state = data; pending.forEach(f => f(state)); ok = true;
+        } catch(e){
+          if (e.status === 409 || e.status === 422) await sleep(500*(a+1));
+          else { toast('Salvataggio fallito: ' + e.message, true); break; }
+        }
+      }
+      if (!ok){ try { const r = await ghGetData(); state = r.data; remoteSha = r.sha; } catch {} }
+      renderAll();
+    }
+  }).finally(() => flushing = false);
+}
+async function poll(){
+  if (!token || document.hidden || flushing || pending.length) return;
+  if (document.querySelector('dialog[open]')) return;
+  const ae = document.activeElement; if (ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName)) return;
+  try { const r = await ghGetData(); if (r.sha && r.sha !== remoteSha){ state = r.data; remoteSha = r.sha; renderAll(); } } catch {}
+}
+async function loadPublic(){
+  try { const r = await fetch(`data.json?v=${Date.now()}`, {cache:'no-store'}); if (!r.ok) throw 0; state = normalize(await r.json()); }
+  catch { state = normalize({}); }
+}
+
+/* ═══════════ FORM DIALOG ═══════════ */
+function openForm({title, intro='', fields, values={}, submit='Salva'}){
+  return new Promise(res => {
+    const dlg = $('#formDlg'); let done = false;
+    dlg.innerHTML = `<form method="dialog" id="ff"><h3>${esc(title)}</h3>${intro ? `<p class="intro">${intro}</p>` : ''}${
+      fields.map(f => {
+        const v = values[f.name] ?? f.value ?? '';
+        let el;
+        if (f.type === 'textarea') el = `<textarea name="${f.name}" rows="${f.rows||3}" placeholder="${esc(f.placeholder||'')}">${esc(v)}</textarea>`;
+        else if (f.type === 'select') el = `<select name="${f.name}">${f.options.map(o => `<option value="${esc(o.v)}" ${o.v===v?'selected':''}>${esc(o.l)}</option>`).join('')}</select>`;
+        else el = `<input name="${f.name}" type="${f.type||'text'}" value="${esc(v)}" placeholder="${esc(f.placeholder||'')}" ${f.required?'required':''} ${f.type==='password'?'autocomplete="off"':''}>`;
+        return `<label class="fld"><span>${esc(f.label)}</span>${el}</label>`;
+      }).join('')
+    }<div class="dlg-actions"><button type="button" class="btn ghost" id="ffCancel">Annulla</button><button class="btn" type="submit">${esc(submit)}</button></div></form>`;
+    const form = $('#ff', dlg);
+    form.addEventListener('submit', e => { e.preventDefault(); const o = Object.fromEntries(new FormData(form)); Object.keys(o).forEach(k => o[k] = String(o[k]).trim()); done = true; dlg.close(); res(o); });
+    $('#ffCancel', dlg).onclick = () => dlg.close();
+    dlg.addEventListener('close', () => { if (!done) res(null); }, {once:true});
+    dlg.showModal();
+    const first = dlg.querySelector('input,textarea,select'); if (first) first.focus();
+  });
+}
+
+/* ═══════════ HERO / COUNTDOWN ═══════════ */
+const tripDate = s => new Date(s + ':00+01:00');
+function renderTripMeta(){
+  const a = state.trip.depart.slice(0,10), b = state.trip.ret.slice(0,10);
+  const da = new Date(a+'T00:00:00Z'), db = new Date(b+'T00:00:00Z');
+  const fm = (d,o) => d.toLocaleDateString('it-IT', {timeZone:'UTC', ...o});
+  const same = da.getUTCMonth() === db.getUTCMonth() && da.getUTCFullYear() === db.getUTCFullYear();
+  $('#heroSub').textContent = `Tromsø · ${same ? `${da.getUTCDate()}–${fm(db,{day:'numeric',month:'long'})}` : `${fm(da,{day:'numeric',month:'long'})} – ${fm(db,{day:'numeric',month:'long'})}`} ${db.getUTCFullYear()}`;
+}
+function tickCountdown(){
+  const dep = tripDate(state.trip.depart), ret = tripDate(state.trip.ret), now = new Date();
+  let target = dep, label = 'alla partenza ✈';
+  if (now >= dep && now < ret){ target = ret; label = 'siamo in Norvegia 🇳🇴 · al rientro mancano'; }
+  else if (now >= ret){ $('#cdLabel').textContent = 'Missione compiuta. Ci vediamo alla prossima aurora.'; ['D','H','M','S'].forEach(k => $('#cd'+k).textContent = '0'); return; }
+  const diff = Math.max(0, target - now), s = Math.floor(diff/1000);
+  const p = n => String(n).padStart(2,'0');
+  $('#cdD').textContent = Math.floor(s/86400); $('#cdH').textContent = p(Math.floor(s%86400/3600));
+  $('#cdM').textContent = p(Math.floor(s%3600/60)); $('#cdS').textContent = p(s%60);
+  $('#cdLabel').textContent = label;
+}
+
+/* ═══════════ TICKETS ═══════════ */
+const KINDS = {volo:'Volo', tour:'Esperienza', alloggio:'Alloggio', altro:'Altro'};
+function routeHtml(r){
+  const p = r.split(/→|->|>/).map(s => s.trim()).filter(Boolean);
+  return p.length === 2 ? `<span>${esc(p[0])}</span><span class="pl"></span><span>${esc(p[1])}</span>` : `<span>${esc(r)}</span>`;
+}
+function renderTickets(){
+  const box = $('#ticketsBox');
+  if (!state.tickets.length){ box.innerHTML = '<div class="empty">Nessuna prenotazione ancora.</div>'; return; }
+  box.innerHTML = `<div class="grid">${state.tickets.map(t => {
+    const url = safeUrl(t.url);
+    return `<article class="card ticket">
+      <div class="ticket-top"><span class="badge">${esc(KINDS[t.kind] || 'Altro')}</span>
+        <span><button class="icon" data-act="edit-ticket" data-id="${esc(t.id)}" title="Modifica">✎</button><button class="icon del" data-act="del-ticket" data-id="${esc(t.id)}" title="Elimina">×</button></span></div>
+      <h3>${esc(t.title)}</h3>
+      ${t.route ? `<div class="route">${routeHtml(t.route)}</div>` : ''}
+      ${t.when ? `<div class="when">${esc(t.when)}</div>` : ''}
+      ${t.details ? `<p class="details">${esc(t.details)}</p>` : ''}
+      ${(t.files||[]).length ? `<div class="files">${t.files.map((f,i) => `<span class="file"><button class="chip" data-act="open-file" data-id="${esc(t.id)}" data-i="${i}">🔒 ${esc(f.name)}</button><button class="icon sm" data-act="del-file" data-id="${esc(t.id)}" data-i="${i}" title="Rimuovi file">×</button></span>`).join('')}</div>` : ''}
+      <div class="ticket-actions">
+        ${url ? `<a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener">Apri link ↗</a>` : ''}
+        <label class="btn ghost upload">+ Carica file<input type="file" multiple hidden data-act="upload" data-id="${esc(t.id)}"></label>
+      </div></article>`;
+  }).join('')}</div>`;
+}
+const ticketFields = [
+  {name:'kind', label:'Tipo', type:'select', options:Object.entries(KINDS).map(([v,l])=>({v,l}))},
+  {name:'title', label:'Titolo', required:true, placeholder:'Es. Tour delle balene'},
+  {name:'route', label:'Tratta (opzionale)', placeholder:'MXP → TOS'},
+  {name:'when', label:'Quando', placeholder:'Mar 15 dic · 16:35 → 20:55'},
+  {name:'details', label:'Dettagli', type:'textarea', rows:3},
+  {name:'url', label:'Link (opzionale)', type:'url', placeholder:'https://…'}
+];
+async function addTicket(){
+  const v = await openForm({title:'Nuova prenotazione', fields:ticketFields}); if (!v) return;
+  const id = uid(); v.url = safeUrl(v.url);
+  mutate(d => { if (!d.tickets.some(x => x.id === id)) d.tickets.push({id, ...v, files:[]}); });
+}
+async function editTicket(id){
+  const t = state.tickets.find(x => x.id === id); if (!t) return;
+  const v = await openForm({title:'Modifica prenotazione', fields:ticketFields, values:t}); if (!v) return;
+  v.url = safeUrl(v.url);
+  mutate(d => { const x = d.tickets.find(y => y.id === id); if (x) Object.assign(x, v); });
+}
+async function uploadFiles(id, files){
+  if (!(await requireUnlock())) return;
+  for (const f of files){
+    if (f.size > 25*1024*1024){ toast(`${f.name}: troppo grande (max 25 MB)`, true); continue; }
+    toast(`Cifro e carico ${f.name}…`);
+    try {
+      const encd = await encryptBytes(pw, new Uint8Array(await f.arrayBuffer()));
+      const safe = f.name.replace(/[^\w.\-]+/g,'_').slice(-60);
+      const path = `tickets/${Date.now()}-${safe}.enc`;
+      await withLock(async () => {
+        for (let a=0; a<5; a++){
+          try { await ghPut(path, encd, null, `NNN: file ${safe}`); return; }
+          catch(e){ if ((e.status===409||e.status===422) && a<4) await sleep(500*(a+1)); else throw e; }
+        }
+      });
+      const entry = {name:f.name, path, size:f.size};
+      await mutate(d => { const t = d.tickets.find(x => x.id === id); if (t){ t.files = t.files || []; if (!t.files.some(x => x.path === path)) t.files.push(entry); } });
+      toast(`${f.name} caricato ✓`);
+    } catch(e){ toast('Upload fallito: ' + e.message, true); }
+  }
+}
+async function openFile(id, i){
+  const t = state.tickets.find(x => x.id === id), f = t && t.files[i]; if (!f) return;
+  if (!(await requireUnlock())) return;
+  toast('Decifro…');
+  try {
+    const buf = await gh(`${repoPath}/contents/${encPath(f.path)}?ref=${encodeURIComponent(branch)}`, {raw:true});
+    const plain = await decryptBytes(pw, new Uint8Array(buf));
+    const ext = (f.name.split('.').pop() || '').toLowerCase();
+    const mime = {pdf:'application/pdf',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp'}[ext] || 'application/octet-stream';
+    const url = URL.createObjectURL(new Blob([plain], {type:mime}));
+    const body = mime === 'application/pdf' ? `<iframe src="${url}"></iframe>` : mime.startsWith('image/') ? `<img src="${url}" alt="">` : '<p style="padding:30px;color:#fff">Anteprima non disponibile: scarica il file.</p>';
+    const dlg = $('#viewDlg');
+    dlg.innerHTML = `<div class="vt"><h3>${esc(f.name)}</h3><button class="icon" id="vClose" type="button">✕</button></div><div class="vb">${body}</div>
+      <div class="dlg-actions"><a class="btn ghost" href="${url}" target="_blank" rel="noopener">Apri in una scheda</a><a class="btn" href="${url}" download="${esc(f.name)}">Scarica</a></div>`;
+    $('#vClose', dlg).onclick = () => dlg.close();
+    dlg.addEventListener('close', () => URL.revokeObjectURL(url), {once:true});
+    dlg.showModal();
+  } catch(e){ toast('Impossibile aprire il file: ' + e.message, true); }
+}
+
+/* ═══════════ MAP ═══════════ */
+let lastMap = null;
+function mapEmbed(u){
+  try { const x = new URL(u), mid = x.searchParams.get('mid');
+    if (x.hostname.includes('google.') && x.pathname.includes('/maps/d/') && mid) return {embed:`https://www.google.com/maps/d/embed?mid=${encodeURIComponent(mid)}&ehbc=2E312F`, view:`https://www.google.com/maps/d/viewer?mid=${encodeURIComponent(mid)}`};
+  } catch {}
+  return null;
+}
+function renderMap(){
+  const m = mapEmbed(state.mapUrl), box = $('#mapBox');
+  $('#mapTools').innerHTML = `${m ? `<a class="btn ghost" href="${esc(m.view)}" target="_blank" rel="noopener">Apri in Maps ↗</a> ` : ''}<button class="btn ghost" data-act="edit-map" type="button">✎ ${m ? 'Cambia' : 'Imposta'} mappa</button>`;
+  const key = m ? m.embed : '';
+  if (key === lastMap) return; lastMap = key;
+  box.innerHTML = m ? `<div class="frame"><iframe src="${esc(m.embed)}" allowfullscreen loading="lazy"></iframe></div>`
+    : '<div class="empty">Nessuna mappa collegata.<br>Incolla il link condiviso di Google My Maps.<br><button class="btn" data-act="edit-map" type="button">Imposta mappa</button></div>';
+}
+async function editMap(){
+  const v = await openForm({title:'Mappa My Maps', intro:'In My Maps: Condividi → «Chiunque abbia il link» → copia il link e incollalo qui.', fields:[{name:'url', label:'Link My Maps', type:'url', placeholder:'https://www.google.com/maps/d/…?mid=…', required:true}], values:{url:state.mapUrl}});
+  if (!v) return;
+  if (!mapEmbed(v.url)){ toast('Link non riconosciuto: deve contenere /maps/d/ e mid=', true); return; }
+  mutate(d => { d.mapUrl = v.url; });
+}
+
+/* ═══════════ WEATHER ═══════════ */
+const WX = c => c===0?['☀️','Sereno']:c===1?['🌤️','Poco nuvoloso']:c===2?['⛅','Parz. nuvoloso']:c===3?['☁️','Coperto']:(c===45||c===48)?['🌫️','Nebbia']
+  :(c>=51&&c<=57)?['🌦️','Pioggerella']:(c>=61&&c<=67)?['🌧️','Pioggia']:(c>=71&&c<=77)?['🌨️','Neve']:(c>=80&&c<=82)?['🌧️','Rovesci']:(c===85||c===86)?['🌨️','Rovesci di neve']:(c>=95)?['⛈️','Temporale']:['🌡️','—'];
+const todayOslo = () => new Date(Date.now() + CFG.tz*3600e3).toISOString().slice(0,10);
+function tripDays(){
+  const out = []; let d = new Date(state.trip.depart.slice(0,10)+'T00:00:00Z'); const end = new Date(state.trip.ret.slice(0,10)+'T00:00:00Z');
+  while (d <= end && out.length < 14){ out.push(d.toISOString().slice(0,10)); d = new Date(d.getTime()+86400000); }
+  return out;
+}
+const dayLabel = s => new Date(s+'T00:00:00Z').toLocaleDateString('it-IT', {timeZone:'UTC', weekday:'short', day:'numeric', month:'short'});
+let wxData = null, kpData = null;
+async function loadWeather(){
+  try {
+    const u = `https://api.open-meteo.com/v1/forecast?latitude=${CFG.lat}&longitude=${CFG.lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,wind_speed_10m_max&hourly=cloud_cover&timezone=Europe%2FOslo&forecast_days=16&wind_speed_unit=kmh`;
+    wxData = await (await fetch(u)).json();
+  } catch { wxData = null; }
+  try {
+    const rows = (await (await fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json')).json()).slice(1);
+    const obs = rows.filter(r => r[2] === 'observed'), fut = rows.filter(r => r[2] !== 'observed');
+    kpData = { now: obs.length ? parseFloat(obs[obs.length-1][1]) : null, max: fut.length ? Math.max(...fut.slice(0,16).map(r => parseFloat(r[1]))) : null };
+  } catch { kpData = null; }
+  renderWeather();
+}
+function renderWeather(){
+  const box = $('#weatherBox');
+  if (!wxData || !wxData.daily){ box.innerHTML = '<div class="empty">Meteo non disponibile al momento. Riprova più tardi o apri <a href="https://www.yr.no" target="_blank" rel="noopener" style="color:var(--aur)">yr.no</a>.</div>'; return; }
+  const c = wxData.current, [em, lb] = WX(c.weather_code);
+  const kp = kpData && kpData.now != null ? `<span class="kp">🌌 Attività aurorale ora <b>Kp ${kpData.now.toFixed(1)}</b>${kpData.max != null ? ` · prossime 48h max <b>${kpData.max.toFixed(1)}</b>` : ''}</span>` : '';
+  const D = wxData.daily, idx = Object.fromEntries(D.time.map((t,i)=>[t,i]));
+  const cloud = day => { const v = wxData.hourly.time.map((t,i)=>[t,wxData.hourly.cloud_cover[i]]).filter(([t]) => t.startsWith(day) && +t.slice(11,13) >= 17).map(x => x[1]); return v.length ? Math.round(v.reduce((a,b)=>a+b,0)/v.length) : null; };
+  const days = tripDays().map(day => {
+    if (!(day in idx)){
+      const av = new Date(new Date(day+'T00:00:00Z').getTime() - 15*86400000).toLocaleDateString('it-IT',{timeZone:'UTC',day:'numeric',month:'long'});
+      return `<div class="card wx-day na"><div class="d">${dayLabel(day)}</div><div class="em">⏳</div><div class="m">Previsione disponibile dal ${av}</div></div>`;
+    }
+    const i = idx[day], [e,l] = WX(D.weather_code[i]), cl = cloud(day);
+    return `<div class="card wx-day"><div class="d">${dayLabel(day)}</div><div class="em">${e}</div><div class="t">${Math.round(D.temperature_2m_max[i])}° <small>/ ${Math.round(D.temperature_2m_min[i])}°</small></div>
+      <div class="m">${l}</div><div class="m">❄ ${D.snowfall_sum[i].toFixed(1)} cm · 💨 ${Math.round(D.wind_speed_10m_max[i])} km/h</div>${cl != null ? `<div class="m">☁ sera ${cl}%</div>` : ''}</div>`;
+  }).join('');
+  box.innerHTML = `<div class="card wx-now"><div class="wx-big"><span class="em">${em}</span><div><b>${Math.round(c.temperature_2m)}°</b><div class="wx-meta">${lb} · percepita ${Math.round(c.apparent_temperature)}° · vento ${Math.round(c.wind_speed_10m)} km/h<br>Adesso a Tromsø</div></div></div>${kp}</div><div class="wx-days">${days}</div>`;
+}
+
+/* ═══════════ SUN ═══════════ */
+function sunElev(tMs, lat, lon){
+  const R = Math.PI/180, n = tMs/86400000 + 2440587.5 - 2451545.0;
+  const L = (280.460 + 0.9856474*n) % 360, g = ((357.528 + 0.9856003*n) % 360) * R;
+  const lam = (L + 1.915*Math.sin(g) + 0.020*Math.sin(2*g)) * R, eps = (23.439 - 0.0000004*n) * R;
+  const dec = Math.asin(Math.sin(eps)*Math.sin(lam)), ra = Math.atan2(Math.cos(eps)*Math.sin(lam), Math.cos(lam));
+  const gmst = (((18.697374558 + 24.06570982441908*n) % 24) + 24) % 24;
+  const ha = (gmst*15 + lon)*R - ra, la = lat*R;
+  return Math.asin(Math.sin(la)*Math.sin(dec) + Math.cos(la)*Math.cos(dec)*Math.cos(ha)) / R;
+}
+let sunDay = null;
+function renderSun(){
+  const box = $('#sunBox'), days = tripDays(); if (!days.length){ box.innerHTML=''; return; }
+  if (!sunDay || !days.includes(sunDay)){ const t = todayOslo(); sunDay = days.includes(t) ? t : days[0]; }
+  const [Y,M,Dd] = sunDay.split('-').map(Number), t0 = Date.UTC(Y,M-1,Dd) - CFG.tz*3600e3, step = 5, N = 1440/step;
+  const el = []; for (let i=0;i<=N;i++) el.push(sunElev(t0 + i*step*60000, CFG.lat, CFG.lon));
+  const max = Math.max(...el), imax = el.indexOf(max);
+  const ivs = pred => { const o=[]; let s=null; el.forEach((v,i) => { const on = pred(v); if (on && s===null) s=i; if (!on && s!==null){ o.push([s,i]); s=null; } }); if (s!==null) o.push([s,N]); return o; };
+  const hm = i => { const m = i*step; return String(Math.floor(m/60)%24).padStart(2,'0') + ':' + String(m%60).padStart(2,'0'); };
+  const fmt = iv => iv.length ? iv.map(([a,b]) => `${hm(a)}–${hm(b)}`).join(', ') : '—';
+  const dur = iv => { const m = iv.reduce((s,[a,b]) => s+(b-a)*step, 0); return m ? `${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m` : '0h'; };
+  const up = ivs(v => v > -0.833), civil = ivs(v => v > -6), dark = ivs(v => v < -12);
+  // chart
+  const W=720, H=250, L=44, Rr=14, T=14, B=30, ymax = Math.max(5, Math.ceil(max)+2), ymin = -24;
+  const x = h => L + (W-L-Rr)*h/24, y = v => T + (H-T-B)*(ymax-v)/(ymax-ymin);
+  const band = (a,b,col,op) => { const t = Math.min(a,ymax), bt = Math.max(b,ymin); return t>bt ? `<rect x="${L}" y="${y(t)}" width="${W-L-Rr}" height="${y(bt)-y(t)}" fill="${col}" fill-opacity="${op}"/>` : ''; };
+  const pts = el.map((v,i) => `${x(i*step/60).toFixed(1)},${y(Math.max(v,ymin)).toFixed(1)}`).join(' ');
+  const nowMin = ((Date.now()/60000 + CFG.tz*60) % 1440);
+  const grid = [0,3,6,9,12,15,18,21,24].map(h => `<line x1="${x(h)}" x2="${x(h)}" y1="${T}" y2="${H-B}" stroke="#fff" stroke-opacity=".07"/><text x="${x(h)}" y="${H-10}" fill="#8ea7b8" font-size="11" text-anchor="middle">${String(h%24).padStart(2,'0')}</text>`).join('');
+  const ylab = [0,-6,-12,-18].map(v => `<line x1="${L}" x2="${W-Rr}" y1="${y(v)}" y2="${y(v)}" stroke="#fff" stroke-opacity="${v===0?.4:.12}" ${v===0?'':'stroke-dasharray="3 4"'}/><text x="${L-6}" y="${y(v)+4}" fill="#8ea7b8" font-size="11" text-anchor="end">${v}°</text>`).join('');
+  const svg = `<svg class="sunsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Altezza del sole durante la giornata">
+    ${band(ymax,0,'#f6d27a',.18)}${band(0,-6,'#3aa6c8',.42)}${band(-6,-12,'#2a6fa0',.45)}${band(-12,-18,'#1c3f78',.5)}${band(-18,ymin,'#091733',.7)}
+    ${grid}${ylab}
+    <polyline points="${pts}" fill="none" stroke="#5dffb4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${x(imax*step/60)}" cy="${y(max)}" r="5" fill="#fff"/>
+    <text x="${x(imax*step/60)}" y="${y(max)-10}" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">${max.toFixed(1)}°</text>
+    ${sunDay === todayOslo() ? `<line x1="${x(nowMin/60)}" x2="${x(nowMin/60)}" y1="${T}" y2="${H-B}" stroke="#ff8a6b" stroke-width="1.5"/><text x="${x(nowMin/60)+4}" y="${T+11}" fill="#ff8a6b" font-size="11">ora</text>` : ''}
+  </svg>`;
+  box.innerHTML = `<div class="sun-head"><h3>☀ Luce del sole</h3><div class="tabs">${days.map(d => `<button class="chip ${d===sunDay?'on':''}" data-act="sun-day" data-day="${d}" type="button">${dayLabel(d)}</button>`).join('')}</div></div>
+    ${svg}
+    <div class="legend"><span><i style="background:#f6d27a"></i>sole alto</span><span><i style="background:#3aa6c8"></i>crepuscolo civile</span><span><i style="background:#2a6fa0"></i>nautico</span><span><i style="background:#1c3f78"></i>astronomico</span><span><i style="background:#091733"></i>notte piena</span></div>
+    <div class="sun-stats">
+      <div class="stat"><small>Altezza massima</small><b>${max.toFixed(1)}° alle ${hm(imax)}</b><span>${up.length ? `Sole sopra l'orizzonte ${fmt(up)}` : 'Il sole non sorge (notte polare)'}</span></div>
+      <div class="stat"><small>Luce crepuscolare (&gt; −6°)</small><b>${fmt(civil)}</b><span>${dur(civil)} di luce utile</span></div>
+      <div class="stat"><small>Cielo scuro (&lt; −12°)</small><b>${fmt(dark)}</b><span>${dur(dark)} · ideale per le aurore</span></div>
+    </div><p class="wx-meta" style="margin-top:12px">Orari di Tromsø (stesso fuso dell'Italia), calcolati dalla posizione astronomica del sole, senza nuvole.</p>`;
+}
+
+/* ═══════════ PACKING ═══════════ */
+function renderPack(){
+  const box = $('#packBox'), P = state.people, items = state.packing.items, ch = state.packing.checks;
+  if (me && !P.includes(me)) me = '';
+  const count = p => items.filter(i => (ch[i.id]||[]).includes(p)).length;
+  box.innerHTML = `
+    <div class="people"><span class="lab">Chi sei?</span>${P.map(p => `<button class="chip ${p===me?'on':''}" data-act="set-me" data-name="${esc(p)}" type="button">${esc(p)}</button>`).join('')}<button class="icon" data-act="edit-people" title="Modifica partecipanti" type="button">✎</button></div>
+    <div class="prog">${P.map(p => { const n = count(p), pc = items.length ? Math.round(n/items.length*100) : 0; return `<div><b>${esc(p)}</b> ${n}/${items.length}<div class="meter"><i style="width:${pc}%"></i></div></div>`; }).join('')}</div>
+    <div class="addrow"><input type="text" id="pkName" data-enter="pack-add" placeholder="Nuovo oggetto…"><input type="url" id="pkLink" data-enter="pack-add" placeholder="Link (opzionale)" style="flex:1;min-width:140px"><button class="btn" data-act="pack-add" type="button">+ Aggiungi</button></div>
+    <div class="list">${items.map(i => { const who = ch[i.id] || [], mine = who.includes(me), link = safeUrl(i.link);
+      return `<div class="row ${mine?'done':''}"><label class="main"><input type="checkbox" data-act="pack-toggle" data-id="${esc(i.id)}" ${mine?'checked':''}><span class="name">${esc(i.name)}</span></label>
+        ${link ? `<a class="lnk" href="${esc(link)}" target="_blank" rel="noopener">Link ↗</a>` : ''}
+        <span class="dots">${P.map(p => `<i class="dot ${who.includes(p)?'on':''}" title="${esc(p)}">${esc(p.slice(0,1).toUpperCase())}</i>`).join('')}</span>
+        <button class="icon del" data-act="pack-del" data-id="${esc(i.id)}" title="Rimuovi">×</button></div>`; }).join('')}</div>`;
+}
+function packAdd(){
+  const n = $('#pkName').value.trim(), l = safeUrl($('#pkLink').value.trim()); if (!n) return;
+  const id = uid(); mutate(d => { if (!d.packing.items.some(x => x.id === id)) d.packing.items.push({id, name:n, link:l}); });
+}
+
+/* ═══════════ BRING ═══════════ */
+function renderBring(){
+  const box = $('#bringBox'), P = state.people, B = state.bring;
+  const opts = sel => `<option value="">— da assegnare —</option>${P.map(p => `<option value="${esc(p)}" ${p===sel?'selected':''}>${esc(p)}</option>`).join('')}`;
+  box.innerHTML = `
+    <div class="addrow"><input type="text" id="brName" data-enter="bring-add" placeholder="Cosa serve? Es. Casse, Giochi…"><select id="brWho">${opts(me)}</select><button class="btn" data-act="bring-add" type="button">+ Aggiungi</button></div>
+    ${B.length ? `<div class="list">${B.map(b => `<div class="row ${b.done?'done':''}"><label class="main"><input type="checkbox" data-act="bring-done" data-id="${esc(b.id)}" ${b.done?'checked':''}><span class="name">${esc(b.name)}</span></label>
+      <select data-act="bring-who" data-id="${esc(b.id)}">${opts(b.who)}</select><button class="icon del" data-act="bring-del" data-id="${esc(b.id)}" title="Rimuovi">×</button></div>`).join('')}</div>` : '<div class="empty">Niente in lista.</div>'}`;
+}
+function bringAdd(){
+  const n = $('#brName').value.trim(), w = $('#brWho').value; if (!n) return;
+  const id = uid(); mutate(d => { if (!d.bring.some(x => x.id === id)) d.bring.push({id, name:n, who:w, done:false}); });
+}
+
+/* ═══════════ PLAYLIST ═══════════ */
+let lastPl = null;
+function spEmbed(u){ const m = String(u).match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(playlist|album|track)\/([A-Za-z0-9]+)/); return m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator&theme=0` : ''; }
+function renderPlay(){
+  const e = spEmbed(state.playlist), link = safeUrl(state.playlist);
+  $('#playTools').innerHTML = `${link ? `<a class="btn ghost" href="${esc(link)}" target="_blank" rel="noopener">Apri su Spotify ↗</a> ` : ''}<button class="btn ghost" data-act="edit-play" type="button">✎ Cambia</button>`;
+  if (e === lastPl) return; lastPl = e;
+  $('#playBox').innerHTML = e ? `<div class="frame"><iframe src="${esc(e)}" height="420" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>` : '<div class="empty">Nessuna playlist collegata.</div>';
+}
+async function editPlay(){
+  const v = await openForm({title:'Playlist Spotify', fields:[{name:'url', label:'Link playlist', type:'url', required:true, placeholder:'https://open.spotify.com/playlist/…'}], values:{url:state.playlist}});
+  if (!v) return; if (!spEmbed(v.url)){ toast('Link Spotify non riconosciuto', true); return; }
+  mutate(d => { d.playlist = v.url; });
+}
+
+/* ═══════════ LINKS ═══════════ */
+const linkFields = [{name:'title', label:'Titolo', required:true}, {name:'desc', label:'Descrizione breve'}, {name:'url', label:'Link', type:'url', placeholder:'https://…', required:true}];
+function renderLinks(){
+  const L = state.links;
+  $('#linksBox').innerHTML = L.length ? `<div class="grid">${L.map(l => { const u = safeUrl(l.url), tag = u ? 'a' : 'div';
+    return `<${tag} class="card linkcard" ${u ? `href="${esc(u)}" target="_blank" rel="noopener"` : ''}><h3>${esc(l.title)}</h3>${l.desc ? `<p>${esc(l.desc)}</p>` : ''}
+      <span class="tools"><button class="icon" data-act="edit-link" data-id="${esc(l.id)}" title="Modifica" type="button">✎</button><button class="icon del" data-act="del-link" data-id="${esc(l.id)}" title="Elimina" type="button">×</button></span></${tag}>`; }).join('')}</div>` : '<div class="empty">Nessun link ancora.</div>';
+}
+
+/* ═══════════ AUTH BUTTON / RENDER ALL ═══════════ */
+function renderAuth(){ const b = $('#authBtn'); b.textContent = token && pw ? '🔓 Modifiche attive' : '🔒 Sblocca'; b.classList.toggle('on', !!(token && pw)); }
+function renderAll(){ renderTripMeta(); renderTickets(); renderMap(); renderSun(); renderPack(); renderBring(); renderPlay(); renderLinks(); renderAuth(); tickCountdown(); }
+
+/* ═══════════ EVENTS ═══════════ */
+const A = {
+  auth: () => token ? (confirm('Bloccare di nuovo le modifiche su questo dispositivo?') && lockAgain()) : requireUnlock(),
+  'edit-trip': async () => {
+    const v = await openForm({title:'Date del viaggio', intro:'Orari in fuso Italia/Norvegia (UTC+1).', fields:[{name:'depart', label:'Partenza', type:'datetime-local', required:true}, {name:'ret', label:'Ritorno (decollo da Tromsø)', type:'datetime-local', required:true}], values:state.trip});
+    if (v) mutate(d => { d.trip.depart = v.depart; d.trip.ret = v.ret; });
+  },
+  'add-ticket': addTicket,
+  'edit-ticket': el => editTicket(el.dataset.id),
+  'del-ticket': el => { const id = el.dataset.id, t = state.tickets.find(x => x.id === id); if (t && confirm(`Eliminare «${t.title}»?`)) { const paths = (t.files||[]).map(f => f.path); mutate(d => { d.tickets = d.tickets.filter(x => x.id !== id); }).then(ok => { if (ok) paths.forEach(p => ghDelete(p, 'NNN: rimozione file')); }); } },
+  'open-file': el => openFile(el.dataset.id, +el.dataset.i),
+  'del-file': el => { const id = el.dataset.id, t = state.tickets.find(x => x.id === id), f = t && t.files[+el.dataset.i]; if (f && confirm(`Rimuovere ${f.name}?`)) mutate(d => { const x = d.tickets.find(y => y.id === id); if (x) x.files = x.files.filter(z => z.path !== f.path); }).then(ok => { if (ok) ghDelete(f.path, 'NNN: rimozione file'); }); },
+  'edit-map': editMap,
+  'edit-play': editPlay,
+  'sun-day': el => { sunDay = el.dataset.day; renderSun(); },
+  'set-me': el => { me = el.dataset.name; localStorage.setItem('nnn_me', me); renderPack(); renderBring(); },
+  'edit-people': async () => {
+    const v = await openForm({title:'Partecipanti', intro:'Nomi separati da virgola. Se rinomini qualcuno, le sue spunte non vengono spostate.', fields:[{name:'names', label:'Nomi', type:'textarea', rows:2}], values:{names:state.people.join(', ')}});
+    if (!v) return; const names = [...new Set(v.names.split(/[,\n]/).map(s => s.trim()).filter(Boolean))]; if (!names.length) return;
+    mutate(d => { d.people = names; });
+  },
+  'pack-add': packAdd,
+  'pack-del': el => { const id = el.dataset.id; mutate(d => { d.packing.items = d.packing.items.filter(x => x.id !== id); delete d.packing.checks[id]; }); },
+  'bring-add': bringAdd,
+  'bring-del': el => { const id = el.dataset.id; mutate(d => { d.bring = d.bring.filter(x => x.id !== id); }); },
+  'add-link': async () => { const v = await openForm({title:'Nuovo link', fields:linkFields}); if (!v) return; const u = safeUrl(v.url); if (!u){ toast('URL non valido', true); return; } const id = uid(); mutate(d => { if (!d.links.some(x => x.id === id)) d.links.push({id, title:v.title, desc:v.desc, url:u}); }); },
+  'edit-link': async el => { const id = el.dataset.id, l = state.links.find(x => x.id === id); if (!l) return; const v = await openForm({title:'Modifica link', fields:linkFields, values:l}); if (!v) return; const u = safeUrl(v.url); if (!u){ toast('URL non valido', true); return; } mutate(d => { const x = d.links.find(y => y.id === id); if (x) Object.assign(x, {title:v.title, desc:v.desc, url:u}); }); },
+  'del-link': el => { const id = el.dataset.id, l = state.links.find(x => x.id === id); if (l && confirm(`Eliminare «${l.title}»?`)) mutate(d => { d.links = d.links.filter(x => x.id !== id); }); }
+};
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const h = A[el.dataset.act]; if (h){ if (el.closest('a.linkcard')) e.preventDefault(); h(el, e); }
+});
+document.addEventListener('change', e => {
+  const el = e.target, act = el.dataset && el.dataset.act; if (!act) return;
+  if (act === 'upload'){ const fl = [...el.files]; el.value = ''; if (fl.length) uploadFiles(el.dataset.id, fl); }
+  else if (act === 'pack-toggle'){
+    const id = el.dataset.id, val = el.checked;
+    if (!me){ toast('Scegli prima chi sei (in alto nella lista)', true); renderPack(); return; }
+    const who = me;
+    mutate(d => { const a = d.packing.checks[id] || (d.packing.checks[id] = []), has = a.includes(who); if (val && !has) a.push(who); if (!val && has) a.splice(a.indexOf(who), 1); });
+  }
+  else if (act === 'bring-done'){ const id = el.dataset.id, val = el.checked; mutate(d => { const b = d.bring.find(x => x.id === id); if (b) b.done = val; }); }
+  else if (act === 'bring-who'){ const id = el.dataset.id, val = el.value; mutate(d => { const b = d.bring.find(x => x.id === id); if (b) b.who = val; }); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return; const k = e.target.dataset && e.target.dataset.enter; if (!k) return;
+  e.preventDefault(); (k === 'pack-add' ? packAdd : bringAdd)();
+});
+
+/* ═══════════ INIT ═══════════ */
+(async function init(){
+  await loadPublic(); renderAll();
+  setInterval(tickCountdown, 1000);
+  loadWeather(); setInterval(loadWeather, 30*60*1000);
+  if (await autoUnlock()){ try { const r = await ghGetData(); if (r.sha){ state = r.data; remoteSha = r.sha; renderAll(); } } catch {} }
+  setInterval(poll, 45000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+})();
+})();
+</script>
+</body>
+</html>

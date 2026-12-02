@@ -1,0 +1,84 @@
+{
+  "meta": { "tokenEnc": "", "updated": "" },
+  "people": ["Luca", "Lev"],
+  "trip": { "depart": "2026-12-15T16:35", "ret": "2026-12-19T21:30" },
+  "mapUrl": "https://www.google.com/maps/d/viewer?mid=198LG-uiR9r8d2ZBQrA3tVeynsl_VoGc",
+  "playlist": "https://open.spotify.com/playlist/3kEBtyadsI52l3BzkmITF1?si=60c3820df5ab48fb",
+  "tickets": [
+    {
+      "id": "volo-andata",
+      "kind": "volo",
+      "title": "Andata · Wizz Air W4 6579",
+      "route": "MXP → TOS",
+      "when": "Mar 15 dic 2026 · 16:35 → 20:55",
+      "details": "Milano Malpensa → Tromsø",
+      "url": "",
+      "files": []
+    },
+    {
+      "id": "volo-ritorno",
+      "kind": "volo",
+      "title": "Ritorno · Wizz Air W4 6580",
+      "route": "TOS → MXP",
+      "when": "Sab 19 dic 2026 · 21:30 → 01:55 (20 dic)",
+      "details": "Tromsø → Milano Malpensa",
+      "url": "",
+      "files": []
+    },
+    {
+      "id": "tour-balene",
+      "kind": "tour",
+      "title": "Tour delle balene",
+      "route": "",
+      "when": "Data e orario da inserire",
+      "details": "Premi ✎ per aggiungere operatore, punto di ritrovo e orario. Carica il biglietto con «Carica file».",
+      "url": "",
+      "files": []
+    },
+    {
+      "id": "airbnb",
+      "kind": "alloggio",
+      "title": "Airbnb · Tromsø",
+      "route": "",
+      "when": "15 dic → 19 dic 2026",
+      "details": "Dettagli della prenotazione su Airbnb.",
+      "url": "https://www.airbnb.com/l/PLdsegG9",
+      "files": []
+    }
+  ],
+  "packing": {
+    "items": [
+      { "id": "p01", "name": "Documento (carta d'identità valida o passaporto)", "link": "" },
+      { "id": "p02", "name": "Biglietti aerei / carte d'imbarco", "link": "" },
+      { "id": "p03", "name": "Tessera sanitaria / assicurazione di viaggio", "link": "" },
+      { "id": "p04", "name": "Piumino caldo (o parka)", "link": "" },
+      { "id": "p05", "name": "Intimo termico (maglia + calzamaglia)", "link": "" },
+      { "id": "p06", "name": "Pile o maglione di lana", "link": "" },
+      { "id": "p07", "name": "Pantaloni impermeabili / antivento", "link": "" },
+      { "id": "p08", "name": "Scarponi invernali impermeabili", "link": "" },
+      { "id": "p09", "name": "Ramponcini da ghiaccio (microspikes)", "link": "" },
+      { "id": "p10", "name": "Calze di lana (almeno 4 paia)", "link": "" },
+      { "id": "p11", "name": "Guanti + sottoguanti", "link": "" },
+      { "id": "p12", "name": "Cappello di lana + scaldacollo / passamontagna", "link": "" },
+      { "id": "p13", "name": "Power bank (il freddo scarica le batterie)", "link": "" },
+      { "id": "p14", "name": "Torcia frontale (luce rossa)", "link": "" },
+      { "id": "p15", "name": "Occhiali da sole (neve + sole basso)", "link": "" },
+      { "id": "p16", "name": "Crema labbra e idratante", "link": "" }
+    ],
+    "checks": {}
+  },
+  "bring": [
+    { "id": "b01", "name": "Cassa bluetooth", "who": "", "done": false },
+    { "id": "b02", "name": "Carte / giochi da tavolo", "who": "", "done": false },
+    { "id": "b03", "name": "Treppiede per foto aurora", "who": "", "done": false },
+    { "id": "b04", "name": "Thermos", "who": "", "done": false },
+    { "id": "b05", "name": "Multipresa", "who": "", "done": false }
+  ],
+  "links": [
+    { "id": "l01", "title": "Previsioni aurora (NOAA, 30 min)", "desc": "Ovale aurorale in tempo reale", "url": "https://www.swpc.noaa.gov/products/aurora-30-minute-forecast" },
+    { "id": "l02", "title": "Aurora forecast · Geophysical Institute", "desc": "Indice Kp e previsioni a più giorni", "url": "https://www.gi.alaska.edu/monitors/aurora-forecast" },
+    { "id": "l03", "title": "yr.no · Meteo Norvegia", "desc": "Servizio meteo ufficiale norvegese", "url": "https://www.yr.no" },
+    { "id": "l04", "title": "Visit Tromsø", "desc": "Guida ufficiale, eventi e attività", "url": "https://www.visittromso.no" },
+    { "id": "l05", "title": "Wizz Air", "desc": "Gestisci prenotazione e bagagli", "url": "https://wizzair.com" }
+  ]
+}
