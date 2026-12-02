@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#050d1c" />
   <title>NNN · No Nut Norway</title>
   <link rel="icon" href="logo.png" />
@@ -10,226 +10,361 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <style>
+    @property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
     :root{
       --ink:#e9f4f8; --muted:#8ea7b8; --line:rgba(150,230,255,.15);
       --aur:#5dffb4; --aur2:#38d6e8; --vio:#9a7bff; --warn:#ff8a6b;
-      --card:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.025));
+      --card:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+      --ease:cubic-bezier(.2,.75,.2,1); --navh:62px;
     }
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth;scroll-padding-top:76px}
-    body{font-family:'DM Sans',sans-serif;font-weight:400;color:var(--ink);background:#030712;min-height:100vh;overflow-x:hidden;line-height:1.5}
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+    body{font-family:'DM Sans',sans-serif;color:var(--ink);background:#030712;min-height:100vh;overflow-x:hidden;line-height:1.5}
+    body.locked{overflow:hidden}
     h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.02em}
     a{color:inherit}
+    ::selection{background:var(--aur);color:#04101f}
+    ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#050d1c}::-webkit-scrollbar-thumb{background:linear-gradient(var(--aur),var(--aur2));border-radius:10px}
 
-    /* ── SKY ── */
-    .sky{position:fixed;inset:0;z-index:-3;background:radial-gradient(120% 90% at 50% 125%,#0d3047 0%,#071a30 45%,#030712 100%)}
-    .stars{position:fixed;inset:0;z-index:-2;opacity:.75;background-size:520px 520px;
-      background-image:
-        radial-gradient(1.2px 1.2px at 8% 14%,#fff 50%,transparent 52%),
-        radial-gradient(1px 1px at 22% 62%,#cfe 50%,transparent 52%),
-        radial-gradient(1.4px 1.4px at 37% 28%,#fff 50%,transparent 52%),
-        radial-gradient(1px 1px at 51% 80%,#fff 50%,transparent 52%),
-        radial-gradient(1.2px 1.2px at 64% 9%,#dff 50%,transparent 52%),
-        radial-gradient(1px 1px at 76% 46%,#fff 50%,transparent 52%),
-        radial-gradient(1.5px 1.5px at 88% 72%,#fff 50%,transparent 52%),
-        radial-gradient(1px 1px at 93% 22%,#cfe 50%,transparent 52%),
-        radial-gradient(1px 1px at 14% 90%,#fff 50%,transparent 52%),
-        radial-gradient(1.2px 1.2px at 46% 52%,#fff 50%,transparent 52%)}
-    .aurora{position:fixed;left:-25%;right:-25%;top:-12%;height:75vh;z-index:-1;pointer-events:none;filter:blur(70px);opacity:.5}
-    .aurora i{position:absolute;display:block;border-radius:50%}
-    .aurora i:nth-child(1){left:8%;top:18%;width:55%;height:38%;background:linear-gradient(90deg,transparent,#2dffb0,#1fd5c9,transparent);animation:d1 19s ease-in-out infinite alternate}
-    .aurora i:nth-child(2){left:38%;top:34%;width:50%;height:30%;background:linear-gradient(90deg,transparent,#8b6cff,#38d6e8,transparent);animation:d2 25s ease-in-out infinite alternate}
-    .aurora i:nth-child(3){left:-4%;top:46%;width:46%;height:26%;background:linear-gradient(90deg,transparent,#5dffb4,transparent);animation:d3 22s ease-in-out infinite alternate}
-    @keyframes d1{to{transform:translate(14%,10%) rotate(7deg) scaleX(1.15)}}
-    @keyframes d2{to{transform:translate(-18%,-6%) rotate(-8deg) scaleX(.9)}}
-    @keyframes d3{to{transform:translate(20%,-10%) rotate(5deg) scaleX(1.2)}}
-    @media (prefers-reduced-motion:reduce){.aurora i{animation:none}html{scroll-behavior:auto}}
+    /* ───────── BACKGROUND ───────── */
+    .sky{position:fixed;inset:0;z-index:-3;background:radial-gradient(130% 90% at 50% 130%,#0e3550 0%,#071a30 42%,#030712 100%)}
+    #bg{position:fixed;inset:0;z-index:-2;pointer-events:none}
+    #fx{position:fixed;inset:0;z-index:400;pointer-events:none}
+    .cursor-glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;z-index:-1;pointer-events:none;opacity:0;
+      background:radial-gradient(circle,rgba(93,255,180,.10),rgba(56,214,232,.05) 40%,transparent 70%);transition:opacity .4s;will-change:transform}
+    #scrollbar{position:fixed;top:0;left:0;height:3px;width:0;z-index:200;background:linear-gradient(90deg,var(--aur),var(--aur2),var(--vio));box-shadow:0 0 12px var(--aur)}
 
-    /* ── NAV ── */
-    nav{position:fixed;inset:0 0 auto 0;z-index:50;height:60px;display:flex;align-items:center;gap:14px;padding:0 16px;
-      background:rgba(4,10,22,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-    .brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;letter-spacing:.04em;
-      background:linear-gradient(90deg,var(--aur),var(--aur2));-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
-    nav ul{list-style:none;display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+    /* ───────── AVATARS ───────── */
+    .pav{display:grid;place-content:center;border-radius:50%;background:var(--c,#5dffb4);color:#04101f;font-weight:800;overflow:hidden;flex-shrink:0;font-style:normal;line-height:1}
+    .pav img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* ───────── NAV ───────── */
+    nav{position:fixed;inset:0 0 auto 0;z-index:100;height:var(--navh);display:flex;align-items:center;gap:12px;padding:0 16px;padding-top:env(safe-area-inset-top);transition:background .35s,border-color .35s;
+      background:rgba(4,10,22,0);border-bottom:1px solid transparent}
+    nav.solid{background:rgba(4,10,22,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:var(--line)}
+    .brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:21px;letter-spacing:.05em;
+      background:linear-gradient(90deg,var(--aur),var(--aur2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .brand img{height:34px;width:auto;opacity:0;transition:opacity .6s,transform .3s}
+    .brand img.ok{opacity:1}.brand:hover img{transform:scale(1.07) rotate(-2deg)}
+    body:not(.nologo) .brand-t{display:none}
+    nav ul{list-style:none;display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none;justify-content:center;-webkit-overflow-scrolling:touch}
     nav ul::-webkit-scrollbar{display:none}
-    nav ul a{display:block;white-space:nowrap;text-decoration:none;color:var(--muted);font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;padding:8px 10px;border-radius:8px;transition:.2s}
-    nav ul a:hover{color:var(--aur);background:rgba(93,255,180,.07)}
-    .samu-btn{white-space:nowrap;text-decoration:none;font-weight:700;font-size:12.5px;padding:8px 14px;border-radius:999px;color:#04101f;background:linear-gradient(90deg,var(--aur),var(--aur2));box-shadow:0 0 18px rgba(93,255,180,.25);transition:.2s}
-    .samu-btn:hover{transform:translateY(-1px);box-shadow:0 0 26px rgba(93,255,180,.45)}
-    #authBtn{white-space:nowrap;font:inherit;font-size:12px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;transition:.2s}
-    #authBtn:hover{color:var(--ink);border-color:var(--aur)}
-    #authBtn.on{color:var(--aur);border-color:rgba(93,255,180,.4)}
-    @media(max-width:720px){.hide-sm{display:none}}
+    nav ul a{position:relative;display:block;white-space:nowrap;text-decoration:none;color:var(--muted);font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;padding:10px 11px;border-radius:9px;transition:.25s}
+    nav ul a::after{content:'';position:absolute;left:50%;bottom:3px;width:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--aur),var(--aur2));transition:.3s var(--ease);transform:translateX(-50%)}
+    nav ul a:hover,nav ul a.act{color:var(--ink)}
+    nav ul a.act::after,nav ul a:hover::after{width:60%}
+    .samu-btn{position:relative;overflow:hidden;white-space:nowrap;text-decoration:none;font-weight:700;font-size:12.5px;padding:10px 15px;border-radius:999px;color:#04101f;background:linear-gradient(90deg,var(--aur),var(--aur2));box-shadow:0 0 18px rgba(93,255,180,.3);transition:.25s}
+    .samu-btn:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 0 30px rgba(93,255,180,.55)}
+    #meBtn{display:flex;align-items:center;gap:8px;white-space:nowrap;font:inherit;font-size:13px;font-weight:500;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:4px 14px 4px 4px;cursor:pointer;transition:.25s}
+    #meBtn:hover{border-color:var(--c,var(--aur))}
+    #meBtn .pav{width:30px;height:30px;font-size:13px}
+    #meBtn.guest{padding:9px 16px}
 
-    /* ── HERO ── */
-    .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 20px 60px;gap:22px}
-    .hero-logo{width:min(560px,82vw);height:auto;filter:drop-shadow(0 10px 50px rgba(93,255,180,.18))}
-    .hero-title{display:none;font-size:clamp(56px,14vw,128px);line-height:.9;
-      background:linear-gradient(100deg,var(--aur),var(--aur2) 55%,var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
-    .hero-title small{display:block;font-size:.28em;letter-spacing:.18em;text-transform:uppercase;margin-top:12px;color:var(--ink);-webkit-text-fill-color:var(--ink);font-weight:600}
+    /* ───────── HERO ───────── */
+    .hero{position:relative;min-height:max(100vh,720px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 20px 190px;gap:18px;overflow:hidden;--px:0;--py:0}
+    @supports (min-height:100dvh){.hero{min-height:max(100dvh,720px)}}
+    .logo-stage{transform:translate3d(calc(var(--px)*-14px),calc(var(--py)*-10px),0);transition:transform .25s ease-out;cursor:pointer;position:relative;z-index:3}
+    .hero-logo{display:block;width:min(640px,86vw);height:auto;opacity:0;animation:float 6s ease-in-out infinite,glow 7s ease-in-out infinite;transition:opacity 1s;-webkit-user-drag:none;user-select:none}
+    .hero-logo.ok{opacity:1}
+    @keyframes float{50%{transform:translateY(-14px) rotate(.4deg)}}
+    @keyframes glow{0%,100%{filter:drop-shadow(0 0 26px rgba(93,255,180,.38))}33%{filter:drop-shadow(0 0 38px rgba(56,214,232,.45))}66%{filter:drop-shadow(0 0 34px rgba(154,123,255,.42))}}
+    .hero-title{display:none;font-size:clamp(64px,16vw,150px);line-height:.88;position:relative;z-index:3;
+      background:linear-gradient(100deg,var(--aur),var(--aur2) 45%,var(--vio) 80%,var(--aur));background-size:200% auto;animation:shine 6s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-title small{display:block;font-size:.26em;letter-spacing:.2em;text-transform:uppercase;margin-top:14px;-webkit-text-fill-color:var(--ink);font-weight:600}
     body.nologo .hero-title{display:block}
-    .hero-sub{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--aur)}
-    .hero-edit{font:inherit;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:none;border:none;cursor:pointer;margin-left:8px}
-    .hero-edit:hover{color:var(--aur)}
-    .countdown{display:flex;gap:10px;margin-top:6px}
-    .cd{min-width:74px;padding:14px 8px 10px;border-radius:16px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(8px)}
-    .cd b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,7vw,42px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
-    .cd span{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-    #cdLabel{font-size:14px;color:var(--muted)}
-    .scroll-hint{margin-top:16px;color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;animation:bob 2s infinite}
-    @keyframes bob{50%{transform:translateY(6px)}}
-    @media(max-width:460px){.cd{min-width:62px}.countdown{gap:7px}}
+    @keyframes shine{to{background-position:200% center}}
+    .hero-sub{position:relative;z-index:3;font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--aur)}
+    .hero-sub span{display:inline-block;opacity:0;transform:translateY(12px);animation:letterIn .6s var(--ease) forwards}
+    @keyframes letterIn{to{opacity:1;transform:none}}
+    #hello{position:relative;z-index:3;font-size:15px;color:var(--ink);min-height:22px}
+    .crew-hero{position:relative;z-index:3;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    .ch{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);backdrop-filter:blur(8px);font-size:13px;font-weight:500;
+      transition:.3s var(--ease);animation:chIn .7s var(--ease) both;animation-delay:calc(var(--i)*110ms + 700ms)}
+    .ch:hover{transform:translateY(-4px) scale(1.06);border-color:var(--c);box-shadow:0 8px 24px color-mix(in srgb,var(--c) 35%,transparent)}
+    .ch .pav{width:30px;height:30px;font-size:13px}
+    @keyframes chIn{from{opacity:0;transform:translateY(20px) scale(.8)}}
+    .countdown{position:relative;z-index:3;display:flex;gap:12px;margin-top:6px}
+    .cd{position:relative;min-width:84px;padding:16px 8px 11px;border-radius:18px;border:1px solid transparent;
+      background:linear-gradient(#071a30cc,#071a30cc) padding-box,conic-gradient(from var(--a),rgba(93,255,180,0) 55%,var(--aur) 80%,var(--aur2) 95%,rgba(93,255,180,0)) border-box;animation:spin 6s linear infinite;backdrop-filter:blur(8px)}
+    .cd:nth-child(2){animation-delay:-1.5s}.cd:nth-child(3){animation-delay:-3s}.cd:nth-child(4){animation-delay:-4.5s}
+    @keyframes spin{to{--a:360deg}}
+    .cd b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(30px,8vw,48px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+    .cd b.flip{animation:flip .45s var(--ease)}
+    @keyframes flip{0%{transform:translateY(-60%) rotateX(80deg);opacity:0}100%{transform:none;opacity:1}}
+    .cd span{font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}
+    #cdLabel{position:relative;z-index:3;font-size:14px;color:var(--muted)}
+    .scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:4;width:24px;height:40px;border:1.5px solid rgba(255,255,255,.4);border-radius:14px;text-decoration:none}
+    .scroll-hint::after{content:'';position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--aur);animation:wheel 1.8s infinite}
+    @keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+    .mount{position:absolute;left:-4%;right:-4%;bottom:-2px;height:min(38vh,340px);z-index:2;pointer-events:none}
+    .mount svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .3s ease-out}
+    .mount .m1{transform:translateX(calc(var(--px)*-8px))}.mount .m2{transform:translateX(calc(var(--px)*-18px))}.mount .m3{transform:translateX(calc(var(--px)*-32px))}
+    .mount::after{content:'';position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(transparent,#030712)}
 
-    /* ── SECTIONS ── */
-    section.s{max-width:1080px;margin:0 auto;padding:84px 18px 20px}
-    .eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--aur);margin-bottom:8px}
-    .s h2{font-size:clamp(30px,6vw,46px);line-height:1.05;margin-bottom:10px}
-    .s .lede{color:var(--muted);max-width:620px;margin-bottom:28px}
+    /* ───────── SECTIONS ───────── */
+    section.s{max-width:1080px;margin:0 auto;padding:90px 18px 24px;position:relative}
+    .eyebrow{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--aur);margin-bottom:8px}
+    .eyebrow::before{content:'';width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--aur))}
+    .s h2{font-size:clamp(32px,6.5vw,52px);line-height:1.02;margin-bottom:10px;background:linear-gradient(100deg,#fff 20%,#b9fff0 60%,var(--aur2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .s .lede{color:var(--muted);max-width:620px;margin-bottom:26px}
     .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(10px)}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+    .rvc{opacity:0;transform:translateY(28px);filter:blur(8px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:calc(var(--r,0)*90ms)}
+    .rv.in .rvc{opacity:1;transform:none;filter:none}
+    .cell.enter,.row.enter{animation:cellIn .8s var(--ease) both;animation-delay:calc(var(--i,0)*80ms)}
+    .rv:not(.in) .cell.enter,.rv:not(.in) .row.enter{animation-play-state:paused}
+    @keyframes cellIn{from{opacity:0;transform:translateY(34px) scale(.94);filter:blur(6px)}}
 
-    /* buttons / inputs */
-    .btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:700;font-size:13px;color:#04101f;background:linear-gradient(90deg,var(--aur),var(--aur2));border:none;border-radius:11px;padding:10px 16px;cursor:pointer;text-decoration:none;transition:.2s}
-    .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+    .card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:border-color .3s,box-shadow .3s,transform .25s}
+    .card::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(93,255,180,.16),transparent 45%)}
+    .card:hover::before{opacity:1}
+    .card:hover{border-color:rgba(93,255,180,.4);box-shadow:0 14px 44px rgba(0,0,0,.35),0 0 30px rgba(93,255,180,.07)}
+    .card.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+
+    .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:700;font-size:13px;color:#04101f;background:linear-gradient(90deg,var(--aur),var(--aur2));border:none;border-radius:12px;padding:11px 17px;min-height:42px;cursor:pointer;text-decoration:none;transition:.25s var(--ease)}
+    .btn::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}
+    .btn:hover::after{left:130%}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(93,255,180,.3)}.btn:active{transform:scale(.96)}
     .btn.ghost{color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);font-weight:500}
-    .btn.ghost:hover{border-color:var(--aur);color:var(--aur)}
-    .icon{background:none;border:none;color:var(--muted);font-size:16px;cursor:pointer;padding:2px 6px;border-radius:6px;line-height:1;transition:.15s}
-    .icon:hover{color:var(--aur);background:rgba(255,255,255,.06)}
+    .btn.ghost:hover{border-color:var(--aur);color:var(--aur);box-shadow:none}
+    .btn.danger{color:var(--warn);background:rgba(255,138,107,.08);border:1px solid rgba(255,138,107,.3);font-weight:500}
+    .icon{background:none;border:none;color:var(--muted);font-size:17px;cursor:pointer;padding:8px 10px;min-width:38px;min-height:38px;border-radius:9px;line-height:1;transition:.2s}
+    .icon:hover{color:var(--aur);background:rgba(255,255,255,.07);transform:scale(1.12)}
     .icon.del:hover,.icon.sm:hover{color:var(--warn)}
-    .chip{font:inherit;font-size:13px;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;transition:.15s}
-    .chip:hover{border-color:var(--aur)}
+    .chip{font:inherit;font-size:13px;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;transition:.2s}
+    .chip:hover{border-color:var(--aur);transform:translateY(-1px)}
     .chip.on{background:linear-gradient(90deg,rgba(93,255,180,.22),rgba(56,214,232,.22));border-color:var(--aur);color:var(--aur)}
-    input[type=text],input[type=url],input[type=password],input[type=datetime-local],select,textarea{width:100%;font:inherit;font-size:14px;color:var(--ink);background:rgba(4,12,26,.6);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;transition:.15s}
-    input:focus,select:focus,textarea:focus{border-color:var(--aur)}
+    input[type=text],input[type=url],input[type=password],select,textarea{width:100%;font:inherit;font-size:14px;color:var(--ink);background:rgba(4,12,26,.6);border:1px solid var(--line);border-radius:11px;padding:12px 13px;outline:none;transition:.2s}
+    input:focus,select:focus,textarea:focus{border-color:var(--aur);box-shadow:0 0 0 3px rgba(93,255,180,.12)}
     select option{background:#0b1d33}
     input::placeholder,textarea::placeholder{color:#5f7686}
     .addrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-    .addrow input[type=text]{flex:2;min-width:160px}
-    .addrow select{flex:1;min-width:130px}
+    .addrow input[type=text]{flex:2;min-width:160px}.addrow input[type=url]{flex:1;min-width:140px}.addrow select{flex:1;min-width:130px}
 
     /* tickets */
-    .ticket{display:flex;flex-direction:column;gap:10px}
-    .ticket-top{display:flex;justify-content:space-between;align-items:center}
-    .badge{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--aur);border:1px solid rgba(93,255,180,.35);border-radius:999px;padding:3px 10px}
+    .ticket{display:flex;flex-direction:column;gap:11px;height:100%}
+    .ticket-top{display:flex;justify-content:space-between;align-items:center;min-height:30px}
+    .badge{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--aur);border:1px solid rgba(93,255,180,.35);border-radius:999px;padding:3px 11px;background:rgba(93,255,180,.07)}
     .ticket h3{font-size:19px;line-height:1.2}
-    .route{display:flex;align-items:center;gap:12px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:30px;letter-spacing:.02em}
-    .route .pl{flex:1;height:1px;background:linear-gradient(90deg,var(--aur),var(--aur2));position:relative;min-width:30px}
-    .route .pl::after{content:'✈';position:absolute;right:50%;top:-11px;font-size:16px;color:var(--aur2);transform:translateX(50%)}
+    .route{display:flex;align-items:center;gap:12px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:32px;letter-spacing:.02em}
+    .route .pl{flex:1;height:2px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--aur2) 0 6px,transparent 6px 12px);position:relative;min-width:30px;opacity:.8}
+    .route .pl svg{position:absolute;top:-9px;width:20px;height:20px;fill:var(--aur);filter:drop-shadow(0 0 6px var(--aur));animation:fly 3.2s ease-in-out infinite}
+    @keyframes fly{0%{left:-6%;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:96%;opacity:0}}
     .when{color:var(--aur2);font-weight:500;font-size:14px}
     .details{color:var(--muted);font-size:13.5px;white-space:pre-line}
     .files{display:flex;flex-direction:column;gap:6px}
-    .file{display:flex;align-items:center;justify-content:space-between;gap:6px;background:rgba(93,255,180,.06);border:1px solid rgba(93,255,180,.2);border-radius:10px;padding:2px 4px 2px 4px}
+    .file{display:flex;align-items:center;justify-content:space-between;gap:6px;background:rgba(93,255,180,.06);border:1px solid rgba(93,255,180,.22);border-radius:11px;padding:2px 4px;transition:.2s}
+    .file:hover{background:rgba(93,255,180,.12)}
     .file .chip{border:none;background:none;text-align:left;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .ticket-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
     .upload{cursor:pointer}
+    .lockmark{font-size:12px;color:var(--muted);letter-spacing:.06em}
 
-    /* map / playlist */
-    .frame{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#06101f}
+    .frame{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#06101f;box-shadow:0 0 60px rgba(56,214,232,.08)}
     .frame iframe{display:block;width:100%;border:0}
-    #mapBox iframe{height:520px}
-    .empty{text-align:center;padding:40px 20px;color:var(--muted);border:1px dashed var(--line);border-radius:18px}
+    #mapBox iframe{height:540px}
+    .empty{text-align:center;padding:40px 20px;color:var(--muted);border:1px dashed var(--line);border-radius:20px}
     .empty .btn{margin-top:14px}
 
     /* weather */
     .wx-wrap{display:grid;gap:14px}
-    .wx-now{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
-    .wx-big{display:flex;align-items:center;gap:14px}
-    .wx-big .em{font-size:52px;line-height:1}
-    .wx-big b{font-family:'Bricolage Grotesque',sans-serif;font-size:50px;font-weight:800;line-height:1}
+    .wx-now{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+    .wx-big{display:flex;align-items:center;gap:16px}
+    .wx-big .em{font-size:58px;line-height:1;animation:bob2 4s ease-in-out infinite}
+    @keyframes bob2{50%{transform:translateY(-8px) rotate(4deg)}}
+    .wx-big b{font-family:'Bricolage Grotesque',sans-serif;font-size:54px;font-weight:800;line-height:1}
     .wx-meta{color:var(--muted);font-size:13.5px}
-    .kp{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 14px;font-size:13px;border:1px solid rgba(154,123,255,.45);background:rgba(154,123,255,.1)}
-    .kp b{color:#c9b8ff}
-    .wx-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
-    .wx-day{display:flex;flex-direction:column;gap:6px;text-align:center}
+    .kp{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 15px;font-size:13px;border:1px solid rgba(154,123,255,.5);background:rgba(154,123,255,.12);animation:kp 3s ease-in-out infinite}
+    @keyframes kp{50%{box-shadow:0 0 22px rgba(154,123,255,.45)}}
+    .kp b{color:#cdbcff}
+    .wx-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+    .wx-day{display:flex;flex-direction:column;gap:6px;text-align:center;cursor:pointer;height:100%}
     .wx-day .d{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--aur)}
-    .wx-day .em{font-size:34px}
-    .wx-day .t{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px}
+    .wx-day .em{font-size:36px;display:inline-block;transition:transform .4s var(--ease)}
+    .wx-day:hover .em{transform:scale(1.3) rotate(-8deg)}
+    .wx-day .t{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:23px}
     .wx-day .t small{color:var(--muted);font-weight:600;font-size:15px}
     .wx-day .m{font-size:12px;color:var(--muted)}
-    .wx-day.na{opacity:.55;justify-content:center}
+    .wx-day.na{opacity:.55;justify-content:center;cursor:default}
 
-    /* sun */
+    /* sun / light */
     .sun-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
     .sun-head h3{font-size:22px}
     .tabs{display:flex;gap:6px;flex-wrap:wrap}
-    .sunsvg{width:100%;height:auto;display:block}
-    .legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 16px;font-size:12px;color:var(--muted)}
+    .sunsvg{width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}
+    .sunsvg .curve{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2s var(--ease) .2s forwards}
+    @keyframes draw{to{stroke-dashoffset:0}}
+    .sunsvg .scrub{opacity:0;transition:opacity .15s}.sunsvg.hov .scrub{opacity:1}
+    .scrub-info{min-height:26px;margin:6px 0 4px;font-size:14px;color:var(--aur2);font-weight:500}
+    .legend{display:flex;gap:6px 14px;flex-wrap:wrap;margin:6px 0 16px;font-size:12px;color:var(--muted)}
     .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
     .sun-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-    .stat{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(255,255,255,.03)}
+    .stat{border:1px solid var(--line);border-radius:15px;padding:14px;background:rgba(255,255,255,.03);transition:.25s}
+    .stat:hover{border-color:var(--aur);transform:translateY(-3px)}
     .stat small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
     .stat b{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800}
     .stat span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
 
-    /* packing / bring */
-    .people{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-    .people .lab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}
-    .prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
-    .prog div{font-size:12.5px;color:var(--muted)}
-    .prog b{color:var(--ink)}
-    .meter{height:6px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:5px;overflow:hidden}
-    .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--aur),var(--aur2));border-radius:99px;transition:width .3s}
+    /* crew rings */
+    .crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:22px}
+    .crew-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 10px 12px;border-radius:20px;background:var(--card);border:1px solid var(--line);transition:.3s var(--ease)}
+    .crew-c.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 10px 34px color-mix(in srgb,var(--c) 30%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 14%,transparent),rgba(255,255,255,.02))}
+    .ring{position:relative;width:78px;height:78px}
+    .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+    .ring circle{fill:none;stroke-width:5;stroke-linecap:round}
+    .ring .rt{stroke:rgba(255,255,255,.09)}
+    .ring .rf{stroke:var(--c);stroke-dasharray:169.65;stroke-dashoffset:169.65;transition:stroke-dashoffset 1s var(--ease);filter:drop-shadow(0 0 5px var(--c))}
+    .ring .pav{position:absolute;inset:9px;font-size:24px;font-family:'Bricolage Grotesque',sans-serif;background:rgba(255,255,255,.04);color:var(--c)}
+    .crew-c b{font-size:14px}.crew-c small{font-size:12px;color:var(--muted)}
+    .crew-c .me{position:absolute;top:8px;right:10px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);opacity:0;transition:.2s}
+    .crew-c.on .me{opacity:1}
+
+    /* lists */
     .list{display:flex;flex-direction:column}
-    .row{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}
-    .row:first-child{border-top:1px solid var(--line)}
-    .row label.main{display:flex;align-items:center;gap:12px;flex:1;cursor:pointer;min-width:0}
-    .row .name{flex:1;min-width:0;overflow-wrap:anywhere}
-    .row.done .name{text-decoration:line-through;color:var(--muted)}
-    input[type=checkbox]{appearance:none;width:20px;height:20px;border:1.5px solid var(--aur);border-radius:6px;background:transparent;cursor:pointer;flex-shrink:0;display:grid;place-content:center;transition:.15s}
+    .row{border-bottom:1px solid var(--line)}
+    .list .row:first-child{border-top:1px solid var(--line)}
+    .rin{display:flex;align-items:center;gap:12px;padding:12px 6px;border-radius:10px;transition:background .2s}
+    .rin:hover{background:rgba(255,255,255,.03)}
+    .rin label.main{display:flex;align-items:center;gap:12px;flex:1;cursor:pointer;min-width:0;min-height:36px}
+    .rin .name{flex:1;min-width:0;overflow-wrap:anywhere;transition:.3s}
+    .rin.done .name{text-decoration:line-through;text-decoration-color:var(--aur);color:var(--muted)}
+    input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:1.5px solid var(--aur);border-radius:8px;background:transparent;cursor:pointer;flex-shrink:0;display:grid;place-content:center;transition:.2s}
+    input[type=checkbox]:hover{box-shadow:0 0 12px rgba(93,255,180,.4)}
     input[type=checkbox]:checked{background:var(--aur)}
-    input[type=checkbox]:checked::after{content:'✓';font-size:13px;font-weight:800;color:#04101f;line-height:1}
+    input[type=checkbox]:checked::after{content:'✓';font-size:15px;font-weight:800;color:#04101f;line-height:1}
+    .fresh input[type=checkbox]:checked{animation:boxpop .5s var(--ease)}
+    @keyframes boxpop{0%{transform:scale(.6)}50%{transform:scale(1.35)}100%{transform:scale(1)}}
     .dots{display:flex;gap:4px}
-    .dot{width:22px;height:22px;border-radius:50%;display:grid;place-content:center;font-style:normal;font-size:10.5px;font-weight:700;border:1px solid var(--line);color:#5f7686}
-    .dot.on{background:var(--aur);border-color:var(--aur);color:#04101f}
-    .lnk{font-size:12px;color:var(--aur);text-decoration:none;border:1px solid rgba(93,255,180,.35);border-radius:6px;padding:2px 9px;white-space:nowrap}
+    .dot{width:24px;height:24px;border-radius:50%;display:grid;place-content:center;font-style:normal;font-size:10.5px;font-weight:700;border:1.5px solid var(--line);color:#5f7686;overflow:hidden;transition:.3s var(--ease)}
+    .dot img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) opacity(.35)}
+    .dot.on{background:var(--c);border-color:var(--c);color:#04101f;transform:scale(1.08);box-shadow:0 0 10px color-mix(in srgb,var(--c) 55%,transparent)}
+    .dot.on img{filter:none}
+    .lnk{font-size:12px;color:var(--aur);text-decoration:none;border:1px solid rgba(93,255,180,.35);border-radius:7px;padding:4px 10px;white-space:nowrap;transition:.2s}
     .lnk:hover{background:var(--aur);color:#04101f}
-    .row select{width:auto;min-width:130px;max-width:170px;padding:7px 10px;font-size:13px}
+    .rin select{width:auto;min-width:130px;max-width:170px;padding:8px 10px;font-size:13px}
+    .tally{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+    .tally span{font-size:12.5px;padding:4px 12px 4px 4px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);display:flex;align-items:center;gap:7px}
+    .tally .pav{width:22px;height:22px;font-size:10.5px}
 
-    /* links */
-    .linkcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;position:relative;transition:.2s}
-    a.linkcard:hover{border-color:var(--aur);transform:translateY(-2px)}
-    .linkcard h3{font-size:17px;padding-right:56px}
+    .linkcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;height:100%}
+    .linkcard h3{font-size:17px;padding-right:80px}
     .linkcard p{font-size:13.5px;color:var(--muted)}
-    .linkcard .tools{position:absolute;top:12px;right:10px;display:flex}
+    .linkcard .tools{position:absolute;top:8px;right:6px;display:flex;z-index:2}
+    .linkcard .go{margin-top:auto;padding-top:8px;color:var(--aur);font-size:13px;transition:.3s var(--ease)}
+    .linkcard:hover .go{transform:translateX(6px)}
 
-    /* samu cta */
-    .samu{margin:90px auto 0;max-width:1080px;padding:0 18px}
-    .samu a{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;text-decoration:none;padding:34px;border-radius:24px;border:1px solid rgba(93,255,180,.35);
-      background:linear-gradient(110deg,rgba(93,255,180,.16),rgba(56,214,232,.1) 50%,rgba(154,123,255,.16));transition:.25s}
-    .samu a:hover{transform:translateY(-3px);box-shadow:0 14px 50px rgba(93,255,180,.15)}
-    .samu h2{font-size:clamp(26px,5vw,38px)}
-    .samu p{color:var(--muted)}
-    .samu .arrow{font-size:34px;color:var(--aur)}
+    .eq{display:inline-flex;gap:3px;align-items:flex-end;height:14px}
+    .eq i{width:3px;background:var(--aur);border-radius:2px;animation:eq 1s ease-in-out infinite}
+    .eq i:nth-child(2){animation-delay:-.4s;background:var(--aur2)}.eq i:nth-child(3){animation-delay:-.7s;background:var(--vio)}.eq i:nth-child(4){animation-delay:-.2s}
+    @keyframes eq{0%,100%{height:3px}50%{height:14px}}
 
-    footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:.1em;padding:50px 20px 40px}
+    .samu{margin:100px auto 0;max-width:1080px;padding:0 18px}
+    .samu a{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;text-decoration:none;padding:38px;border-radius:26px;border:1px solid transparent;overflow:hidden;
+      background:linear-gradient(110deg,#0a2a36,#0b1d3a 50%,#1a1648) padding-box,conic-gradient(from var(--a),rgba(93,255,180,.1),var(--aur),var(--aur2),var(--vio),rgba(93,255,180,.1)) border-box;animation:spin 8s linear infinite;transition:.35s var(--ease)}
+    .samu a:hover{transform:translateY(-5px) scale(1.01);box-shadow:0 20px 70px rgba(93,255,180,.2)}
+    .samu a::before{content:'';position:absolute;inset:-50%;background:radial-gradient(circle at 30% 50%,rgba(93,255,180,.14),transparent 40%);animation:drift 8s ease-in-out infinite alternate}
+    @keyframes drift{to{transform:translateX(30%)}}
+    .samu h2{position:relative;font-size:clamp(30px,6vw,46px);background:linear-gradient(100deg,#fff,var(--aur));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .samu p{position:relative;color:var(--muted)}
+    .samu .arrow{position:relative;font-size:44px;color:var(--aur);transition:.35s var(--ease)}
+    .samu a:hover .arrow{transform:translateX(12px)}
+    footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:.12em;padding:60px 20px calc(44px + env(safe-area-inset-bottom))}
 
-    /* dialog */
-    dialog{margin:auto;background:#0a1b30;color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:26px;width:min(520px,92vw);box-shadow:0 30px 100px rgba(0,0,0,.6)}
-    dialog::backdrop{background:rgba(2,6,14,.72);backdrop-filter:blur(5px)}
+    /* dialogs */
+    dialog{margin:auto;background:#0a1b30;color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:26px;width:min(520px,92vw);max-height:92vh;overflow:auto;box-shadow:0 30px 100px rgba(0,0,0,.6)}
+    dialog[open]{animation:dlgIn .4s var(--ease)}
+    @keyframes dlgIn{from{opacity:0;transform:translateY(30px) scale(.93)}}
+    dialog::backdrop{background:rgba(2,6,14,.72);backdrop-filter:blur(6px)}
     dialog h3{font-size:22px;margin-bottom:6px}
     dialog .intro{color:var(--muted);font-size:13px;margin-bottom:14px}
     .fld{display:block;margin-top:12px}
     .fld span{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
-    .dlg-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+    .dlg-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap}
+    .dlg-actions.col{flex-direction:column}.dlg-actions.col .btn{width:100%}
     #viewDlg{width:min(900px,96vw)}
     #viewDlg .vb{margin:14px 0;border-radius:12px;overflow:hidden;background:#000;max-height:70vh;display:flex;justify-content:center}
     #viewDlg iframe{width:100%;height:70vh;border:0;background:#fff}
     #viewDlg img{max-width:100%;max-height:70vh;object-fit:contain}
     #viewDlg .vt{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .prof{text-align:center}
+    .bigav{position:relative;display:inline-block;cursor:pointer;margin:6px 0 10px}
+    .bigav .pav{width:130px;height:130px;font-size:56px;font-family:'Bricolage Grotesque',sans-serif;border:3px solid var(--c);box-shadow:0 0 40px color-mix(in srgb,var(--c) 45%,transparent)}
+    .bigav .cam{position:absolute;right:-2px;bottom:2px;width:38px;height:38px;border-radius:50%;display:grid;place-content:center;background:#0a1b30;border:1.5px solid var(--c);font-size:18px}
 
-    #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,10px);z-index:999;background:linear-gradient(90deg,var(--aur),var(--aur2));color:#04101f;padding:11px 20px;border-radius:12px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}
-    #toast.show{opacity:1;transform:translate(-50%,0)}
-    #toast.err{background:var(--warn);color:#210c06}
+    /* login */
+    #login{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;overflow:auto;
+      background:radial-gradient(120% 100% at 50% 0%,rgba(7,26,48,.78),rgba(3,7,18,.92));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+    #login.show{opacity:1;visibility:visible}
+    #login .lg{width:min(380px,70vw);height:auto;display:none}
+    #login .lg.ok{display:block}
+    #login h2{font-size:clamp(30px,8vw,46px);background:linear-gradient(100deg,#fff,var(--aur));-webkit-background-clip:text;background-clip:text;color:transparent}
+    #login p{color:var(--muted);max-width:360px}
+    #loginGrid{display:grid;grid-template-columns:repeat(2,minmax(130px,170px));gap:14px;margin-top:6px}
+    @media(min-width:760px){#loginGrid{grid-template-columns:repeat(4,160px)}}
+    .pick{font:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 10px 16px;border-radius:22px;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:.3s var(--ease)}
+    .pick:hover,.pick:active{transform:translateY(-6px) scale(1.04);border-color:var(--c);box-shadow:0 16px 44px color-mix(in srgb,var(--c) 35%,transparent)}
+    .pick .pav{width:86px;height:86px;font-size:38px;font-family:'Bricolage Grotesque',sans-serif;box-shadow:0 0 28px color-mix(in srgb,var(--c) 40%,transparent)}
+    .pick b{font-size:16px}
+
+    #conn{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:350;display:none;padding:14px 16px;border-radius:14px;background:#2a1209;border:1px solid var(--warn);color:#ffd9cc;font-size:13px}
+    #conn.show{display:block}
+    #conn code{background:rgba(0,0,0,.35);padding:1px 6px;border-radius:5px;font-size:12px}
+    #toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,16px) scale(.95);z-index:999;background:linear-gradient(90deg,var(--aur),var(--aur2));color:#04101f;padding:12px 22px;border-radius:14px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:.4s var(--ease);max-width:90vw;text-align:center;box-shadow:0 10px 40px rgba(93,255,180,.3)}
+    #toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+    #toast.err{background:var(--warn);color:#210c06;box-shadow:0 10px 40px rgba(255,138,107,.3)}
+
+    /* ───────── MOBILE ───────── */
+    @media(max-width:720px){
+      :root{--navh:104px}
+      html{scroll-padding-top:112px}
+      nav{flex-wrap:wrap;height:auto;padding:max(8px,env(safe-area-inset-top)) 12px 4px;gap:6px 8px;row-gap:2px}
+      .brand{order:1;font-size:19px}.brand img{height:30px}
+      #meBtn{order:2;margin-left:auto}
+      .samu-btn{order:3;padding:9px 13px}
+      nav ul{order:4;flex:1 1 100%;justify-content:flex-start;margin:0 -12px;padding:0 12px}
+      nav ul a{padding:11px 11px;font-size:12px}
+      .me-n{display:none}
+      #meBtn{padding:3px}
+      section.s{padding:72px 14px 16px}
+      .hero{padding:150px 16px 170px;gap:16px}
+      .countdown{gap:8px}.cd{min-width:64px;padding:14px 6px 9px;border-radius:15px}.cd span{font-size:9.5px;letter-spacing:.12em}
+      .hero-sub{font-size:11.5px;letter-spacing:.2em}
+      .grid{grid-template-columns:1fr}
+      .card{padding:16px;border-radius:18px}
+      .route{font-size:28px}
+      #mapBox iframe{height:62vh;min-height:360px}
+      .wx-big b{font-size:46px}.wx-big .em{font-size:48px}
+      .wx-days{grid-template-columns:repeat(2,1fr)}
+      .crew{grid-template-columns:repeat(2,1fr)}
+      .rin{flex-wrap:wrap;gap:6px 10px}
+      .rin label.main{flex:1 1 100%}
+      .rin>.dots{margin-left:36px}
+      .rin>.icon{margin-left:auto}
+      .rin>select{flex:1;max-width:none}
+      input[type=text],input[type=url],input[type=password],select,textarea{font-size:16px}
+      .addrow>*{flex:1 1 100%!important}
+      .samu a{padding:26px 22px}
+      dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));max-height:90vh}
+      @keyframes dlgIn{from{opacity:0;transform:translateY(100%)}}
+      #viewDlg{margin:0;height:100%;max-height:100%;border-radius:0}
+      #viewDlg iframe,#viewDlg .vb{max-height:none;height:68vh}
+      #viewDlg .dlg-actions .btn{flex:1}
+      .dlg-actions .btn{flex:1}
+    }
+    @media(max-width:380px){.cd{min-width:58px}.route{font-size:25px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rvc{opacity:1;transform:none;filter:none}html{scroll-behavior:auto}}
   </style>
 </head>
-<body>
-<div class="sky"></div><div class="stars"></div>
-<div class="aurora"><i></i><i></i><i></i></div>
+<body class="locked">
+<div class="sky"></div>
+<canvas id="bg"></canvas>
+<canvas id="fx"></canvas>
+<div class="cursor-glow" id="cursorGlow"></div>
+<div id="scrollbar"></div>
 
-<nav>
-  <a class="brand" href="#top">NNN</a>
-  <ul>
+<nav id="nav">
+  <a class="brand" href="#top"><img class="js-logo" alt="NNN"><span class="brand-t">NNN</span></a>
+  <ul id="navLinks">
     <li><a href="#prenotazioni">Prenotazioni</a></li>
     <li><a href="#mappa">Mappa</a></li>
     <li><a href="#meteo">Meteo &amp; luce</a></li>
@@ -238,14 +373,18 @@
     <li><a href="#musica">Musica</a></li>
     <li><a href="#link">Link</a></li>
   </ul>
-  <button id="authBtn" type="button" data-act="auth">🔒 Sblocca</button>
+  <button id="meBtn" type="button" data-act="profile"></button>
   <a class="samu-btn" href="samustudente.html">Samu Studente →</a>
 </nav>
 
 <header class="hero" id="top">
-  <img class="hero-logo" src="logo.png" alt="NNN – No Nut Norway" onerror="document.body.classList.add('nologo');this.remove()" />
-  <h1 class="hero-title">NNN<small>No Nut Norway</small></h1>
-  <p class="hero-sub"><span id="heroSub">Tromsø</span><button class="hero-edit" data-act="edit-trip" type="button">✎ date</button></p>
+  <div class="logo-stage" id="logoStage">
+    <img class="js-logo hero-logo" alt="NNN – No Nut Norway" draggable="false" />
+    <h1 class="hero-title">NNN<small>No Nut Norway</small></h1>
+  </div>
+  <p class="hero-sub" id="heroSub"></p>
+  <p id="hello"></p>
+  <div class="crew-hero" id="heroCrew"></div>
   <div class="countdown" id="countdown">
     <div class="cd"><b id="cdD">--</b><span>giorni</span></div>
     <div class="cd"><b id="cdH">--</b><span>ore</span></div>
@@ -253,71 +392,91 @@
     <div class="cd"><b id="cdS">--</b><span>sec</span></div>
   </div>
   <p id="cdLabel"></p>
-  <a class="scroll-hint" href="#prenotazioni">↓ Esplora</a>
+  <div class="mount" aria-hidden="true">
+    <svg class="m1" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 220 L120 160 L210 200 L330 110 L450 190 L560 140 L690 215 L800 120 L930 200 L1040 150 L1170 210 L1290 130 L1440 190 L1440 320 L0 320Z" fill="#0b2740" opacity=".92"/><path d="M0 220 L120 160 L210 200 L330 110 L450 190 L560 140 L690 215 L800 120 L930 200 L1040 150 L1170 210 L1290 130 L1440 190" fill="none" stroke="rgba(93,255,180,.35)" stroke-width="1.5"/></svg>
+    <svg class="m2" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 262 L90 222 L200 252 L310 192 L420 247 L540 202 L650 264 L770 207 L890 257 L1010 197 L1130 252 L1250 212 L1350 247 L1440 227 L1440 320 L0 320Z" fill="#061426"/></svg>
+    <svg class="m3" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 297 L140 264 L260 292 L400 252 L520 290 L660 260 L780 294 L920 257 L1060 292 L1200 264 L1320 290 L1440 272 L1440 320 L0 320Z" fill="#040c19"/></svg>
+  </div>
+  <a class="scroll-hint" href="#prenotazioni" aria-label="Scorri"></a>
 </header>
 
-<section class="s" id="prenotazioni">
-  <div class="eyebrow">Biglietti &amp; alloggio</div>
-  <h2>Prenotazioni</h2>
-  <p class="lede">I file caricati sono cifrati nel browser con la password del gruppo: nella repo restano illeggibili senza.</p>
-  <div class="bar"><span></span><button class="btn" data-act="add-ticket" type="button">+ Aggiungi</button></div>
-  <div id="ticketsBox"></div>
+<section class="s rv" id="prenotazioni">
+  <div class="eyebrow rvc" style="--r:0">Biglietti &amp; alloggio</div>
+  <h2 class="rvc" style="--r:1">Prenotazioni</h2>
+  <p class="lede rvc" style="--r:2">I file che carichi sono cifrati nel browser con la password del gruppo: per aprirli serve la password.</p>
+  <div class="bar rvc" style="--r:3"><span></span><button class="btn" data-act="add-ticket" type="button">+ Aggiungi</button></div>
+  <div class="grid" id="ticketsGrid"></div>
 </section>
 
-<section class="s" id="mappa">
-  <div class="eyebrow">Percorso</div>
-  <h2>Mappa</h2>
-  <div class="bar"><span></span><span id="mapTools"></span></div>
-  <div id="mapBox"></div>
+<section class="s rv" id="mappa">
+  <div class="eyebrow rvc" style="--r:0">Percorso</div>
+  <h2 class="rvc" style="--r:1">Mappa</h2>
+  <div class="bar rvc" style="--r:2"><span></span><span id="mapTools"></span></div>
+  <div id="mapBox" class="rvc" style="--r:3"></div>
 </section>
 
-<section class="s" id="meteo">
-  <div class="eyebrow">Tromsø · 69.65°N</div>
-  <h2>Meteo &amp; luce</h2>
-  <p class="lede">Previsioni da Open-Meteo, attività aurorale da NOAA. Il sole non sorge in questo periodo: qui sotto vedi quanta luce c'è davvero.</p>
-  <div class="wx-wrap" id="weatherBox"><div class="empty">Carico il meteo…</div></div>
-  <div class="card" id="sunBox" style="margin-top:14px"></div>
+<section class="s rv" id="meteo">
+  <div class="eyebrow rvc" style="--r:0">Tromsø · 69.65°N</div>
+  <h2 class="rvc" style="--r:1">Meteo &amp; luce</h2>
+  <p class="lede rvc" style="--r:2">Previsioni da Open-Meteo, attività aurorale da NOAA. Tocca un giorno per vedere la luce, scorri il dito sul grafico per vedere cosa succede ora per ora.</p>
+  <div class="wx-wrap rvc" id="weatherBox" style="--r:3"><div class="empty">Carico il meteo…</div></div>
+  <div class="card rvc" id="sunBox" style="margin-top:14px;--r:4"></div>
 </section>
 
-<section class="s" id="valigia">
-  <div class="eyebrow">Equipaggiamento</div>
-  <h2>Valigia</h2>
-  <p class="lede">Scegli chi sei e spunta: ognuno ha la sua lista, gli altri vedono chi ha già preso cosa.</p>
-  <div id="packBox"></div>
+<section class="s rv" id="valigia">
+  <div class="eyebrow rvc" style="--r:0">Equipaggiamento</div>
+  <h2 class="rvc" style="--r:1">Valigia</h2>
+  <p class="lede rvc" style="--r:2">Spunta quello che hai preparato: gli anelli si riempiono man mano e gli altri vedono chi ha già preso cosa.</p>
+  <div class="crew rvc" id="crew" style="--r:3"></div>
+  <div class="addrow rvc" style="--r:4"><input type="text" id="pkName" data-enter="pack-add" placeholder="Nuovo oggetto…" enterkeyhint="done"><input type="url" id="pkLink" data-enter="pack-add" placeholder="Link (opzionale)"><button class="btn" data-act="pack-add" type="button">+ Aggiungi</button></div>
+  <div class="list" id="packList"></div>
 </section>
 
-<section class="s" id="portiamo">
-  <div class="eyebrow">Di gruppo</div>
-  <h2>Chi porta cosa</h2>
-  <p class="lede">Cose in comune: assegna ogni oggetto a qualcuno e spuntalo quando è in valigia.</p>
-  <div id="bringBox"></div>
+<section class="s rv" id="portiamo">
+  <div class="eyebrow rvc" style="--r:0">Di gruppo</div>
+  <h2 class="rvc" style="--r:1">Chi porta cosa</h2>
+  <p class="lede rvc" style="--r:2">Cose in comune: assegna ogni oggetto a qualcuno e spuntalo quando è in valigia.</p>
+  <div class="tally rvc" id="bringTally" style="--r:3"></div>
+  <div class="addrow rvc" style="--r:3"><input type="text" id="brName" data-enter="bring-add" placeholder="Cosa serve? Es. Casse, Giochi…" enterkeyhint="done"><select id="brWho"></select><button class="btn" data-act="bring-add" type="button">+ Aggiungi</button></div>
+  <div class="list" id="bringList"></div>
+  <div class="empty" id="bringEmpty" hidden>Niente in lista.</div>
 </section>
 
-<section class="s" id="musica">
-  <div class="eyebrow">Colonna sonora</div>
-  <h2>Playlist</h2>
-  <div class="bar"><span></span><span id="playTools"></span></div>
-  <div id="playBox"></div>
+<section class="s rv" id="musica">
+  <div class="eyebrow rvc" style="--r:0">Colonna sonora <span class="eq"><i></i><i></i><i></i><i></i></span></div>
+  <h2 class="rvc" style="--r:1">Playlist</h2>
+  <div class="bar rvc" style="--r:2"><span></span><span id="playTools"></span></div>
+  <div id="playBox" class="rvc" style="--r:3"></div>
 </section>
 
-<section class="s" id="link">
-  <div class="eyebrow">Risorse</div>
-  <h2>Link utili</h2>
-  <div class="bar"><span></span><button class="btn" data-act="add-link" type="button">+ Aggiungi</button></div>
-  <div id="linksBox"></div>
+<section class="s rv" id="link">
+  <div class="eyebrow rvc" style="--r:0">Risorse</div>
+  <h2 class="rvc" style="--r:1">Link utili</h2>
+  <div class="bar rvc" style="--r:2"><span></span><button class="btn" data-act="add-link" type="button">+ Aggiungi</button></div>
+  <div class="grid" id="linksGrid"></div>
+  <div class="empty" id="linksEmpty" hidden>Nessun link ancora.</div>
 </section>
 
-<div class="samu">
-  <a href="samustudente.html">
-    <div><div class="eyebrow">Pagina speciale</div><h2>Samu Studente</h2><p>Vai alla pagina dedicata.</p></div>
+<div class="samu rv">
+  <a class="rvc" href="samustudente.html">
+    <div style="position:relative"><div class="eyebrow">Pagina speciale</div><h2>Samu Studente</h2><p>Vai alla pagina dedicata.</p></div>
     <span class="arrow">→</span>
   </a>
 </div>
 
 <footer>NNN · No Nut Norway · Tromsø 2026</footer>
 
+<div id="login">
+  <img class="js-logo lg" alt="NNN" draggable="false">
+  <h2>Chi sei?</h2>
+  <p>Scegli il tuo nome: così sapremo di chi sono le spunte. Potrai aggiungere la tua foto dal profilo.</p>
+  <div id="loginGrid"></div>
+</div>
+
 <dialog id="formDlg"></dialog>
 <dialog id="viewDlg"></dialog>
+<dialog id="profDlg"></dialog>
+<div id="conn"></div>
 <div id="toast"></div>
 
 <script>
@@ -325,22 +484,49 @@
 'use strict';
 
 /* ═══════════ CONFIG ═══════════ */
-const CFG = { owner:'lucaremix', repo:'nnn', branch:'main', lat:69.6492, lon:18.9553, tz:1 }; // tz: Tromsø e Italia = UTC+1 a dicembre
-const repoPath = `/repos/${CFG.owner}/${CFG.repo}`;
+const DB = 'https://pitch-black-2-online-default-rtdb.europe-west1.firebasedatabase.app';
+const PEOPLE = ['Remecs', 'Cierre', 'Samu', 'Lev'];
+const TRIP = { depart:'2026-12-15T16:35', ret:'2026-12-19T21:30' };   // orari Italia/Norvegia (UTC+1)
+const GEO = { lat:69.6492, lon:18.9553, tz:1 };
+const PW_HASH = 'ece9b87eaecd6cbdf93e4760527296e538aafa253ecaeeb73f5798641fbe6d8b'; // SHA-256 di "nnn-v1:" + password
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const SMALL = innerWidth < 700;
 
 /* ═══════════ UTILS ═══════════ */
 const $ = (s, r=document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl = u => { try { const x = new URL(u); return ['http:','https:'].includes(x.protocol) ? x.href : ''; } catch { return ''; } };
 const uid = () => Math.random().toString(36).slice(2,8) + Date.now().toString(36).slice(-4);
-const sleep = ms => new Promise(r => setTimeout(r, ms));
 const enc = new TextEncoder(), dec = new TextDecoder();
 const bytesToB64 = b => { let s=''; const C=0x8000; for (let i=0;i<b.length;i+=C) s += String.fromCharCode.apply(null, b.subarray(i,i+C)); return btoa(s); };
 const b64ToBytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 let toastT;
-function toast(msg, err=false){ const t=$('#toast'); t.textContent=msg; t.className='show'+(err?' err':''); clearTimeout(toastT); toastT=setTimeout(()=>t.className='',err?4500:2400); }
+function toast(msg, err=false){ const t=$('#toast'); t.textContent=msg; t.className='show'+(err?' err':''); clearTimeout(toastT); toastT=setTimeout(()=>t.className='',err?5000:2400); }
+const setHTML = (el, h) => { if (el._h !== h){ el.innerHTML = h; el._h = h; return true; } return false; };
+const PCOL = ['#5dffb4','#38d6e8','#9a7bff','#ff9a6b'];
+const colorOf = p => PCOL[Math.max(0, PEOPLE.indexOf(p)) % PCOL.length];
+const photoOf = p => { const x = db.profiles && db.profiles[p] && db.profiles[p].photo; return typeof x === 'string' && x.startsWith('data:image/') ? x : ''; };
+const av = p => photoOf(p) ? `<img src="${esc(photoOf(p))}" alt="" draggable="false">` : esc(p.slice(0,1).toUpperCase());
+const list = obj => Object.entries(obj || {}).filter(([,v]) => v && typeof v === 'object').map(([id,v]) => ({id, ...v})).sort((a,b) => (a.ts||0) - (b.ts||0) || a.id.localeCompare(b.id));
 
-/* ═══════════ CRYPTO (AES-GCM + PBKDF2) ═══════════ */
+function patchList(box, items, keyFn, htmlFn, cls){
+  const ex = new Map([...box.children].filter(c => c.dataset.k).map(c => [c.dataset.k, c]));
+  let prev = null, n = 0;
+  items.forEach(it => {
+    const k = keyFn(it), h = htmlFn(it); let el = ex.get(k);
+    if (!el){ el = document.createElement('div'); el.dataset.k = k; el.className = cls + ' enter'; el.style.setProperty('--i', Math.min(n, 12)); el.innerHTML = h; el._h = h; }
+    else { ex.delete(k); if (el._h !== h){ el.innerHTML = h; el._h = h; } }
+    const ref = prev ? prev.nextSibling : box.firstChild;
+    if (ref !== el) box.insertBefore(el, ref);
+    prev = el; n++;
+  });
+  ex.forEach(el => el.remove());
+}
+
+/* ═══════════ CRYPTO (solo per i file dei biglietti) ═══════════ */
+async function sha256hex(s){ return [...new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(s)))].map(b => b.toString(16).padStart(2,'0')).join(''); }
+const pwOk = async p => (await sha256hex('nnn-v1:' + p)) === PW_HASH;
 async function deriveKey(password, salt){
   const km = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
   return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:150000, hash:'SHA-256'}, km, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
@@ -351,149 +537,110 @@ async function encryptBytes(password, bytes){
   const out = new Uint8Array(28 + ct.length); out.set(salt,0); out.set(iv,16); out.set(ct,28); return out;
 }
 async function decryptBytes(password, buf){
-  const salt = buf.slice(0,16), iv = buf.slice(16,28), ct = buf.slice(28);
-  return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM', iv}, await deriveKey(password, salt), ct));
+  return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM', iv:buf.slice(16,28)}, await deriveKey(password, buf.slice(0,16)), buf.slice(28)));
 }
-
-/* ═══════════ STATE ═══════════ */
-function normalize(d){
-  d = d && typeof d === 'object' ? d : {};
-  d.meta = d.meta || {};
-  d.people = Array.isArray(d.people) && d.people.length ? d.people : ['Luca','Lev'];
-  d.trip = Object.assign({depart:'2026-12-15T16:35', ret:'2026-12-19T21:30'}, d.trip);
-  d.tickets = d.tickets || [];
-  d.packing = d.packing || {}; d.packing.items = d.packing.items || []; d.packing.checks = d.packing.checks || {};
-  d.bring = d.bring || []; d.links = d.links || [];
-  d.mapUrl = d.mapUrl || ''; d.playlist = d.playlist || '';
-  return d;
-}
-let state = normalize({}), remoteSha = null, token = null, pw = null, branch = CFG.branch;
-let me = localStorage.getItem('nnn_me') || '';
-
-/* ═══════════ GITHUB API ═══════════ */
-async function gh(path, {method='GET', body, raw=false} = {}){
-  const r = await fetch('https://api.github.com' + path, {
-    method, cache:'no-store',
-    headers: {'Accept': raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', 'Authorization':`Bearer ${token}`, 'X-GitHub-Api-Version':'2022-11-28', ...(body ? {'Content-Type':'application/json'} : {})},
-    body: body ? JSON.stringify(body) : undefined
-  });
-  if (!r.ok){ let m = r.statusText; try { m = (await r.json()).message || m; } catch {} const e = new Error(m); e.status = r.status; throw e; }
-  return raw ? r.arrayBuffer() : r.json();
-}
-const encPath = p => p.split('/').map(encodeURIComponent).join('/');
-async function ghGetData(){
-  try {
-    const j = await gh(`${repoPath}/contents/data.json?ref=${encodeURIComponent(branch)}`);
-    return { data: normalize(JSON.parse(dec.decode(b64ToBytes(j.content.replace(/\n/g,''))))), sha: j.sha };
-  } catch(e){ if (e.status === 404) return { data: normalize({}), sha: null }; throw e; }
-}
-async function ghPut(path, bytes, sha, message){
-  const body = { message, content: bytesToB64(bytes), branch }; if (sha) body.sha = sha;
-  const j = await gh(`${repoPath}/contents/${encPath(path)}`, {method:'PUT', body});
-  return j.content.sha;
-}
-async function ghDelete(path, message){
-  try { const j = await gh(`${repoPath}/contents/${encPath(path)}?ref=${encodeURIComponent(branch)}`); await gh(`${repoPath}/contents/${encPath(path)}`, {method:'DELETE', body:{message, sha:j.sha, branch}}); } catch {}
-}
-let lockChain = Promise.resolve();
-const withLock = fn => (lockChain = lockChain.then(fn, fn));
-
-/* ═══════════ UNLOCK ═══════════ */
-async function activateToken(t){
-  token = t;
-  try {
-    const info = await gh(repoPath);
-    branch = info.default_branch || branch;
-    if (info.permissions && !info.permissions.push) toast('Il token non ha permessi di scrittura sulla repo', true);
-  } catch(e){ /* offline o rate limit: si prosegue */ }
-}
-async function tryPw(p){
-  let t;
-  try { t = dec.decode(await decryptBytes(p, b64ToBytes(state.meta.tokenEnc))); } catch { return false; }
-  pw = p; localStorage.setItem('nnn_pw', p);
-  await activateToken(t); renderAuth(); return true;
-}
-async function autoUnlock(){
+let pwCache = null;
+async function ensurePw(){
+  if (pwCache) return pwCache;
   const saved = localStorage.getItem('nnn_pw');
-  if (!saved || !state.meta.tokenEnc) return false;
-  return tryPw(saved);
-}
-let unlocking = null;
-function requireUnlock(){
-  if (token && pw) return Promise.resolve(true);
-  if (!unlocking) unlocking = doUnlock().finally(() => unlocking = null);
-  return unlocking;
-}
-async function doUnlock(){
-  if (await autoUnlock()) return true;
+  if (saved && await pwOk(saved)) return (pwCache = saved);
   for(;;){
-    const setup = !state.meta.tokenEnc;
-    const fields = [{name:'pw', label:'Password del gruppo', type:'password', required:true}];
-    if (setup) fields.push({name:'tok', label:'Token GitHub (solo prima configurazione)', type:'password', required:true});
-    const v = await openForm({
-      title: setup ? 'Configurazione iniziale' : 'Sblocca le modifiche',
-      intro: setup
-        ? 'Crea un <b>fine-grained token</b> su GitHub limitato alla repo <code>lucaremix/nnn</code> con permesso <b>Contents: Read and write</b>. Verrà cifrato con la password e salvato nel sito: gli amici dovranno solo inserire la password.'
-        : 'Inserisci la password per modificare il sito e aprire i file dei biglietti.',
-      fields, submit: setup ? 'Configura' : 'Sblocca'
-    });
-    if (!v) return false;
-    if (!setup){ if (await tryPw(v.pw)) return true; toast('Password errata', true); continue; }
-    try {
-      await activateToken(v.tok);
-      await gh(repoPath); // verifica accesso
-      const { data, sha } = await ghGetData();
-      data.meta.tokenEnc = bytesToB64(await encryptBytes(v.pw, enc.encode(v.tok)));
-      data.meta.updated = new Date().toISOString();
-      remoteSha = await ghPut('data.json', enc.encode(JSON.stringify(data, null, 2)), sha, 'NNN: configurazione accesso');
-      state = data; pw = v.pw; localStorage.setItem('nnn_pw', v.pw);
-      toast('Configurato! Ora tutti possono sbloccare con la password.'); renderAll(); return true;
-    } catch(e){ token = null; toast('Token non valido o senza accesso: ' + e.message, true); }
+    const v = await openForm({title:'Password biglietti', intro:'I file dei biglietti sono cifrati. Inserisci la password del gruppo.', fields:[{name:'pw', label:'Password', type:'password', required:true}], submit:'Apri'});
+    if (!v) return null;
+    if (await pwOk(v.pw)){ pwCache = v.pw; localStorage.setItem('nnn_pw', v.pw); return v.pw; }
+    toast('Password errata', true);
   }
 }
-function lockAgain(){ token = null; pw = null; localStorage.removeItem('nnn_pw'); renderAuth(); toast('Modifiche bloccate su questo dispositivo'); }
 
-/* ═══════════ SAVE QUEUE ═══════════ */
-let pending = [], flushTimer = null, flushing = false;
-async function mutate(fn){
-  if (!(await requireUnlock())){ renderAll(); return false; }
-  fn(state); renderAll();
-  pending.push(fn);
-  clearTimeout(flushTimer); flushTimer = setTimeout(flush, 700);
-  return true;
+/* ═══════════ DATABASE (Firebase Realtime Database via REST + streaming) ═══════════ */
+let db = {};
+let me = localStorage.getItem('nnn_me') || ''; if (!PEOPLE.includes(me)) me = '';
+function setPath(root, parts, val){
+  let o = root;
+  for (let i=0; i<parts.length-1; i++){ const k = parts[i]; if (o[k] == null || typeof o[k] !== 'object') o[k] = {}; o = o[k]; }
+  const k = parts[parts.length-1];
+  if (val === null || val === undefined) delete o[k]; else o[k] = val;
 }
-function flush(){
-  if (flushing) return; flushing = true;
-  return withLock(async () => {
-    while (pending.length){
-      const batch = pending; pending = [];
-      let ok = false;
-      for (let a=0; a<5 && !ok; a++){
-        try {
-          const { data, sha } = await ghGetData();
-          batch.forEach(f => f(data));
-          data.meta.updated = new Date().toISOString();
-          remoteSha = await ghPut('data.json', enc.encode(JSON.stringify(data, null, 2)), sha, `NNN: aggiornamento${me ? ' ('+me+')' : ''}`);
-          state = data; pending.forEach(f => f(state)); ok = true;
-        } catch(e){
-          if (e.status === 409 || e.status === 422) await sleep(500*(a+1));
-          else { toast('Salvataggio fallito: ' + e.message, true); break; }
-        }
-      }
-      if (!ok){ try { const r = await ghGetData(); state = r.data; remoteSha = r.sha; } catch {} }
-      renderAll();
+let rq = 0;
+const scheduleRender = () => { if (!rq) rq = requestAnimationFrame(() => { rq = 0; renderAll(); }); };
+function applyRemote(path, data, merge){
+  const parts = path.split('/').filter(Boolean);
+  if (!merge){ if (!parts.length) db = (data && typeof data === 'object') ? data : {}; else setPath(db, parts, data); }
+  else Object.entries(data || {}).forEach(([k,v]) => setPath(db, [...parts, k], v));
+  scheduleRender();
+}
+async function dbWrite(method, path, val){
+  if (path.startsWith('nnn/')){
+    const parts = path.slice(4).split('/');
+    if (method === 'PATCH') Object.entries(val).forEach(([k,v]) => setPath(db, [...parts, k], v));
+    else setPath(db, parts, method === 'DELETE' ? null : val);
+    scheduleRender();
+  }
+  try {
+    const r = await fetch(`${DB}/${path}.json`, {method, body: method === 'DELETE' ? undefined : JSON.stringify(val)});
+    if (!r.ok) throw new Error(r.status === 401 ? 'permesso negato' : r.status);
+    setConn(true);
+  } catch(e){ toast('Salvataggio non riuscito: ' + e.message, true); if (String(e.message).includes('permesso')) setConn(false, 401); resync(); }
+}
+const dbSet = (path, val) => dbWrite('PUT', 'nnn/' + path, val);
+const dbPatch = (path, val) => dbWrite('PATCH', 'nnn/' + path, val);
+const dbDel = path => dbWrite('DELETE', 'nnn/' + path);
+async function resync(){ try { const r = await fetch(`${DB}/nnn.json`); if (r.ok){ db = (await r.json()) || {}; scheduleRender(); } } catch {} }
+
+function setConn(ok, code){
+  const c = $('#conn');
+  if (ok){ c.classList.remove('show'); return; }
+  c.innerHTML = code === 401
+    ? 'Il database rifiuta l\'accesso (401). In Firebase → Realtime Database → <b>Regole</b> aggiungi <code>"nnn": {".read": true, ".write": true}</code> e <code>"nnn_files": {".read": true, ".write": true}</code>, poi premi Pubblica.'
+    : 'Connessione al database assente. Riprovo in automatico…';
+  c.classList.add('show');
+}
+let es = null, backoff = 1000;
+function startStream(){
+  try { es && es.close(); } catch {}
+  es = new EventSource(`${DB}/nnn.json`);
+  es.addEventListener('put', e => { const m = JSON.parse(e.data); applyRemote(m.path, m.data, false); if (m.path === '/') firstLoad(m.data); });
+  es.addEventListener('patch', e => { const m = JSON.parse(e.data); applyRemote(m.path, m.data, true); });
+  es.addEventListener('cancel', () => setConn(false, 401));
+  es.onopen = () => { setConn(true); backoff = 1000; };
+  es.onerror = () => { if (es.readyState === 2){ checkAccess(); setTimeout(startStream, backoff = Math.min(backoff*2, 30000)); } };
+}
+async function checkAccess(){ try { const r = await fetch(`${DB}/nnn.json?shallow=true`); setConn(r.ok, r.status); } catch { setConn(false); } }
+let seeding = false;
+async function firstLoad(data){
+  if (data !== null || seeding) return;
+  seeding = true;
+  try {
+    const cur = await (await fetch(`${DB}/nnn.json`)).json();           // ricontrollo prima di scrivere
+    if (cur === null){
+      await fetch(`${DB}/nnn.json`, {method:'PATCH', body: JSON.stringify(SEED())});
+      toast('Dati iniziali creati ✨');
     }
-  }).finally(() => flushing = false);
+  } catch {}
+  seeding = false;
 }
-async function poll(){
-  if (!token || document.hidden || flushing || pending.length) return;
-  if (document.querySelector('dialog[open]')) return;
-  const ae = document.activeElement; if (ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName)) return;
-  try { const r = await ghGetData(); if (r.sha && r.sha !== remoteSha){ state = r.data; remoteSha = r.sha; renderAll(); } } catch {}
-}
-async function loadPublic(){
-  try { const r = await fetch(`data.json?v=${Date.now()}`, {cache:'no-store'}); if (!r.ok) throw 0; state = normalize(await r.json()); }
-  catch { state = normalize({}); }
+function SEED(){
+  const t = (id, o, ts) => [id, {...o, ts}];
+  const items = ['Documento (carta d\'identità valida o passaporto)','Biglietti aerei / carte d\'imbarco','Tessera sanitaria / assicurazione di viaggio','Piumino caldo (o parka)','Intimo termico (maglia + calzamaglia)','Pile o maglione di lana','Pantaloni impermeabili / antivento','Scarponi invernali impermeabili','Ramponcini da ghiaccio (microspikes)','Calze di lana (almeno 4 paia)','Guanti + sottoguanti','Cappello di lana + scaldacollo / passamontagna','Power bank (il freddo scarica le batterie)','Torcia frontale (luce rossa)','Occhiali da sole (neve + sole basso)','Crema labbra e idratante'];
+  return {
+    meta:{seeded:true},
+    config:{ mapUrl:'https://www.google.com/maps/d/viewer?mid=198LG-uiR9r8d2ZBQrA3tVeynsl_VoGc', playlist:'https://open.spotify.com/playlist/3kEBtyadsI52l3BzkmITF1?si=60c3820df5ab48fb' },
+    tickets: Object.fromEntries([
+      t('volo_andata', {kind:'volo', title:'Andata · Wizz Air W4 6579', route:'MXP → TOS', when:'Mar 15 dic 2026 · 16:35 → 20:55', details:'Milano Malpensa → Tromsø', url:'', locked:true}, 1),
+      t('volo_ritorno', {kind:'volo', title:'Ritorno · Wizz Air W4 6580', route:'TOS → MXP', when:'Sab 19 dic 2026 · 21:30 → 01:55 (20 dic)', details:'Tromsø → Milano Malpensa', url:'', locked:true}, 2),
+      t('tour_balene', {kind:'tour', title:'Tour delle balene', route:'', when:'Data e orario da inserire', details:'Premi ✎ per aggiungere operatore, punto di ritrovo e orario. Carica il biglietto con «Carica file».', url:'', locked:false}, 3),
+      t('airbnb', {kind:'alloggio', title:'Airbnb · Tromsø', route:'', when:'15 dic → 19 dic 2026', details:'Dettagli della prenotazione su Airbnb.', url:'https://www.airbnb.com/l/PLdsegG9', locked:true}, 4)
+    ]),
+    packing:{ items: Object.fromEntries(items.map((n,i) => [`p${String(i+1).padStart(2,'0')}`, {name:n, link:'', ts:i+1}])) },
+    bring: Object.fromEntries(['Cassa bluetooth','Carte / giochi da tavolo','Treppiede per foto aurora','Thermos','Multipresa'].map((n,i) => [`b${i+1}`, {name:n, who:'', done:false, ts:i+1}])),
+    links: Object.fromEntries([
+      ['Previsioni aurora (NOAA, 30 min)','Ovale aurorale in tempo reale','https://www.swpc.noaa.gov/products/aurora-30-minute-forecast'],
+      ['Aurora forecast · Geophysical Institute','Indice Kp e previsioni a più giorni','https://www.gi.alaska.edu/monitors/aurora-forecast'],
+      ['yr.no · Meteo Norvegia','Servizio meteo ufficiale norvegese','https://www.yr.no'],
+      ['Visit Tromsø','Guida ufficiale, eventi e attività','https://www.visittromso.no'],
+      ['Wizz Air','Gestisci prenotazione e bagagli','https://wizzair.com']
+    ].map(([title,desc,url],i) => [`l${i+1}`, {title, desc, url, ts:i+1}]))
+  };
 }
 
 /* ═══════════ FORM DIALOG ═══════════ */
@@ -513,58 +660,86 @@ function openForm({title, intro='', fields, values={}, submit='Salva'}){
     const form = $('#ff', dlg);
     form.addEventListener('submit', e => { e.preventDefault(); const o = Object.fromEntries(new FormData(form)); Object.keys(o).forEach(k => o[k] = String(o[k]).trim()); done = true; dlg.close(); res(o); });
     $('#ffCancel', dlg).onclick = () => dlg.close();
-    dlg.addEventListener('close', () => { if (!done) res(null); }, {once:true});
+    const onClose = () => { if (dlg.open) return; dlg.removeEventListener('close', onClose); if (!done) res(null); };   // ignora i 'close' in ritardo di un dialog precedente
+    dlg.addEventListener('close', onClose);
     dlg.showModal();
-    const first = dlg.querySelector('input,textarea,select'); if (first) first.focus();
+    if (FINE){ const first = dlg.querySelector('input,textarea,select'); if (first) first.focus(); }
   });
 }
 
-/* ═══════════ HERO / COUNTDOWN ═══════════ */
-const tripDate = s => new Date(s + ':00+01:00');
-function renderTripMeta(){
-  const a = state.trip.depart.slice(0,10), b = state.trip.ret.slice(0,10);
-  const da = new Date(a+'T00:00:00Z'), db = new Date(b+'T00:00:00Z');
-  const fm = (d,o) => d.toLocaleDateString('it-IT', {timeZone:'UTC', ...o});
-  const same = da.getUTCMonth() === db.getUTCMonth() && da.getUTCFullYear() === db.getUTCFullYear();
-  $('#heroSub').textContent = `Tromsø · ${same ? `${da.getUTCDate()}–${fm(db,{day:'numeric',month:'long'})}` : `${fm(da,{day:'numeric',month:'long'})} – ${fm(db,{day:'numeric',month:'long'})}`} ${db.getUTCFullYear()}`;
+/* ═══════════ LOGIN / PROFILO ═══════════ */
+function showLogin(){ renderLogin(); $('#login').classList.add('show'); document.body.classList.add('locked'); }
+function hideLogin(){ $('#login').classList.remove('show'); document.body.classList.remove('locked'); }
+function renderLogin(){ setHTML($('#loginGrid'), PEOPLE.map(p => `<button class="pick" type="button" data-act="pick" data-name="${p}" style="--c:${colorOf(p)}"><span class="pav">${av(p)}</span><b>${p}</b></button>`).join('')); }
+function renderMeBtn(){
+  const b = $('#meBtn');
+  b.classList.toggle('guest', !me);
+  b.style.setProperty('--c', me ? colorOf(me) : '#5dffb4');
+  setHTML(b, me ? `<span class="pav" style="--c:${colorOf(me)}">${av(me)}</span><span class="me-n">${esc(me)}</span>` : 'Accedi');
 }
+function renderHello(){ $('#hello').textContent = me ? `Ciao ${me} 👋` : ''; }
+function openProfile(){
+  if (!me) return showLogin();
+  const dlg = $('#profDlg'), has = !!photoOf(me), pw = !!localStorage.getItem('nnn_pw');
+  dlg.innerHTML = `<div class="prof"><label class="bigav" style="--c:${colorOf(me)}"><span class="pav" style="--c:${colorOf(me)}">${av(me)}</span><span class="cam">📷</span><input type="file" accept="image/*" hidden id="photoIn"></label>
+    <h3>${esc(me)}</h3><p class="intro">Tocca la foto per ${has ? 'cambiarla' : 'aggiungerla'}.</p>
+    <div class="dlg-actions col">${has ? '<button class="btn ghost" data-act="photo-remove" type="button">Rimuovi foto</button>' : ''}<button class="btn ghost" data-act="switch-user" type="button">Non sono ${esc(me)}: cambia utente</button>${pw ? '<button class="btn ghost" data-act="forget-pw" type="button">🔒 Blocca i biglietti su questo dispositivo</button>' : ''}<button class="btn" data-act="close-prof" type="button">Chiudi</button></div></div>`;
+  dlg.showModal();
+}
+async function resizePhoto(file){
+  let bmp; try { bmp = await createImageBitmap(file, {imageOrientation:'from-image'}); }
+  catch { bmp = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); }); }
+  const S = 192, c = document.createElement('canvas'); c.width = c.height = S;
+  const w = bmp.width || bmp.naturalWidth, h = bmp.height || bmp.naturalHeight, m = Math.min(w,h);
+  c.getContext('2d').drawImage(bmp, (w-m)/2, (h-m)/2, m, m, 0, 0, S, S);
+  return c.toDataURL('image/jpeg', .82);
+}
+
+/* ═══════════ HERO ═══════════ */
+const tripDate = s => new Date(s + ':00+01:00');
+let subDone = false;
+function renderTripMeta(){
+  if (subDone) return; subDone = true;
+  const a = TRIP.depart.slice(0,10), b = TRIP.ret.slice(0,10), da = new Date(a+'T00:00:00Z'), db_ = new Date(b+'T00:00:00Z');
+  const fm = (d,o) => d.toLocaleDateString('it-IT', {timeZone:'UTC', ...o});
+  const txt = `Tromsø · ${da.getUTCDate()}–${fm(db_,{day:'numeric',month:'long'})} ${db_.getUTCFullYear()}`;
+  $('#heroSub').innerHTML = [...txt].map((c,i) => `<span style="animation-delay:${400+i*28}ms">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('');
+}
+function renderHeroCrew(){ setHTML($('#heroCrew'), PEOPLE.map((p,i) => `<div class="ch" style="--c:${colorOf(p)};--i:${i}"><span class="pav">${av(p)}</span>${esc(p)}</div>`).join('')); }
+function setDigit(id, val){ const el = $('#'+id); val = String(val); if (el.textContent !== val){ el.textContent = val; if (!RM){ el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip'); } } }
 function tickCountdown(){
-  const dep = tripDate(state.trip.depart), ret = tripDate(state.trip.ret), now = new Date();
+  const dep = tripDate(TRIP.depart), ret = tripDate(TRIP.ret), now = new Date();
   let target = dep, label = 'alla partenza ✈';
   if (now >= dep && now < ret){ target = ret; label = 'siamo in Norvegia 🇳🇴 · al rientro mancano'; }
-  else if (now >= ret){ $('#cdLabel').textContent = 'Missione compiuta. Ci vediamo alla prossima aurora.'; ['D','H','M','S'].forEach(k => $('#cd'+k).textContent = '0'); return; }
-  const diff = Math.max(0, target - now), s = Math.floor(diff/1000);
-  const p = n => String(n).padStart(2,'0');
-  $('#cdD').textContent = Math.floor(s/86400); $('#cdH').textContent = p(Math.floor(s%86400/3600));
-  $('#cdM').textContent = p(Math.floor(s%3600/60)); $('#cdS').textContent = p(s%60);
+  else if (now >= ret){ $('#cdLabel').textContent = 'Missione compiuta. Ci vediamo alla prossima aurora.'; ['D','H','M','S'].forEach(k => setDigit('cd'+k, 0)); return; }
+  const s = Math.floor(Math.max(0, target - now)/1000), p = n => String(n).padStart(2,'0');
+  setDigit('cdD', Math.floor(s/86400)); setDigit('cdH', p(Math.floor(s%86400/3600))); setDigit('cdM', p(Math.floor(s%3600/60))); setDigit('cdS', p(s%60));
   $('#cdLabel').textContent = label;
 }
 
 /* ═══════════ TICKETS ═══════════ */
-const KINDS = {volo:'Volo', tour:'Esperienza', alloggio:'Alloggio', altro:'Altro'};
+const KINDS = {volo:'✈ Volo', tour:'🐋 Esperienza', alloggio:'🏠 Alloggio', altro:'📌 Altro'};
+const PLANE = '<svg viewBox="0 0 24 24"><path d="M2 12 22 3l-6 9 6 9z"/></svg>';
 function routeHtml(r){
   const p = r.split(/→|->|>/).map(s => s.trim()).filter(Boolean);
-  return p.length === 2 ? `<span>${esc(p[0])}</span><span class="pl"></span><span>${esc(p[1])}</span>` : `<span>${esc(r)}</span>`;
+  return p.length === 2 ? `<span>${esc(p[0])}</span><span class="pl">${PLANE}</span><span>${esc(p[1])}</span>` : `<span>${esc(r)}</span>`;
 }
-function renderTickets(){
-  const box = $('#ticketsBox');
-  if (!state.tickets.length){ box.innerHTML = '<div class="empty">Nessuna prenotazione ancora.</div>'; return; }
-  box.innerHTML = `<div class="grid">${state.tickets.map(t => {
-    const url = safeUrl(t.url);
-    return `<article class="card ticket">
-      <div class="ticket-top"><span class="badge">${esc(KINDS[t.kind] || 'Altro')}</span>
-        <span><button class="icon" data-act="edit-ticket" data-id="${esc(t.id)}" title="Modifica">✎</button><button class="icon del" data-act="del-ticket" data-id="${esc(t.id)}" title="Elimina">×</button></span></div>
-      <h3>${esc(t.title)}</h3>
-      ${t.route ? `<div class="route">${routeHtml(t.route)}</div>` : ''}
-      ${t.when ? `<div class="when">${esc(t.when)}</div>` : ''}
-      ${t.details ? `<p class="details">${esc(t.details)}</p>` : ''}
-      ${(t.files||[]).length ? `<div class="files">${t.files.map((f,i) => `<span class="file"><button class="chip" data-act="open-file" data-id="${esc(t.id)}" data-i="${i}">🔒 ${esc(f.name)}</button><button class="icon sm" data-act="del-file" data-id="${esc(t.id)}" data-i="${i}" title="Rimuovi file">×</button></span>`).join('')}</div>` : ''}
-      <div class="ticket-actions">
-        ${url ? `<a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener">Apri link ↗</a>` : ''}
-        <label class="btn ghost upload">+ Carica file<input type="file" multiple hidden data-act="upload" data-id="${esc(t.id)}"></label>
-      </div></article>`;
-  }).join('')}</div>`;
+function ticketHtml(t){
+  const url = safeUrl(t.url), files = Object.entries(t.files || {});
+  return `<article class="card ticket tilt">
+    <div class="ticket-top"><span class="badge">${esc(KINDS[t.kind] || KINDS.altro)}</span>
+      ${t.locked ? '<span class="lockmark" title="Prenotazione confermata: non modificabile">🔒 confermato</span>' : `<span><button class="icon" data-act="edit-ticket" data-id="${esc(t.id)}" title="Modifica">✎</button><button class="icon del" data-act="del-ticket" data-id="${esc(t.id)}" title="Elimina">×</button></span>`}</div>
+    <h3>${esc(t.title)}</h3>
+    ${t.route ? `<div class="route">${routeHtml(t.route)}</div>` : ''}
+    ${t.when ? `<div class="when">${esc(t.when)}</div>` : ''}
+    ${t.details ? `<p class="details">${esc(t.details)}</p>` : ''}
+    ${files.length ? `<div class="files">${files.map(([fid,f]) => `<span class="file"><button class="chip" data-act="open-file" data-id="${esc(t.id)}" data-fid="${esc(fid)}">🔒 ${esc(f.name)}</button><button class="icon sm" data-act="del-file" data-id="${esc(t.id)}" data-fid="${esc(fid)}" title="Rimuovi file">×</button></span>`).join('')}</div>` : ''}
+    <div class="ticket-actions">
+      ${url ? `<a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener">Apri link ↗</a>` : ''}
+      <label class="btn ghost upload">+ Carica file<input type="file" multiple hidden data-act="upload" data-id="${esc(t.id)}"></label>
+    </div></article>`;
 }
+function renderTickets(){ patchList($('#ticketsGrid'), list(db.tickets), t => t.id, ticketHtml, 'cell'); }
 const ticketFields = [
   {name:'kind', label:'Tipo', type:'select', options:Object.entries(KINDS).map(([v,l])=>({v,l}))},
   {name:'title', label:'Titolo', required:true, placeholder:'Es. Tour delle balene'},
@@ -575,43 +750,35 @@ const ticketFields = [
 ];
 async function addTicket(){
   const v = await openForm({title:'Nuova prenotazione', fields:ticketFields}); if (!v) return;
-  const id = uid(); v.url = safeUrl(v.url);
-  mutate(d => { if (!d.tickets.some(x => x.id === id)) d.tickets.push({id, ...v, files:[]}); });
+  dbSet(`tickets/${uid()}`, {...v, url:safeUrl(v.url), locked:false, ts:Date.now()});
 }
 async function editTicket(id){
-  const t = state.tickets.find(x => x.id === id); if (!t) return;
+  const t = (db.tickets || {})[id]; if (!t || t.locked) return;
   const v = await openForm({title:'Modifica prenotazione', fields:ticketFields, values:t}); if (!v) return;
-  v.url = safeUrl(v.url);
-  mutate(d => { const x = d.tickets.find(y => y.id === id); if (x) Object.assign(x, v); });
+  dbPatch(`tickets/${id}`, {...v, url:safeUrl(v.url)});
 }
-async function uploadFiles(id, files){
-  if (!(await requireUnlock())) return;
+async function uploadFiles(tid, files){
+  const pw = await ensurePw(); if (!pw) return;
   for (const f of files){
-    if (f.size > 25*1024*1024){ toast(`${f.name}: troppo grande (max 25 MB)`, true); continue; }
+    if (f.size > 4*1024*1024){ toast(`${f.name}: troppo grande (max 4 MB). Comprimilo o usa uno screenshot.`, true); continue; }
     toast(`Cifro e carico ${f.name}…`);
     try {
-      const encd = await encryptBytes(pw, new Uint8Array(await f.arrayBuffer()));
-      const safe = f.name.replace(/[^\w.\-]+/g,'_').slice(-60);
-      const path = `tickets/${Date.now()}-${safe}.enc`;
-      await withLock(async () => {
-        for (let a=0; a<5; a++){
-          try { await ghPut(path, encd, null, `NNN: file ${safe}`); return; }
-          catch(e){ if ((e.status===409||e.status===422) && a<4) await sleep(500*(a+1)); else throw e; }
-        }
-      });
-      const entry = {name:f.name, path, size:f.size};
-      await mutate(d => { const t = d.tickets.find(x => x.id === id); if (t){ t.files = t.files || []; if (!t.files.some(x => x.path === path)) t.files.push(entry); } });
+      const fid = uid(), encd = await encryptBytes(pw, new Uint8Array(await f.arrayBuffer()));
+      const r = await fetch(`${DB}/nnn_files/${fid}.json`, {method:'PUT', body: JSON.stringify({name:f.name, enc:bytesToB64(encd)})});
+      if (!r.ok) throw new Error(r.status === 401 ? 'permesso negato (regole nnn_files)' : r.status);
+      await dbSet(`tickets/${tid}/files/${fid}`, {name:f.name, size:f.size});
       toast(`${f.name} caricato ✓`);
     } catch(e){ toast('Upload fallito: ' + e.message, true); }
   }
 }
-async function openFile(id, i){
-  const t = state.tickets.find(x => x.id === id), f = t && t.files[i]; if (!f) return;
-  if (!(await requireUnlock())) return;
+async function openFile(tid, fid){
+  const f = ((db.tickets || {})[tid] || {}).files?.[fid]; if (!f) return;
+  const pw = await ensurePw(); if (!pw) return;
   toast('Decifro…');
   try {
-    const buf = await gh(`${repoPath}/contents/${encPath(f.path)}?ref=${encodeURIComponent(branch)}`, {raw:true});
-    const plain = await decryptBytes(pw, new Uint8Array(buf));
+    const j = await (await fetch(`${DB}/nnn_files/${fid}.json`)).json();
+    if (!j || !j.enc) throw new Error('file non trovato');
+    const plain = await decryptBytes(pw, b64ToBytes(j.enc));
     const ext = (f.name.split('.').pop() || '').toLowerCase();
     const mime = {pdf:'application/pdf',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp'}[ext] || 'application/octet-stream';
     const url = URL.createObjectURL(new Blob([plain], {type:mime}));
@@ -634,26 +801,26 @@ function mapEmbed(u){
   return null;
 }
 function renderMap(){
-  const m = mapEmbed(state.mapUrl), box = $('#mapBox');
-  $('#mapTools').innerHTML = `${m ? `<a class="btn ghost" href="${esc(m.view)}" target="_blank" rel="noopener">Apri in Maps ↗</a> ` : ''}<button class="btn ghost" data-act="edit-map" type="button">✎ ${m ? 'Cambia' : 'Imposta'} mappa</button>`;
+  const m = mapEmbed((db.config || {}).mapUrl), box = $('#mapBox');
+  setHTML($('#mapTools'), `${m ? `<a class="btn ghost" href="${esc(m.view)}" target="_blank" rel="noopener">Apri in Maps ↗</a> ` : ''}<button class="btn ghost" data-act="edit-map" type="button">✎ ${m ? 'Cambia' : 'Imposta'} mappa</button>`);
   const key = m ? m.embed : '';
   if (key === lastMap) return; lastMap = key;
   box.innerHTML = m ? `<div class="frame"><iframe src="${esc(m.embed)}" allowfullscreen loading="lazy"></iframe></div>`
     : '<div class="empty">Nessuna mappa collegata.<br>Incolla il link condiviso di Google My Maps.<br><button class="btn" data-act="edit-map" type="button">Imposta mappa</button></div>';
 }
 async function editMap(){
-  const v = await openForm({title:'Mappa My Maps', intro:'In My Maps: Condividi → «Chiunque abbia il link» → copia il link e incollalo qui.', fields:[{name:'url', label:'Link My Maps', type:'url', placeholder:'https://www.google.com/maps/d/…?mid=…', required:true}], values:{url:state.mapUrl}});
+  const v = await openForm({title:'Mappa My Maps', intro:'In My Maps: Condividi → «Chiunque abbia il link» → copia il link e incollalo qui.', fields:[{name:'url', label:'Link My Maps', type:'url', placeholder:'https://www.google.com/maps/d/…?mid=…', required:true}], values:{url:(db.config||{}).mapUrl}});
   if (!v) return;
   if (!mapEmbed(v.url)){ toast('Link non riconosciuto: deve contenere /maps/d/ e mid=', true); return; }
-  mutate(d => { d.mapUrl = v.url; });
+  dbSet('config/mapUrl', v.url);
 }
 
 /* ═══════════ WEATHER ═══════════ */
 const WX = c => c===0?['☀️','Sereno']:c===1?['🌤️','Poco nuvoloso']:c===2?['⛅','Parz. nuvoloso']:c===3?['☁️','Coperto']:(c===45||c===48)?['🌫️','Nebbia']
   :(c>=51&&c<=57)?['🌦️','Pioggerella']:(c>=61&&c<=67)?['🌧️','Pioggia']:(c>=71&&c<=77)?['🌨️','Neve']:(c>=80&&c<=82)?['🌧️','Rovesci']:(c===85||c===86)?['🌨️','Rovesci di neve']:(c>=95)?['⛈️','Temporale']:['🌡️','—'];
-const todayOslo = () => new Date(Date.now() + CFG.tz*3600e3).toISOString().slice(0,10);
+const todayOslo = () => new Date(Date.now() + GEO.tz*3600e3).toISOString().slice(0,10);
 function tripDays(){
-  const out = []; let d = new Date(state.trip.depart.slice(0,10)+'T00:00:00Z'); const end = new Date(state.trip.ret.slice(0,10)+'T00:00:00Z');
+  const out = []; let d = new Date(TRIP.depart.slice(0,10)+'T00:00:00Z'); const end = new Date(TRIP.ret.slice(0,10)+'T00:00:00Z');
   while (d <= end && out.length < 14){ out.push(d.toISOString().slice(0,10)); d = new Date(d.getTime()+86400000); }
   return out;
 }
@@ -661,7 +828,7 @@ const dayLabel = s => new Date(s+'T00:00:00Z').toLocaleDateString('it-IT', {time
 let wxData = null, kpData = null;
 async function loadWeather(){
   try {
-    const u = `https://api.open-meteo.com/v1/forecast?latitude=${CFG.lat}&longitude=${CFG.lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,wind_speed_10m_max&hourly=cloud_cover&timezone=Europe%2FOslo&forecast_days=16&wind_speed_unit=kmh`;
+    const u = `https://api.open-meteo.com/v1/forecast?latitude=${GEO.lat}&longitude=${GEO.lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,wind_speed_10m_max&hourly=cloud_cover&timezone=Europe%2FOslo&forecast_days=16&wind_speed_unit=kmh`;
     wxData = await (await fetch(u)).json();
   } catch { wxData = null; }
   try {
@@ -678,19 +845,19 @@ function renderWeather(){
   const kp = kpData && kpData.now != null ? `<span class="kp">🌌 Attività aurorale ora <b>Kp ${kpData.now.toFixed(1)}</b>${kpData.max != null ? ` · prossime 48h max <b>${kpData.max.toFixed(1)}</b>` : ''}</span>` : '';
   const D = wxData.daily, idx = Object.fromEntries(D.time.map((t,i)=>[t,i]));
   const cloud = day => { const v = wxData.hourly.time.map((t,i)=>[t,wxData.hourly.cloud_cover[i]]).filter(([t]) => t.startsWith(day) && +t.slice(11,13) >= 17).map(x => x[1]); return v.length ? Math.round(v.reduce((a,b)=>a+b,0)/v.length) : null; };
-  const days = tripDays().map(day => {
+  const days = tripDays().map((day,n) => {
     if (!(day in idx)){
-      const av = new Date(new Date(day+'T00:00:00Z').getTime() - 15*86400000).toLocaleDateString('it-IT',{timeZone:'UTC',day:'numeric',month:'long'});
-      return `<div class="card wx-day na"><div class="d">${dayLabel(day)}</div><div class="em">⏳</div><div class="m">Previsione disponibile dal ${av}</div></div>`;
+      const av_ = new Date(new Date(day+'T00:00:00Z').getTime() - 15*86400000).toLocaleDateString('it-IT',{timeZone:'UTC',day:'numeric',month:'long'});
+      return `<div class="cell enter" style="--i:${n}"><div class="card wx-day na"><div class="d">${dayLabel(day)}</div><div class="em">⏳</div><div class="m">Previsione disponibile dal ${av_}</div></div></div>`;
     }
     const i = idx[day], [e,l] = WX(D.weather_code[i]), cl = cloud(day);
-    return `<div class="card wx-day"><div class="d">${dayLabel(day)}</div><div class="em">${e}</div><div class="t">${Math.round(D.temperature_2m_max[i])}° <small>/ ${Math.round(D.temperature_2m_min[i])}°</small></div>
-      <div class="m">${l}</div><div class="m">❄ ${D.snowfall_sum[i].toFixed(1)} cm · 💨 ${Math.round(D.wind_speed_10m_max[i])} km/h</div>${cl != null ? `<div class="m">☁ sera ${cl}%</div>` : ''}</div>`;
+    return `<div class="cell enter" style="--i:${n}"><div class="card wx-day tilt" data-act="sun-day" data-day="${day}" title="Vedi la luce di questo giorno"><div class="d">${dayLabel(day)}</div><div class="em">${e}</div><div class="t">${Math.round(D.temperature_2m_max[i])}° <small>/ ${Math.round(D.temperature_2m_min[i])}°</small></div>
+      <div class="m">${l}</div><div class="m">❄ ${D.snowfall_sum[i].toFixed(1)} cm · 💨 ${Math.round(D.wind_speed_10m_max[i])} km/h</div>${cl != null ? `<div class="m">☁ sera ${cl}%</div>` : ''}</div></div>`;
   }).join('');
   box.innerHTML = `<div class="card wx-now"><div class="wx-big"><span class="em">${em}</span><div><b>${Math.round(c.temperature_2m)}°</b><div class="wx-meta">${lb} · percepita ${Math.round(c.apparent_temperature)}° · vento ${Math.round(c.wind_speed_10m)} km/h<br>Adesso a Tromsø</div></div></div>${kp}</div><div class="wx-days">${days}</div>`;
 }
 
-/* ═══════════ SUN ═══════════ */
+/* ═══════════ LUCE ═══════════ */
 function sunElev(tMs, lat, lon){
   const R = Math.PI/180, n = tMs/86400000 + 2440587.5 - 2451545.0;
   const L = (280.460 + 0.9856474*n) % 360, g = ((357.528 + 0.9856003*n) % 360) * R;
@@ -700,165 +867,352 @@ function sunElev(tMs, lat, lon){
   const ha = (gmst*15 + lon)*R - ra, la = lat*R;
   return Math.asin(Math.sin(la)*Math.sin(dec) + Math.cos(la)*Math.cos(dec)*Math.cos(ha)) / R;
 }
-let sunDay = null;
+/* illuminamento del cielo (lux, log10) in funzione dell'altezza del sole: stima a cielo sereno, senza luna */
+const LUXP = [[-18,-3],[-12,-1.7],[-6,.55],[-3,1.55],[0,2.6],[6,3.6],[20,4.4],[60,5.1]];
+function logLux(e){
+  if (e <= LUXP[0][0]) return LUXP[0][1]; if (e >= LUXP[LUXP.length-1][0]) return LUXP[LUXP.length-1][1];
+  for (let i=1;i<LUXP.length;i++) if (e <= LUXP[i][0]){ const [x0,y0] = LUXP[i-1], [x1,y1] = LUXP[i]; return y0 + (y1-y0)*(e-x0)/(x1-x0); }
+}
+const fmtLux = l => { const v = Math.pow(10, l); return v >= 100 ? Math.round(v).toLocaleString('it-IT') : v >= 1 ? v.toLocaleString('it-IT', {maximumFractionDigits:1}) : v.toLocaleString('it-IT', {maximumSignificantDigits:2}); };
+const phaseOf = v => v > -0.833 ? ['☀️','sole sopra l\'orizzonte'] : v > -6 ? ['🌅','crepuscolo civile'] : v > -12 ? ['🌆','crepuscolo nautico'] : v > -18 ? ['🌌','crepuscolo astronomico'] : ['🌑','notte piena'];
+let sunDay = null, sunCtx = null, sunW = 0, sunTripOnce = false;
 function renderSun(){
   const box = $('#sunBox'), days = tripDays(); if (!days.length){ box.innerHTML=''; return; }
   if (!sunDay || !days.includes(sunDay)){ const t = todayOslo(); sunDay = days.includes(t) ? t : days[0]; }
-  const [Y,M,Dd] = sunDay.split('-').map(Number), t0 = Date.UTC(Y,M-1,Dd) - CFG.tz*3600e3, step = 5, N = 1440/step;
-  const el = []; for (let i=0;i<=N;i++) el.push(sunElev(t0 + i*step*60000, CFG.lat, CFG.lon));
-  const max = Math.max(...el), imax = el.indexOf(max);
+  const [Y,M,Dd] = sunDay.split('-').map(Number), t0 = Date.UTC(Y,M-1,Dd) - GEO.tz*3600e3, step = 5, N = 1440/step;
+  const el = []; for (let i=0;i<=N;i++) el.push(sunElev(t0 + i*step*60000, GEO.lat, GEO.lon));
+  const lx = el.map(logLux);
+  const max = Math.max(...el), imax = el.indexOf(max), maxLog = logLux(max);
   const ivs = pred => { const o=[]; let s=null; el.forEach((v,i) => { const on = pred(v); if (on && s===null) s=i; if (!on && s!==null){ o.push([s,i]); s=null; } }); if (s!==null) o.push([s,N]); return o; };
   const hm = i => { const m = i*step; return String(Math.floor(m/60)%24).padStart(2,'0') + ':' + String(m%60).padStart(2,'0'); };
   const fmt = iv => iv.length ? iv.map(([a,b]) => `${hm(a)}–${hm(b)}`).join(', ') : '—';
   const dur = iv => { const m = iv.reduce((s,[a,b]) => s+(b-a)*step, 0); return m ? `${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m` : '0h'; };
   const up = ivs(v => v > -0.833), civil = ivs(v => v > -6), dark = ivs(v => v < -12);
-  // chart
-  const W=720, H=250, L=44, Rr=14, T=14, B=30, ymax = Math.max(5, Math.ceil(max)+2), ymin = -24;
+  /* grafico: asse Y = luce (lux, scala logaritmica) */
+  const cw = Math.max(290, Math.min(720, (box.clientWidth || 700) - 40)); sunW = cw;
+  const W = cw, H = cw < 480 ? 240 : 270, L = cw < 480 ? 50 : 62, Rr = 10, T = 14, B = 28, wide = cw >= 520;
+  const ymin = -3.4, ymax = Math.max(3, Math.ceil(maxLog + .4));
   const x = h => L + (W-L-Rr)*h/24, y = v => T + (H-T-B)*(ymax-v)/(ymax-ymin);
+  const lDay = logLux(-0.833), lCiv = logLux(-6), lNau = logLux(-12), lAst = logLux(-18);
   const band = (a,b,col,op) => { const t = Math.min(a,ymax), bt = Math.max(b,ymin); return t>bt ? `<rect x="${L}" y="${y(t)}" width="${W-L-Rr}" height="${y(bt)-y(t)}" fill="${col}" fill-opacity="${op}"/>` : ''; };
-  const pts = el.map((v,i) => `${x(i*step/60).toFixed(1)},${y(Math.max(v,ymin)).toFixed(1)}`).join(' ');
-  const nowMin = ((Date.now()/60000 + CFG.tz*60) % 1440);
-  const grid = [0,3,6,9,12,15,18,21,24].map(h => `<line x1="${x(h)}" x2="${x(h)}" y1="${T}" y2="${H-B}" stroke="#fff" stroke-opacity=".07"/><text x="${x(h)}" y="${H-10}" fill="#8ea7b8" font-size="11" text-anchor="middle">${String(h%24).padStart(2,'0')}</text>`).join('');
-  const ylab = [0,-6,-12,-18].map(v => `<line x1="${L}" x2="${W-Rr}" y1="${y(v)}" y2="${y(v)}" stroke="#fff" stroke-opacity="${v===0?.4:.12}" ${v===0?'':'stroke-dasharray="3 4"'}/><text x="${L-6}" y="${y(v)+4}" fill="#8ea7b8" font-size="11" text-anchor="end">${v}°</text>`).join('');
-  const svg = `<svg class="sunsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Altezza del sole durante la giornata">
-    ${band(ymax,0,'#f6d27a',.18)}${band(0,-6,'#3aa6c8',.42)}${band(-6,-12,'#2a6fa0',.45)}${band(-12,-18,'#1c3f78',.5)}${band(-18,ymin,'#091733',.7)}
-    ${grid}${ylab}
-    <polyline points="${pts}" fill="none" stroke="#5dffb4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-    <circle cx="${x(imax*step/60)}" cy="${y(max)}" r="5" fill="#fff"/>
-    <text x="${x(imax*step/60)}" y="${y(max)-10}" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">${max.toFixed(1)}°</text>
+  const blab = (a,b,txt) => { const t = Math.min(a,ymax), bt = Math.max(b,ymin); return wide && t-bt > .5 ? `<text x="${W-Rr-6}" y="${y((t+bt)/2)+4}" fill="#fff" fill-opacity=".55" font-size="11" text-anchor="end">${txt}</text>` : ''; };
+  const pts = lx.map((v,i) => `${x(i*step/60).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  const nowMin = ((Date.now()/60000 + GEO.tz*60) % 1440);
+  const grid = [0,3,6,9,12,15,18,21,24].map(h => `<line x1="${x(h)}" x2="${x(h)}" y1="${T}" y2="${H-B}" stroke="#fff" stroke-opacity=".07"/><text x="${x(h)}" y="${H-9}" fill="#8ea7b8" font-size="11" text-anchor="middle">${String(h%24).padStart(2,'0')}</text>`).join('');
+  const ticks = [[3,'1.000 lx'],[2,'100 lx'],[1,'10 lx'],[0,'1 lx'],[-1,'0,1 lx'],[-2,'0,01 lx'],[-3,'0,001 lx']].filter(([v]) => v <= ymax && v >= ymin)
+    .map(([v,t]) => `<line x1="${L}" x2="${W-Rr}" y1="${y(v)}" y2="${y(v)}" stroke="#fff" stroke-opacity=".1" stroke-dasharray="3 4"/><text x="${L-6}" y="${y(v)+4}" fill="#8ea7b8" font-size="10.5" text-anchor="end">${t}</text>`).join('');
+  const svg = `<svg class="sunsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Quanta luce c'è durante la giornata a Tromsø">
+    ${band(ymax,lDay,'#f6d27a',.2)}${band(lDay,lCiv,'#3aa6c8',.42)}${band(lCiv,lNau,'#2a6fa0',.45)}${band(lNau,lAst,'#1c3f78',.5)}${band(lAst,ymin,'#091733',.7)}
+    ${blab(ymax,lDay,'giorno')}${blab(lDay,lCiv,'crepuscolo civile')}${blab(lCiv,lNau,'nautico')}${blab(lNau,lAst,'astronomico')}${blab(lAst,ymin,'notte')}
+    ${grid}${ticks}
+    <polyline class="curve" pathLength="1" points="${pts}" fill="none" stroke="#5dffb4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 6px #5dffb4)"/>
+    <circle cx="${x(imax*step/60)}" cy="${y(maxLog)}" r="5" fill="#fff"/>
+    <text x="${Math.min(W-Rr-30, Math.max(L+30, x(imax*step/60)))}" y="${y(maxLog)-10}" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">${fmtLux(maxLog)} lx</text>
     ${sunDay === todayOslo() ? `<line x1="${x(nowMin/60)}" x2="${x(nowMin/60)}" y1="${T}" y2="${H-B}" stroke="#ff8a6b" stroke-width="1.5"/><text x="${x(nowMin/60)+4}" y="${T+11}" fill="#ff8a6b" font-size="11">ora</text>` : ''}
+    <text x="${L-6}" y="9" fill="#8ea7b8" font-size="10" text-anchor="end">luce</text>
+    <g class="scrub"><line id="scL" y1="${T}" y2="${H-B}" stroke="#fff" stroke-opacity=".6" stroke-dasharray="3 3"/><circle id="scD" r="6" fill="#04101f" stroke="#fff" stroke-width="2.5"/></g>
   </svg>`;
-  box.innerHTML = `<div class="sun-head"><h3>☀ Luce del sole</h3><div class="tabs">${days.map(d => `<button class="chip ${d===sunDay?'on':''}" data-act="sun-day" data-day="${d}" type="button">${dayLabel(d)}</button>`).join('')}</div></div>
+  sunCtx = {el, lx, step, W, L, Rr, x, y, hm};
+  box.innerHTML = `<div class="sun-head"><h3>☀ Quanta luce c'è</h3><div class="tabs">${days.map(d => `<button class="chip ${d===sunDay?'on':''}" data-act="sun-day" data-day="${d}" type="button">${dayLabel(d)}</button>`).join('')}</div></div>
     ${svg}
+    <div class="scrub-info" id="scrubInfo">👆 Scorri il dito o il mouse sul grafico</div>
     <div class="legend"><span><i style="background:#f6d27a"></i>sole alto</span><span><i style="background:#3aa6c8"></i>crepuscolo civile</span><span><i style="background:#2a6fa0"></i>nautico</span><span><i style="background:#1c3f78"></i>astronomico</span><span><i style="background:#091733"></i>notte piena</span></div>
     <div class="sun-stats">
-      <div class="stat"><small>Altezza massima</small><b>${max.toFixed(1)}° alle ${hm(imax)}</b><span>${up.length ? `Sole sopra l'orizzonte ${fmt(up)}` : 'Il sole non sorge (notte polare)'}</span></div>
-      <div class="stat"><small>Luce crepuscolare (&gt; −6°)</small><b>${fmt(civil)}</b><span>${dur(civil)} di luce utile</span></div>
-      <div class="stat"><small>Cielo scuro (&lt; −12°)</small><b>${fmt(dark)}</b><span>${dur(dark)} · ideale per le aurore</span></div>
-    </div><p class="wx-meta" style="margin-top:12px">Orari di Tromsø (stesso fuso dell'Italia), calcolati dalla posizione astronomica del sole, senza nuvole.</p>`;
+      <div class="stat"><small>Luce massima</small><b>~${fmtLux(maxLog)} lux alle ${hm(imax)}</b><span>${up.length ? `Sole sopra l'orizzonte ${fmt(up)}` : `Il sole non sorge: resta a ${max.toFixed(1)}° sotto l'orizzonte`}</span></div>
+      <div class="stat"><small>Luce da crepuscolo (&gt; 3 lux)</small><b>${fmt(civil)}</b><span>${dur(civil)} per muoversi senza torcia</span></div>
+      <div class="stat"><small>Cielo scuro (&lt; 0,02 lux)</small><b>${fmt(dark)}</b><span>${dur(dark)} · ideale per le aurore</span></div>
+    </div><p class="wx-meta" style="margin-top:12px">Stima della luminosità del cielo (scala logaritmica) a cielo sereno e senza luna, per l'orario di Tromsø (stesso fuso dell'Italia). Le nuvole la riducono.</p>`;
+}
+function scrub(e){
+  const svg = e.target.closest && e.target.closest('.sunsvg');
+  const prev = document.querySelector('.sunsvg.hov');
+  if (!svg || !sunCtx){ if (prev) prev.classList.remove('hov'); return; }
+  const r = svg.getBoundingClientRect(), c = sunCtx;
+  const sx = (e.clientX - r.left) / r.width * c.W;
+  const h = Math.min(24, Math.max(0, (sx - c.L) / (c.W - c.L - c.Rr) * 24));
+  const i = Math.min(c.el.length-1, Math.round(h*60/c.step)), v = c.el[i], px = c.x(i*c.step/60);
+  svg.classList.add('hov');
+  const l = $('#scL'), d = $('#scD'); l.setAttribute('x1', px); l.setAttribute('x2', px); d.setAttribute('cx', px); d.setAttribute('cy', c.y(c.lx[i]));
+  const [ic, ph] = phaseOf(v);
+  $('#scrubInfo').textContent = `${ic} ${c.hm(i)} · ~${fmtLux(c.lx[i])} lux · ${ph}${v < -12 ? ' — ottimo per le aurore' : ''}`;
 }
 
-/* ═══════════ PACKING ═══════════ */
-function renderPack(){
-  const box = $('#packBox'), P = state.people, items = state.packing.items, ch = state.packing.checks;
-  if (me && !P.includes(me)) me = '';
-  const count = p => items.filter(i => (ch[i.id]||[]).includes(p)).length;
-  box.innerHTML = `
-    <div class="people"><span class="lab">Chi sei?</span>${P.map(p => `<button class="chip ${p===me?'on':''}" data-act="set-me" data-name="${esc(p)}" type="button">${esc(p)}</button>`).join('')}<button class="icon" data-act="edit-people" title="Modifica partecipanti" type="button">✎</button></div>
-    <div class="prog">${P.map(p => { const n = count(p), pc = items.length ? Math.round(n/items.length*100) : 0; return `<div><b>${esc(p)}</b> ${n}/${items.length}<div class="meter"><i style="width:${pc}%"></i></div></div>`; }).join('')}</div>
-    <div class="addrow"><input type="text" id="pkName" data-enter="pack-add" placeholder="Nuovo oggetto…"><input type="url" id="pkLink" data-enter="pack-add" placeholder="Link (opzionale)" style="flex:1;min-width:140px"><button class="btn" data-act="pack-add" type="button">+ Aggiungi</button></div>
-    <div class="list">${items.map(i => { const who = ch[i.id] || [], mine = who.includes(me), link = safeUrl(i.link);
-      return `<div class="row ${mine?'done':''}"><label class="main"><input type="checkbox" data-act="pack-toggle" data-id="${esc(i.id)}" ${mine?'checked':''}><span class="name">${esc(i.name)}</span></label>
-        ${link ? `<a class="lnk" href="${esc(link)}" target="_blank" rel="noopener">Link ↗</a>` : ''}
-        <span class="dots">${P.map(p => `<i class="dot ${who.includes(p)?'on':''}" title="${esc(p)}">${esc(p.slice(0,1).toUpperCase())}</i>`).join('')}</span>
-        <button class="icon del" data-act="pack-del" data-id="${esc(i.id)}" title="Rimuovi">×</button></div>`; }).join('')}</div>`;
+/* ═══════════ VALIGIA ═══════════ */
+let crewKey = '', justId = null, justT = 0;
+function packChecks(id){ return ((db.packing || {}).checks || {})[id] || {}; }
+function renderCrew(){
+  const box = $('#crew'), items = list((db.packing || {}).items), key = PEOPLE.map(p => p + photoOf(p).length).join('|');
+  if (crewKey !== key){
+    crewKey = key;
+    box.innerHTML = PEOPLE.map(p => `<div class="crew-c" data-name="${esc(p)}" style="--c:${colorOf(p)}"><span class="me">tu</span>
+      <div class="ring"><svg viewBox="0 0 64 64"><circle class="rt" cx="32" cy="32" r="27"/><circle class="rf" cx="32" cy="32" r="27"/></svg><span class="pav">${av(p)}</span></div><b>${esc(p)}</b><small class="cnt"></small></div>`).join('');
+  }
+  [...box.querySelectorAll('.crew-c')].forEach(b => {
+    const p = b.dataset.name, n = items.filter(i => packChecks(i.id)[p]).length, tot = items.length;
+    b.classList.toggle('on', p === me);
+    b.querySelector('.rf').style.strokeDashoffset = 169.65 * (1 - (tot ? n/tot : 0));
+    b.querySelector('.cnt').textContent = `${n}/${tot} ${tot && n === tot ? '🎒✨' : 'presi'}`;
+  });
 }
+function packRowHtml(i){
+  const who = packChecks(i.id), mine = !!who[me], link = safeUrl(i.link), fresh = justId === i.id && Date.now() - justT < 900;
+  return `<div class="rin ${mine?'done':''} ${fresh?'fresh':''}"><label class="main"><input type="checkbox" data-act="pack-toggle" data-id="${esc(i.id)}" ${mine?'checked':''}><span class="name">${esc(i.name)}</span></label>
+    ${link ? `<a class="lnk" href="${esc(link)}" target="_blank" rel="noopener">Link ↗</a>` : ''}
+    <span class="dots">${PEOPLE.map(p => `<i class="dot ${who[p]?'on':''}" style="--c:${colorOf(p)}" title="${esc(p)}">${av(p)}</i>`).join('')}</span>
+    <button class="icon del" data-act="pack-del" data-id="${esc(i.id)}" title="Rimuovi">×</button></div>`;
+}
+function renderPack(){ renderCrew(); patchList($('#packList'), list((db.packing || {}).items), i => i.id, packRowHtml, 'row'); }
 function packAdd(){
   const n = $('#pkName').value.trim(), l = safeUrl($('#pkLink').value.trim()); if (!n) return;
-  const id = uid(); mutate(d => { if (!d.packing.items.some(x => x.id === id)) d.packing.items.push({id, name:n, link:l}); });
+  $('#pkName').value = ''; $('#pkLink').value = '';
+  dbSet(`packing/items/${uid()}`, {name:n, link:l, ts:Date.now()});
 }
 
-/* ═══════════ BRING ═══════════ */
+/* ═══════════ CHI PORTA COSA ═══════════ */
+let whoKey = '';
 function renderBring(){
-  const box = $('#bringBox'), P = state.people, B = state.bring;
-  const opts = sel => `<option value="">— da assegnare —</option>${P.map(p => `<option value="${esc(p)}" ${p===sel?'selected':''}>${esc(p)}</option>`).join('')}`;
-  box.innerHTML = `
-    <div class="addrow"><input type="text" id="brName" data-enter="bring-add" placeholder="Cosa serve? Es. Casse, Giochi…"><select id="brWho">${opts(me)}</select><button class="btn" data-act="bring-add" type="button">+ Aggiungi</button></div>
-    ${B.length ? `<div class="list">${B.map(b => `<div class="row ${b.done?'done':''}"><label class="main"><input type="checkbox" data-act="bring-done" data-id="${esc(b.id)}" ${b.done?'checked':''}><span class="name">${esc(b.name)}</span></label>
-      <select data-act="bring-who" data-id="${esc(b.id)}">${opts(b.who)}</select><button class="icon del" data-act="bring-del" data-id="${esc(b.id)}" title="Rimuovi">×</button></div>`).join('')}</div>` : '<div class="empty">Niente in lista.</div>'}`;
+  const B = list(db.bring), opts = sel => `<option value="">— da assegnare —</option>${PEOPLE.map(p => `<option value="${esc(p)}" ${p===sel?'selected':''}>${esc(p)}</option>`).join('')}`;
+  const sel = $('#brWho');
+  if (!whoKey){ whoKey = '1'; sel.innerHTML = opts(me); }
+  setHTML($('#bringTally'), PEOPLE.map(p => { const n = B.filter(b => b.who === p).length; return n ? `<span style="--c:${colorOf(p)}"><i class="pav">${av(p)}</i>${esc(p)} · ${n}</span>` : ''; }).join('') + (B.some(b => !b.who) ? `<span><i class="pav" style="--c:#8ea7b8">?</i>da assegnare · ${B.filter(b => !b.who).length}</span>` : ''));
+  $('#bringEmpty').hidden = B.length > 0;
+  patchList($('#bringList'), B, b => b.id, b => `<div class="rin ${b.done?'done':''} ${justId === b.id && Date.now()-justT < 900 ? 'fresh' : ''}"><label class="main"><input type="checkbox" data-act="bring-done" data-id="${esc(b.id)}" ${b.done?'checked':''}><span class="name">${esc(b.name)}</span></label>
+      <select data-act="bring-who" data-id="${esc(b.id)}">${opts(b.who)}</select><button class="icon del" data-act="bring-del" data-id="${esc(b.id)}" title="Rimuovi">×</button></div>`, 'row');
 }
 function bringAdd(){
   const n = $('#brName').value.trim(), w = $('#brWho').value; if (!n) return;
-  const id = uid(); mutate(d => { if (!d.bring.some(x => x.id === id)) d.bring.push({id, name:n, who:w, done:false}); });
+  $('#brName').value = '';
+  dbSet(`bring/${uid()}`, {name:n, who:w, done:false, ts:Date.now()});
 }
 
 /* ═══════════ PLAYLIST ═══════════ */
 let lastPl = null;
 function spEmbed(u){ const m = String(u).match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(playlist|album|track)\/([A-Za-z0-9]+)/); return m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator&theme=0` : ''; }
 function renderPlay(){
-  const e = spEmbed(state.playlist), link = safeUrl(state.playlist);
-  $('#playTools').innerHTML = `${link ? `<a class="btn ghost" href="${esc(link)}" target="_blank" rel="noopener">Apri su Spotify ↗</a> ` : ''}<button class="btn ghost" data-act="edit-play" type="button">✎ Cambia</button>`;
+  const pl = (db.config || {}).playlist, e = spEmbed(pl), link = safeUrl(pl);
+  setHTML($('#playTools'), `${link ? `<a class="btn ghost" href="${esc(link)}" target="_blank" rel="noopener">Apri su Spotify ↗</a> ` : ''}<button class="btn ghost" data-act="edit-play" type="button">✎ Cambia</button>`);
   if (e === lastPl) return; lastPl = e;
-  $('#playBox').innerHTML = e ? `<div class="frame"><iframe src="${esc(e)}" height="420" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>` : '<div class="empty">Nessuna playlist collegata.</div>';
+  $('#playBox').innerHTML = e ? `<div class="frame"><iframe src="${esc(e)}" height="${SMALL ? 380 : 420}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>` : '<div class="empty">Nessuna playlist collegata.</div>';
 }
 async function editPlay(){
-  const v = await openForm({title:'Playlist Spotify', fields:[{name:'url', label:'Link playlist', type:'url', required:true, placeholder:'https://open.spotify.com/playlist/…'}], values:{url:state.playlist}});
+  const v = await openForm({title:'Playlist Spotify', fields:[{name:'url', label:'Link playlist', type:'url', required:true, placeholder:'https://open.spotify.com/playlist/…'}], values:{url:(db.config||{}).playlist}});
   if (!v) return; if (!spEmbed(v.url)){ toast('Link Spotify non riconosciuto', true); return; }
-  mutate(d => { d.playlist = v.url; });
+  dbSet('config/playlist', v.url);
 }
 
-/* ═══════════ LINKS ═══════════ */
+/* ═══════════ LINK ═══════════ */
 const linkFields = [{name:'title', label:'Titolo', required:true}, {name:'desc', label:'Descrizione breve'}, {name:'url', label:'Link', type:'url', placeholder:'https://…', required:true}];
 function renderLinks(){
-  const L = state.links;
-  $('#linksBox').innerHTML = L.length ? `<div class="grid">${L.map(l => { const u = safeUrl(l.url), tag = u ? 'a' : 'div';
-    return `<${tag} class="card linkcard" ${u ? `href="${esc(u)}" target="_blank" rel="noopener"` : ''}><h3>${esc(l.title)}</h3>${l.desc ? `<p>${esc(l.desc)}</p>` : ''}
-      <span class="tools"><button class="icon" data-act="edit-link" data-id="${esc(l.id)}" title="Modifica" type="button">✎</button><button class="icon del" data-act="del-link" data-id="${esc(l.id)}" title="Elimina" type="button">×</button></span></${tag}>`; }).join('')}</div>` : '<div class="empty">Nessun link ancora.</div>';
+  const L = list(db.links);
+  $('#linksEmpty').hidden = L.length > 0;
+  patchList($('#linksGrid'), L, l => l.id, l => { const u = safeUrl(l.url), tag = u ? 'a' : 'div';
+    return `<${tag} class="card linkcard tilt" ${u ? `href="${esc(u)}" target="_blank" rel="noopener"` : ''}><h3>${esc(l.title)}</h3>${l.desc ? `<p>${esc(l.desc)}</p>` : ''}${u ? '<span class="go">Apri →</span>' : ''}
+      <span class="tools"><button class="icon" data-act="edit-link" data-id="${esc(l.id)}" title="Modifica" type="button">✎</button><button class="icon del" data-act="del-link" data-id="${esc(l.id)}" title="Elimina" type="button">×</button></span></${tag}>`; }, 'cell');
 }
 
-/* ═══════════ AUTH BUTTON / RENDER ALL ═══════════ */
-function renderAuth(){ const b = $('#authBtn'); b.textContent = token && pw ? '🔓 Modifiche attive' : '🔒 Sblocca'; b.classList.toggle('on', !!(token && pw)); }
-function renderAll(){ renderTripMeta(); renderTickets(); renderMap(); renderSun(); renderPack(); renderBring(); renderPlay(); renderLinks(); renderAuth(); tickCountdown(); }
+/* ═══════════ RENDER ALL ═══════════ */
+function renderAll(){
+  renderTripMeta(); renderHeroCrew(); renderMeBtn(); renderHello(); renderTickets(); renderMap(); renderPack(); renderBring(); renderPlay(); renderLinks(); tickCountdown();
+  if (!sunTripOnce){ sunTripOnce = true; renderSun(); }
+  if ($('#login').classList.contains('show')) renderLogin();
+}
 
 /* ═══════════ EVENTS ═══════════ */
 const A = {
-  auth: () => token ? (confirm('Bloccare di nuovo le modifiche su questo dispositivo?') && lockAgain()) : requireUnlock(),
-  'edit-trip': async () => {
-    const v = await openForm({title:'Date del viaggio', intro:'Orari in fuso Italia/Norvegia (UTC+1).', fields:[{name:'depart', label:'Partenza', type:'datetime-local', required:true}, {name:'ret', label:'Ritorno (decollo da Tromsø)', type:'datetime-local', required:true}], values:state.trip});
-    if (v) mutate(d => { d.trip.depart = v.depart; d.trip.ret = v.ret; });
+  profile: openProfile,
+  pick: el => {
+    me = el.dataset.name; localStorage.setItem('nnn_me', me); hideLogin(); whoKey = ''; renderAll();
+    const r = el.getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height/2, [colorOf(me), '#fff', '#5dffb4'], 36); toast(`Ciao ${me}! 👋`);
+    if ($('#profDlg').open) $('#profDlg').close();
   },
+  'switch-user': () => { $('#profDlg').close(); showLogin(); },
+  'close-prof': () => $('#profDlg').close(),
+  'photo-remove': () => { dbDel(`profiles/${me}/photo`); $('#profDlg').close(); toast('Foto rimossa'); },
+  'forget-pw': () => { localStorage.removeItem('nnn_pw'); pwCache = null; $('#profDlg').close(); toast('Biglietti bloccati su questo dispositivo'); },
   'add-ticket': addTicket,
   'edit-ticket': el => editTicket(el.dataset.id),
-  'del-ticket': el => { const id = el.dataset.id, t = state.tickets.find(x => x.id === id); if (t && confirm(`Eliminare «${t.title}»?`)) { const paths = (t.files||[]).map(f => f.path); mutate(d => { d.tickets = d.tickets.filter(x => x.id !== id); }).then(ok => { if (ok) paths.forEach(p => ghDelete(p, 'NNN: rimozione file')); }); } },
-  'open-file': el => openFile(el.dataset.id, +el.dataset.i),
-  'del-file': el => { const id = el.dataset.id, t = state.tickets.find(x => x.id === id), f = t && t.files[+el.dataset.i]; if (f && confirm(`Rimuovere ${f.name}?`)) mutate(d => { const x = d.tickets.find(y => y.id === id); if (x) x.files = x.files.filter(z => z.path !== f.path); }).then(ok => { if (ok) ghDelete(f.path, 'NNN: rimozione file'); }); },
+  'del-ticket': el => { const id = el.dataset.id, t = (db.tickets || {})[id]; if (t && !t.locked && confirm(`Eliminare «${t.title}»?`)){ Object.keys(t.files || {}).forEach(fid => dbWrite('DELETE', `nnn_files/${fid}`)); dbDel(`tickets/${id}`); } },
+  'open-file': el => openFile(el.dataset.id, el.dataset.fid),
+  'del-file': el => { const id = el.dataset.id, fid = el.dataset.fid, f = ((db.tickets || {})[id] || {}).files?.[fid]; if (f && confirm(`Rimuovere ${f.name}?`)){ dbDel(`tickets/${id}/files/${fid}`); dbWrite('DELETE', `nnn_files/${fid}`); } },
   'edit-map': editMap,
   'edit-play': editPlay,
-  'sun-day': el => { sunDay = el.dataset.day; renderSun(); },
-  'set-me': el => { me = el.dataset.name; localStorage.setItem('nnn_me', me); renderPack(); renderBring(); },
-  'edit-people': async () => {
-    const v = await openForm({title:'Partecipanti', intro:'Nomi separati da virgola. Se rinomini qualcuno, le sue spunte non vengono spostate.', fields:[{name:'names', label:'Nomi', type:'textarea', rows:2}], values:{names:state.people.join(', ')}});
-    if (!v) return; const names = [...new Set(v.names.split(/[,\n]/).map(s => s.trim()).filter(Boolean))]; if (!names.length) return;
-    mutate(d => { d.people = names; });
-  },
+  'sun-day': el => { sunDay = el.dataset.day; renderSun(); if (el.classList.contains('wx-day')) $('#sunBox').scrollIntoView({behavior:'smooth', block:'center'}); },
   'pack-add': packAdd,
-  'pack-del': el => { const id = el.dataset.id; mutate(d => { d.packing.items = d.packing.items.filter(x => x.id !== id); delete d.packing.checks[id]; }); },
+  'pack-del': el => { const id = el.dataset.id; dbDel(`packing/items/${id}`); dbDel(`packing/checks/${id}`); },
   'bring-add': bringAdd,
-  'bring-del': el => { const id = el.dataset.id; mutate(d => { d.bring = d.bring.filter(x => x.id !== id); }); },
-  'add-link': async () => { const v = await openForm({title:'Nuovo link', fields:linkFields}); if (!v) return; const u = safeUrl(v.url); if (!u){ toast('URL non valido', true); return; } const id = uid(); mutate(d => { if (!d.links.some(x => x.id === id)) d.links.push({id, title:v.title, desc:v.desc, url:u}); }); },
-  'edit-link': async el => { const id = el.dataset.id, l = state.links.find(x => x.id === id); if (!l) return; const v = await openForm({title:'Modifica link', fields:linkFields, values:l}); if (!v) return; const u = safeUrl(v.url); if (!u){ toast('URL non valido', true); return; } mutate(d => { const x = d.links.find(y => y.id === id); if (x) Object.assign(x, {title:v.title, desc:v.desc, url:u}); }); },
-  'del-link': el => { const id = el.dataset.id, l = state.links.find(x => x.id === id); if (l && confirm(`Eliminare «${l.title}»?`)) mutate(d => { d.links = d.links.filter(x => x.id !== id); }); }
+  'bring-del': el => dbDel(`bring/${el.dataset.id}`),
+  'add-link': async () => { const v = await openForm({title:'Nuovo link', fields:linkFields}); if (!v) return; const u = safeUrl(v.url); if (!u){ toast('URL non valido', true); return; } dbSet(`links/${uid()}`, {title:v.title, desc:v.desc, url:u, ts:Date.now()}); },
+  'edit-link': async el => { const id = el.dataset.id, l = (db.links || {})[id]; if (!l) return; const v = await openForm({title:'Modifica link', fields:linkFields, values:l}); if (!v) return; const u = safeUrl(v.url); if (!u){ toast('URL non valido', true); return; } dbPatch(`links/${id}`, {title:v.title, desc:v.desc, url:u}); },
+  'del-link': el => { const id = el.dataset.id, l = (db.links || {})[id]; if (l && confirm(`Eliminare «${l.title}»?`)) dbDel(`links/${id}`); }
 };
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
   const h = A[el.dataset.act]; if (h){ if (el.closest('a.linkcard')) e.preventDefault(); h(el, e); }
 });
-document.addEventListener('change', e => {
-  const el = e.target, act = el.dataset && el.dataset.act; if (!act) return;
+document.addEventListener('change', async e => {
+  const el = e.target, act = el.dataset && el.dataset.act;
+  const rc = () => { const r = el.getBoundingClientRect(); return [r.left + r.width/2, r.top + r.height/2]; };
+  if (el.id === 'photoIn'){
+    const f = el.files[0]; el.value = ''; if (!f) return;
+    try { const data = await resizePhoto(f); await dbSet(`profiles/${me}/photo`, data); $('#profDlg').close(); toast('Foto aggiornata 📸'); }
+    catch { toast('Impossibile leggere questa immagine (prova JPG o PNG)', true); }
+    return;
+  }
+  if (!act) return;
   if (act === 'upload'){ const fl = [...el.files]; el.value = ''; if (fl.length) uploadFiles(el.dataset.id, fl); }
   else if (act === 'pack-toggle'){
-    const id = el.dataset.id, val = el.checked;
-    if (!me){ toast('Scegli prima chi sei (in alto nella lista)', true); renderPack(); return; }
-    const who = me;
-    mutate(d => { const a = d.packing.checks[id] || (d.packing.checks[id] = []), has = a.includes(who); if (val && !has) a.push(who); if (!val && has) a.splice(a.indexOf(who), 1); });
+    const id = el.dataset.id, val = el.checked, who = me;
+    if (!who){ showLogin(); renderPack(); return; }
+    justId = id; justT = Date.now();
+    if (val){
+      const [bx, by] = rc(); burst(bx, by, [colorOf(who), '#fff', '#5dffb4'], 16);
+      const items = list((db.packing || {}).items);
+      if (items.every(i => i.id === id || packChecks(i.id)[who])) setTimeout(() => { burst(innerWidth/2, innerHeight/3, PCOL.concat(['#fff']), 140); toast(`${who} ha la valigia completa 🎒✨`); }, 250);
+    }
+    dbSet(`packing/checks/${id}/${who}`, val ? true : null);
   }
-  else if (act === 'bring-done'){ const id = el.dataset.id, val = el.checked; mutate(d => { const b = d.bring.find(x => x.id === id); if (b) b.done = val; }); }
-  else if (act === 'bring-who'){ const id = el.dataset.id, val = el.value; mutate(d => { const b = d.bring.find(x => x.id === id); if (b) b.who = val; }); }
+  else if (act === 'bring-done'){ const id = el.dataset.id, val = el.checked; justId = id; justT = Date.now(); if (val){ const [bx,by] = rc(); burst(bx, by, ['#5dffb4','#38d6e8','#fff'], 12); } dbSet(`bring/${id}/done`, val); }
+  else if (act === 'bring-who'){ dbSet(`bring/${el.dataset.id}/who`, el.value); }
 });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter') return; const k = e.target.dataset && e.target.dataset.enter; if (!k) return;
   e.preventDefault(); (k === 'pack-add' ? packAdd : bringAdd)();
 });
 
-/* ═══════════ INIT ═══════════ */
-(async function init(){
-  await loadPublic(); renderAll();
-  setInterval(tickCountdown, 1000);
-  loadWeather(); setInterval(loadWeather, 30*60*1000);
-  if (await autoUnlock()){ try { const r = await ghGetData(); if (r.sha){ state = r.data; remoteSha = r.sha; renderAll(); } } catch {} }
-  setInterval(poll, 45000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+/* ═══════════ POINTER FX ═══════════ */
+let mx = innerWidth/2, my = innerHeight/2, mxn = 0;
+const hero = $('#top'), glow = $('#cursorGlow');
+document.addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch'){ scrub(e); return; }
+  mx = e.clientX; my = e.clientY; mxn = (mx / innerWidth - .5) * 2;
+  if (FINE){ glow.style.opacity = 1; glow.style.transform = `translate(${mx}px,${my}px)`; }
+  const c = e.target.closest && e.target.closest('.card');
+  if (c){
+    const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    c.style.setProperty('--mx', x + 'px'); c.style.setProperty('--my', y + 'px');
+    if (FINE && c.classList.contains('tilt')){ c.style.setProperty('--ry', ((x/r.width - .5) * 7).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - y/r.height) * 7).toFixed(2) + 'deg'); }
+  }
+  if (e.clientY < hero.getBoundingClientRect().bottom){ hero.style.setProperty('--px', mxn.toFixed(3)); hero.style.setProperty('--py', ((my / innerHeight - .5) * 2).toFixed(3)); }
+  scrub(e);
+});
+document.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('.sunsvg')) scrub(e); });
+document.addEventListener('pointerout', e => {
+  const c = e.target.closest && e.target.closest('.card.tilt');
+  if (c && !c.contains(e.relatedTarget)){ c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); }
+});
+document.addEventListener('mouseleave', () => glow.style.opacity = 0);
+/* gyro-less parallax per touch: leggero spostamento con lo scroll */
+
+/* ═══════════ SCROLL ═══════════ */
+const nav = $('#nav'), bar = $('#scrollbar'), links = [...document.querySelectorAll('#navLinks a')];
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold:.08, rootMargin:'0px 0px -4% 0px'});
+document.querySelectorAll('.rv').forEach(s => io.observe(s));
+let scrollY_ = 0;
+function onScroll(){
+  scrollY_ = scrollY;
+  const h = document.documentElement.scrollHeight - innerHeight;
+  bar.style.width = (h > 0 ? scrollY_ / h * 100 : 0) + '%';
+  nav.classList.toggle('solid', scrollY_ > 30);
+  let cur = '';
+  links.forEach(a => { const s = $(a.getAttribute('href')); if (s && s.getBoundingClientRect().top <= innerHeight * .4) cur = a.getAttribute('href'); });
+  links.forEach(a => { const on = a.getAttribute('href') === cur; if (on !== a.classList.contains('act')){ a.classList.toggle('act', on); if (on && SMALL) a.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'}); } });
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* ═══════════ CANVAS ═══════════ */
+const bg = $('#bg'), fx = $('#fx'), bctx = bg.getContext('2d'), fctx = fx.getContext('2d');
+let W = 0, H = 0, DPR = Math.min(devicePixelRatio || 1, SMALL ? 1.5 : 2), stars = [], flakes = [], meteors = [], parts = [], surge = 0, nextMeteor = 3;
+const RIB = [
+  {c:'93,255,180', y:.20, amp:34, h:240, s:.35, f:1.0, ph:0, a:.55},
+  {c:'56,214,232', y:.29, amp:46, h:210, s:.27, f:1.4, ph:2, a:.42},
+  {c:'154,123,255', y:.14, amp:40, h:270, s:.22, f:.8, ph:4, a:.38},
+  {c:'93,255,180', y:.38, amp:30, h:170, s:.31, f:1.9, ph:1, a:.30}
+];
+RIB.forEach(r => { const s = document.createElement('canvas'); s.width = 2; s.height = 256; const g = s.getContext('2d'), gr = g.createLinearGradient(0,0,0,256);
+  gr.addColorStop(0, `rgba(${r.c},0)`); gr.addColorStop(.5, `rgba(${r.c},.16)`); gr.addColorStop(.86, `rgba(${r.c},.9)`); gr.addColorStop(1, `rgba(${r.c},0)`); g.fillStyle = gr; g.fillRect(0,0,2,256); r.strip = s; });
+function resize(){
+  W = innerWidth; H = innerHeight;
+  for (const c of [bg, fx]){ c.width = W*DPR; c.height = H*DPR; c.style.width = W+'px'; c.style.height = H+'px'; }
+  bctx.setTransform(DPR,0,0,DPR,0,0); fctx.setTransform(DPR,0,0,DPR,0,0);
+  stars = Array.from({length: Math.round(W*H/(W < 600 ? 11000 : 7000))}, () => ({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.3+.25, ph:Math.random()*6.28, sp:.6+Math.random()*1.6, d:Math.random()}));
+  flakes = Array.from({length: RM ? 0 : (W < 600 ? 32 : 85)}, () => ({x:Math.random()*W, y:Math.random()*H, r:Math.random()*2.2+.8, vy:20+Math.random()*34, ph:Math.random()*6.28, dr:.3+Math.random()*.8}));
+}
+function burst(x, y, cols, n=16){
+  if (RM) return;
+  for (let i=0;i<n;i++){ const a = Math.random()*6.283, v = 90 + Math.random()*260; parts.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v - 140, life:1, dec:.6 + Math.random()*.7, col:cols[i % cols.length], sz:2 + Math.random()*4, rot:Math.random()*6, vr:(Math.random()-.5)*14}); }
+}
+let last = 0;
+function frame(ts){
+  const t = ts/1000, dt = Math.min(.05, t - last || .016); last = t;
+  bctx.clearRect(0,0,W,H);
+  for (const s of stars){
+    bctx.globalAlpha = (.35 + .65 * (.5 + .5*Math.sin(t*s.sp + s.ph))) * (.4 + s.d*.6); bctx.fillStyle = '#fff';
+    const yy = ((s.y - scrollY_*.025*(.3+s.d)) % H + H) % H;
+    bctx.beginPath(); bctx.arc(s.x + mxn*3*s.d, yy, s.r, 0, 6.283); bctx.fill();
+  }
+  bctx.globalCompositeOperation = 'lighter';
+  const colW = W < 600 ? 8 : 5;
+  for (const r of RIB){
+    const base = H*r.y - scrollY_*.14;
+    if (base < -r.h - 100) continue;
+    for (let x = -10; x < W + 10; x += colW){
+      const wob = Math.sin(x*.0035*r.f + t*r.s + r.ph)*r.amp + Math.sin(x*.009 + t*r.s*1.7 + r.ph)*r.amp*.4 + mxn*22;
+      const hh = r.h * (.55 + .45*Math.sin(x*.006 + t*.45 + r.ph*2)) * (1 + surge*.7);
+      bctx.globalAlpha = Math.min(1, r.a * (.5 + .5*Math.sin(x*.012 - t*.7 + r.ph)) * (1 + surge*1.2));
+      bctx.drawImage(r.strip, 0, 0, 2, 256, x, base + wob - hh, colW, hh);
+    }
+  }
+  bctx.globalCompositeOperation = 'source-over'; bctx.globalAlpha = 1;
+  surge = Math.max(0, surge - dt*.35);
+  nextMeteor -= dt;
+  if (nextMeteor < 0 && !RM){ nextMeteor = 4 + Math.random()*7; meteors.push({x:Math.random()*W*.8 + W*.1, y:Math.random()*H*.35, vx:420 + Math.random()*260, vy:170 + Math.random()*120, life:1}); }
+  for (const m of meteors){
+    m.x += m.vx*dt; m.y += m.vy*dt; m.life -= dt*1.15;
+    const g = bctx.createLinearGradient(m.x, m.y, m.x - m.vx*.12, m.y - m.vy*.12);
+    g.addColorStop(0, `rgba(255,255,255,${Math.max(0,m.life)})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+    bctx.strokeStyle = g; bctx.lineWidth = 1.6; bctx.beginPath(); bctx.moveTo(m.x, m.y); bctx.lineTo(m.x - m.vx*.12, m.y - m.vy*.12); bctx.stroke();
+  }
+  meteors = meteors.filter(m => m.life > 0);
+  fctx.clearRect(0,0,W,H); fctx.fillStyle = '#fff';
+  for (const f of flakes){
+    f.y += f.vy*dt; f.x += Math.sin(t*.8 + f.ph)*f.dr*.6 + mxn*.15;
+    const dx = f.x - mx, dy = f.y - my, d2 = dx*dx + dy*dy;
+    if (FINE && d2 < 9000){ const d = Math.sqrt(d2) || 1, p = (1 - d/95)*3.2; f.x += dx/d*p; f.y += dy/d*p; }
+    if (f.y > H + 6){ f.y = -6; f.x = Math.random()*W; } if (f.x > W + 6) f.x = -6; if (f.x < -6) f.x = W + 6;
+    fctx.globalAlpha = .25 + f.r*.2; fctx.beginPath(); fctx.arc(f.x, f.y, f.r, 0, 6.283); fctx.fill();
+  }
+  for (const p of parts){
+    p.vy += 620*dt; p.x += p.vx*dt; p.y += p.vy*dt; p.vx *= .985; p.rot += p.vr*dt; p.life -= p.dec*dt;
+    fctx.save(); fctx.globalAlpha = Math.max(0, Math.min(1, p.life*1.4)); fctx.translate(p.x, p.y); fctx.rotate(p.rot); fctx.fillStyle = p.col; fctx.fillRect(-p.sz/2, -p.sz/4, p.sz, p.sz/2); fctx.restore();
+  }
+  parts = parts.filter(p => p.life > 0 && p.y < H + 20);
+  fctx.globalAlpha = 1;
+  if (!document.hidden && !RM) requestAnimationFrame(frame);
+}
+let rzT;
+addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => {
+  if (Math.abs(innerWidth - W) > 2 || Math.abs(innerHeight - H) > 120){ resize(); if (RM) frame(performance.now()); }
+  if (sunCtx && Math.abs(Math.max(290, Math.min(720, ($('#sunBox').clientWidth || 700) - 40)) - sunW) > 20) renderSun();
+}, 200); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !RM){ last = performance.now()/1000; requestAnimationFrame(frame); } });
+resize(); requestAnimationFrame(frame);
+$('#logoStage').addEventListener('click', e => { surge = 2.2; burst(e.clientX, e.clientY, PCOL, 50); });
+
+/* ═══════════ LOGO ═══════════ */
+(function loadLogo(){
+  const imgs = [...document.querySelectorAll('.js-logo')], cands = ['logo.png', 'assets/logo.png', 'Logo.png'];
+  (function next(i){
+    if (i >= cands.length){ document.body.classList.add('nologo'); imgs.forEach(m => m.remove()); return; }
+    const t = new Image(); t.onload = () => imgs.forEach(m => { m.src = cands[i]; m.classList.add('ok'); }); t.onerror = () => next(i+1); t.src = cands[i];
+  })(0);
 })();
+
+/* ═══════════ INIT ═══════════ */
+renderAll();
+if (!me) showLogin(); else document.body.classList.remove('locked');
+setInterval(tickCountdown, 1000);
+loadWeather(); setInterval(loadWeather, 30*60*1000);
+startStream();
 })();
 </script>
 </body>
