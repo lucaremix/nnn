@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030712">
+<title>Ruota · NNN</title>
+<style>
+  :root{--ink:#e9f4f8;--muted:#8ea7b8;--line:rgba(150,230,255,.15);--aur:#5dffb4;--aur2:#38d6e8;--vio:#9a7bff;--warn:#ff8a6b}
+  *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{min-height:100dvh;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 15% -10%,#0d3a4a66,transparent),radial-gradient(800px 500px at 100% 0%,#2a1a6a55,transparent),#030712;padding:max(14px,env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom))}
+  .wrap{max-width:520px;margin:0 auto}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+  .top a{color:var(--aur);text-decoration:none;font-weight:600}
+  .me{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+  .dot{width:9px;height:9px;border-radius:50%;background:#ff5d5d;box-shadow:0 0 8px #ff5d5d}
+  .dot.on{background:var(--aur);box-shadow:0 0 8px var(--aur)}
+  h1{font-size:26px;text-align:center;margin:4px 0 2px}
+  .sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:14px}
+  .stage{position:relative;width:min(100%,430px);margin:0 auto;aspect-ratio:1}
+  canvas#wheel{width:100%;height:100%;display:block;touch-action:manipulation}
+  .pointer{position:absolute;left:50%;top:-6px;width:0;height:0;transform:translateX(-50%);border-left:15px solid transparent;border-right:15px solid transparent;border-top:30px solid #fff;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6));z-index:2}
+  .spin{display:block;width:100%;max-width:430px;margin:18px auto 0;padding:16px;border:0;border-radius:16px;font:inherit;font-weight:800;font-size:18px;letter-spacing:.03em;color:#04101f;background:linear-gradient(90deg,var(--aur),var(--aur2));cursor:pointer;transition:transform .15s,opacity .2s}
+  .spin:active{transform:scale(.98)}
+  .spin:disabled{opacity:.4;cursor:default}
+  .status{min-height:24px;text-align:center;color:var(--muted);font-size:14px;margin-top:10px}
+  .result{display:none;margin:14px auto 0;max-width:430px;text-align:center;border-radius:18px;padding:16px;border:1px solid var(--aur);background:rgba(93,255,180,.09)}
+  .result.show{display:block;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes pop{from{transform:scale(.85);opacity:0}}
+  .result small{color:var(--muted);display:block}
+  .result b{display:block;font-size:28px;line-height:1.2;margin:4px 0;overflow-wrap:anywhere}
+  .result button{margin-top:8px}
+  .card{margin:22px auto 0;max-width:430px;border-radius:18px;padding:14px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+  .card h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--aur2);margin-bottom:10px}
+  form{display:flex;gap:8px}
+  input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);outline:none}
+  input:focus{border-color:var(--aur)}
+  .btn{font:inherit;font-weight:700;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);cursor:pointer}
+  .btn.go{background:var(--aur);color:#04101f;border-color:var(--aur)}
+  .btn.sm{padding:8px 12px;font-size:14px}
+  ul{list-style:none;padding:0;margin-top:12px;display:flex;flex-direction:column;gap:6px}
+  li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.05);border-left:4px solid var(--c,#888);animation:in .3s ease both}
+  @keyframes in{from{opacity:0;transform:translateX(-8px)}}
+  li span.t{flex:1;min-width:0;overflow-wrap:anywhere}
+  li small{color:var(--muted);font-size:12px}
+  li button{border:0;background:none;color:var(--muted);font-size:22px;line-height:1;padding:4px 8px;cursor:pointer}
+  .empty{color:var(--muted);font-size:14px;text-align:center;padding:10px}
+  .tools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  #who{position:fixed;inset:0;z-index:20;background:rgba(3,7,18,.96);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px}
+  #who.show{display:flex}
+  #who button{width:220px}
+  #conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
+</style>
+</head>
+<body>
+<canvas id="conf"></canvas>
+<div class="wrap">
+  <div class="top">
+    <a href="index.html">← NNN</a>
+    <div class="me"><span class="dot" id="dot"></span><span id="meName"></span><button class="btn sm" id="snd" type="button" title="Suono">🔊</button></div>
+  </div>
+  <h1>🎡 La ruota</h1>
+  <p class="sub">Scrivi le opzioni: le vedono tutti. Quando qualcuno gira, tutti guardano la stessa ruota.</p>
+
+  <div class="stage"><div class="pointer"></div><canvas id="wheel"></canvas></div>
+  <button class="spin" id="spin" type="button">GIRA!</button>
+  <div class="status" id="status"></div>
+  <div class="result" id="result"><small id="resBy"></small><b id="resWin"></b><button class="btn sm" id="rmWin" type="button">Togli il vincitore dalla ruota</button></div>
+
+  <div class="card">
+    <h2>Opzioni</h2>
+    <form id="addForm"><input id="optIn" maxlength="40" placeholder="Aggiungi un'opzione…" autocomplete="off" enterkeyhint="done"><button class="btn go" type="submit">+</button></form>
+    <ul id="optList"></ul>
+    <div class="empty" id="optEmpty">Nessuna opzione. Aggiungine almeno due.</div>
+    <div class="tools"><button class="btn sm" id="clear" type="button">Svuota tutto</button></div>
+  </div>
+</div>
+
+<div id="who"><h1>Chi sei?</h1><div id="whoBtns"></div></div>
+
+<script>
+(() => {
+  const DB = 'https://pitch-black-2-online-default-rtdb.europe-west1.firebasedatabase.app';
+  const PEOPLE = ['Remecs','Cierre','Samu','Lev'];
+  const PCOL = {Remecs:'#5dffb4', Cierre:'#38d6e8', Samu:'#9a7bff', Lev:'#ff9a6b'};
+  const MAX_OPTS = 24;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  /* ── identità (la stessa del sito) ── */
+  let me = localStorage.getItem('nnn_me') || ''; if (!PEOPLE.includes(me)) me = '';
+  function showWho(){
+    $('#whoBtns').innerHTML = PEOPLE.map(p => `<button class="btn go" data-n="${p}" type="button" style="background:${PCOL[p]};border-color:${PCOL[p]}">${p}</button>`).join('');
+    $('#who').classList.add('show');
+  }
+  $('#whoBtns').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (!b) return; me = b.dataset.n; localStorage.setItem('nnn_me', me); $('#who').classList.remove('show'); $('#meName').textContent = me; });
+  $('#meName').textContent = me; if (!me) showWho();
+
+  /* ── dati in realtime: nnn/wheel ── */
+  let wheel = {};
+  const parts = p => p.split('/').filter(Boolean);
+  function setPath(o, ps, val){
+    for (let i = 0; i < ps.length - 1; i++){ if (o[ps[i]] == null || typeof o[ps[i]] !== 'object') o[ps[i]] = {}; o = o[ps[i]]; }
+    const k = ps[ps.length-1]; if (val == null) delete o[k]; else o[k] = val;
+  }
+  function applyRemote(path, data, merge){
+    const ps = parts(path);
+    if (!merge){ if (!ps.length) wheel = (data && typeof data === 'object') ? data : {}; else setPath(wheel, ps, data); }
+    else Object.entries(data || {}).forEach(([k,v]) => setPath(wheel, [...ps, k], v));
+    onData();
+  }
+  async function write(method, path, val){
+    const ps = parts(path);
+    if (method === 'DELETE') setPath(wheel, ps, null); else if (!JSON.stringify(val).includes('.sv')) setPath(wheel, ps, val);
+    onData();
+    try {
+      const r = await fetch(`${DB}/nnn/wheel/${path}.json`, {method, body: method === 'DELETE' ? undefined : JSON.stringify(val)});
+      if (!r.ok) throw new Error(r.status);
+      return method === 'DELETE' ? null : await r.json();
+    } catch(e){ setLive(false); throw e; }
+  }
+  let es, backoff = 1000;
+  function setLive(v){ $('#dot').classList.toggle('on', v); }
+  function stream(){
+    try { es && es.close(); } catch {}
+    es = new EventSource(`${DB}/nnn/wheel.json`);
+    es.addEventListener('put', e => { const m = JSON.parse(e.data); applyRemote(m.path, m.data, false); });
+    es.addEventListener('patch', e => { const m = JSON.parse(e.data); applyRemote(m.path, m.data, true); });
+    es.onopen = () => { setLive(true); backoff = 1000; syncClock(); };
+    es.onerror = () => { setLive(false); if (es.readyState === 2) setTimeout(stream, backoff = Math.min(backoff*2, 20000)); };
+  }
+
+  /* ── orologio del server, per vedere tutti la stessa animazione ── */
+  let offset = 0;
+  async function syncClock(){
+    try {
+      const a = Date.now();
+      const r = await fetch(`${DB}/nnn/wheel/ping/${me || 'x'}.json`, {method:'PUT', body: JSON.stringify({'.sv':'timestamp'})});
+      const ts = await r.json(), b = Date.now();
+      if (typeof ts === 'number') offset = ts - (a + b) / 2;
+    } catch {}
+  }
+  const now = () => Date.now() + offset;
+
+  /* ── casualità vera ── */
+  function rnd(){ const u = new Uint32Array(2); crypto.getRandomValues(u); return (u[0] * 4294967296 + u[1]) / 18446744073709551616; }
+  const rint = (a, b) => a + Math.floor(rnd() * (b - a + 1));
+
+  /* ── ruota ── */
+  const cv = $('#wheel'), cx = cv.getContext('2d');
+  let W = 0, curRot = 0, view = null /* {opts:[{id,t}]} mostrato sulla ruota */, anim = null, raf = 0;
+  function fit(){ const r = cv.getBoundingClientRect(), k = devicePixelRatio || 1; W = r.width; cv.width = Math.round(r.width * k); cv.height = Math.round(r.height * k); draw(curRot); }
+  addEventListener('resize', fit);
+  const hue = i => `hsl(${(i * 137.5 + 150) % 360} 58% 42%)`;
+  function draw(rot){
+    const k = cv.width / (W || 1), R = W / 2, o = (view && view.opts) || [], n = o.length;
+    cx.setTransform(k, 0, 0, k, 0, 0); cx.clearRect(0, 0, W, W);
+    cx.save(); cx.translate(R, R);
+    // bordo
+    cx.beginPath(); cx.arc(0, 0, R - 2, 0, 7); cx.fillStyle = '#0b1a2c'; cx.fill();
+    cx.rotate(rot * Math.PI / 180);
+    const rr = R - 12;
+    if (n < 1){
+      cx.beginPath(); cx.arc(0, 0, rr, 0, 7); cx.fillStyle = '#122a42'; cx.fill();
+      cx.rotate(-rot * Math.PI / 180); cx.fillStyle = '#8ea7b8'; cx.font = '600 16px system-ui'; cx.textAlign = 'center'; cx.fillText('Aggiungi le opzioni', 0, 5);
+    } else {
+      const seg = 2 * Math.PI / n;
+      for (let i = 0; i < n; i++){
+        cx.beginPath(); cx.moveTo(0, 0); cx.arc(0, 0, rr, i * seg, (i + 1) * seg); cx.closePath();
+        cx.fillStyle = n === 1 ? hue(0) : hue(i); cx.fill();
+        cx.strokeStyle = 'rgba(255,255,255,.35)'; cx.lineWidth = 1.5; cx.stroke();
+        cx.save(); cx.rotate(i * seg + seg / 2); cx.textAlign = 'right'; cx.textBaseline = 'middle'; cx.fillStyle = '#fff';
+        const fs = Math.max(11, Math.min(20, 130 / Math.max(n, 4) * 1.6)); cx.font = `700 ${fs}px system-ui`;
+        let t = o[i].t; const maxW = rr - 46;
+        while (t.length > 1 && cx.measureText(t).width > maxW) t = t.slice(0, -1);
+        if (t !== o[i].t) t = t.trimEnd() + '…';
+        cx.shadowColor = 'rgba(0,0,0,.5)'; cx.shadowBlur = 3; cx.fillText(t, rr - 14, 0); cx.restore();
+      }
+    }
+    cx.restore();
+    // centro
+    cx.save(); cx.translate(R, R); cx.beginPath(); cx.arc(0, 0, 22, 0, 7); cx.fillStyle = '#030712'; cx.fill();
+    cx.lineWidth = 4; cx.strokeStyle = '#5dffb4'; cx.stroke(); cx.restore();
+  }
+  // indice della fetta sotto il puntatore (in alto)
+  const winIdx = (rot, n) => Math.floor((((270 - rot) % 360) + 360) % 360 / (360 / n)) % n;
+
+  /* ── suono e vibrazione ── */
+  let ac = null, muted = localStorage.getItem('nnn_mute') === '1';
+  function sndBtn(){ $('#snd').textContent = muted ? '🔇' : '🔊'; }
+  sndBtn();
+  $('#snd').onclick = () => { muted = !muted; localStorage.setItem('nnn_mute', muted ? '1' : '0'); sndBtn(); };
+  addEventListener('pointerdown', () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch {} }, {passive:true});
+  function tick(strong){
+    try { navigator.vibrate && navigator.vibrate(strong ? 30 : 6); } catch {}
+    if (muted || !ac) return;
+    try {
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = strong ? 520 : 900 + rnd() * 120;
+      g.gain.setValueAtTime(strong ? .12 : .05, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + (strong ? .25 : .05));
+      o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + (strong ? .3 : .06));
+    } catch {}
+  }
+
+  /* ── giro ── */
+  const spinOf = () => wheel.spin && wheel.spin.id ? wheel.spin : null;
+  let seenId = '', lastIdx = -1, lastTick = 0;
+  const ease = (p, k) => 1 - Math.pow(1 - p, k);
+  function startAnim(sp, watched){
+    anim = sp; view = {opts: sp.opts}; lastIdx = -1; seenId = sp.id; $('#result').classList.remove('show');
+    cancelAnimationFrame(raf); frame(watched);
+  }
+  function frame(watched){
+    const sp = anim; if (!sp) return;
+    const el = now() - sp.t0, p = Math.max(0, Math.min(1, el / sp.dur));
+    const rot = sp.rot * ease(p, sp.k); curRot = rot; draw(rot);
+    const idx = winIdx(rot, sp.opts.length);
+    if (p > 0 && p < 1 && idx !== lastIdx){ if (lastIdx !== -1 && performance.now() - lastTick > 45){ tick(false); lastTick = performance.now(); } lastIdx = idx; }
+    if (p < 1){ raf = requestAnimationFrame(() => frame(watched)); }
+    else { anim = null; finish(sp, watched); }
+    updateUi();
+  }
+  function finish(sp, watched){
+    const w = sp.opts[winIdx(sp.rot, sp.opts.length)];
+    showResult(sp, w);
+    if (watched){ tick(true); burst(); }
+    updateUi();
+  }
+  function showResult(sp, w){
+    $('#resBy').textContent = `Girata da ${sp.by}`;
+    $('#resWin').textContent = w ? w.t : '';
+    $('#rmWin').style.display = w && wheel.opts && wheel.opts[w.id] ? '' : 'none';
+    $('#rmWin').dataset.id = w ? w.id : '';
+    $('#result').classList.add('show');
+  }
+  function onSpin(){
+    const sp = spinOf(); if (!sp || sp.id === seenId) return;
+    const el = now() - sp.t0;
+    if (el < sp.dur + 200){ startAnim(sp, true); }
+    else { seenId = sp.id; view = {opts: sp.opts}; curRot = sp.rot; draw(curRot); showResult(sp, sp.opts[winIdx(sp.rot, sp.opts.length)]); }
+  }
+
+  /* ── opzioni ── */
+  const optList = () => Object.entries(wheel.opts || {}).map(([id, o]) => ({id, t: o.t, by: o.by, ts: o.ts || 0})).sort((a, b) => a.ts - b.ts || (a.id < b.id ? -1 : 1));
+  let lastSig = '';
+  function onData(){
+    const L = optList(), sig = JSON.stringify(L.map(o => [o.id, o.t, o.by]));
+    if (sig !== lastSig){
+      lastSig = sig;
+      $('#optList').innerHTML = L.map(o => `<li style="--c:${PCOL[o.by] || '#888'}"><span class="t">${esc(o.t)}</span><small>${esc(o.by || '')}</small><button data-del="${esc(o.id)}" type="button" title="Togli">×</button></li>`).join('');
+      $('#optEmpty').style.display = L.length ? 'none' : '';
+      if (!anim){ view = {opts: L.map(o => ({id: o.id, t: o.t}))}; draw(curRot); }
+    }
+    onSpin(); updateUi();
+  }
+  function updateUi(){
+    const n = optList().length, busy = !!anim;
+    $('#spin').disabled = busy || n < 2;
+    $('#status').textContent = busy ? `${anim.by} ha fatto girare la ruota…` : (n < 2 ? 'Servono almeno 2 opzioni.' : '');
+  }
+  $('#addForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const inp = $('#optIn'), t = inp.value.trim().replace(/\s+/g, ' '); if (!t) return;
+    if (!me) return showWho();
+    const L = optList(); if (L.length >= MAX_OPTS) return alert('Massimo ' + MAX_OPTS + ' opzioni.');
+    if (L.some(o => o.t.toLowerCase() === t.toLowerCase())){ inp.value = ''; return; }
+    inp.value = ''; const id = Date.now().toString(36) + Math.floor(rnd() * 1296).toString(36);
+    write('PUT', `opts/${id}`, {t, by: me, ts: Date.now()}).catch(() => {});
+    inp.focus();
+  });
+  $('#optList').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b && !anim) write('DELETE', `opts/${b.dataset.del}`).catch(() => {}); });
+  $('#clear').onclick = () => { if (!anim && optList().length && confirm('Svuotare tutte le opzioni?')) write('DELETE', 'opts').catch(() => {}); };
+  $('#rmWin').onclick = e => { const id = e.currentTarget.dataset.id; if (id && !anim){ write('DELETE', `opts/${id}`).catch(() => {}); $('#rmWin').style.display = 'none'; } };
+
+  $('#spin').onclick = async () => {
+    if (anim) return; if (!me) return showWho();
+    const L = optList(); if (L.length < 2) return;
+    $('#spin').disabled = true;
+    await syncClock();
+    const n = L.length, seg = 360 / n;
+    // punto di arrivo scelto a caso lungo tutta la circonferenza (mai a ridosso di un confine)
+    let target; do { target = rnd() * 360; } while (Math.min(target % seg, seg - target % seg) < Math.min(1.5, seg * .1));
+    const rot = rint(5, 9) * 360 + ((((270 - target) % 360) + 360) % 360);
+    const sp = {id: Date.now().toString(36) + rint(0, 1295).toString(36), by: me, t0: {'.sv': 'timestamp'}, dur: rint(5200, 9300), k: 2.6 + rnd() * 2, rot: Math.round(rot * 100) / 100,
+                opts: L.map(o => ({id: o.id, t: o.t}))};
+    try { await write('PUT', 'spin', sp); } catch { updateUi(); }
+  };
+
+  /* ── coriandoli ── */
+  const fc = $('#conf'), fx = fc.getContext('2d'); let ps = [], fraf = 0;
+  function fsize(){ fc.width = innerWidth * devicePixelRatio; fc.height = innerHeight * devicePixelRatio; }
+  fsize(); addEventListener('resize', fsize);
+  function burst(){
+    const k = devicePixelRatio || 1, cols = ['#5dffb4','#38d6e8','#9a7bff','#ffb84d','#ffffff','#ff8a6b'];
+    for (let i = 0; i < 160; i++) ps.push({x: fc.width / 2, y: fc.height * .45, vx: (rnd() - .5) * 20 * k, vy: (-rnd() * 20 - 4) * k, r: (4 + rnd() * 5) * k, c: cols[i % 6], rot: rnd() * 6, vr: (rnd() - .5) * .4, life: 1});
+    if (!fraf) floop();
+  }
+  function floop(){
+    fx.clearRect(0, 0, fc.width, fc.height);
+    ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .55 * devicePixelRatio; p.vx *= .99; p.rot += p.vr; p.life -= .009; fx.save(); fx.globalAlpha = Math.max(0, p.life); fx.translate(p.x, p.y); fx.rotate(p.rot); fx.fillStyle = p.c; fx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); fx.restore(); });
+    ps = ps.filter(p => p.life > 0 && p.y < fc.height + 40);
+    if (ps.length) fraf = requestAnimationFrame(floop); else { fraf = 0; fx.clearRect(0, 0, fc.width, fc.height); }
+  }
+
+  fit(); updateUi(); syncClock(); stream();
+})();
+</script>
+</body>
+</html>
