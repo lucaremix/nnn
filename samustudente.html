@@ -96,15 +96,5 @@
   </section>
 </main>
 <footer>© Università degli Studi di Milano</footer>
-
-<script>
-fetch('https://pitch-black-2-online-default-rtdb.europe-west1.firebasedatabase.app/nnn/profiles/Samu/photo.json')
-  .then(r => r.json()).then(p => {
-    if (typeof p === 'string' && p.startsWith('data:image/')) {
-      const i = new Image(); i.alt = 'Samu'; i.src = p;
-      const ph = document.getElementById('ph'); ph.textContent = ''; ph.appendChild(i);
-    }
-  }).catch(() => {});
-</script>
 </body>
 </html>
